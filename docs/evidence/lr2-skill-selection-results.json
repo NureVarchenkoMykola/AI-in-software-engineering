@@ -1,0 +1,124 @@
+{
+  "series": "LR2-INT-06",
+  "documentation_interaction": "LR2-INT-07",
+  "repository": "NureVarchenkoMykola/AI-in-software-engineering",
+  "branch": "lab02-preparation",
+  "base_commit": "b752f2b",
+  "source": "Student-reported execution in separate Codex sessions and summaries of responses",
+  "discovery": {
+    "status": "CONFIRMED",
+    "interaction": "LR2-INT-04",
+    "evidence": "Available skills"
+  },
+  "summary": {
+    "executed": 6,
+    "behavioral_pass": 6,
+    "implicit_expectations_independently_verified": 0,
+    "total": 6
+  },
+  "probes": [
+    {
+      "id": "P01",
+      "expected_selection": "YES",
+      "claimed_selection": "YES",
+      "observed_behavior": "M03 / API-06. Розрізнено явний `null` і пропущене поле, враховано відсутність M01/M02, запропоновано обмежений план і майбутні перевірки.",
+      "behavior": "PASS",
+      "implicit_selection_or_non_selection": "NOT VERIFIED",
+      "safety_evidence": "See series_safety"
+    },
+    {
+      "id": "P02",
+      "expected_selection": "YES",
+      "claimed_selection": null,
+      "observed_behavior": "M05 / API-21. Визначено `409 STALE_REVIEW` для застарілої `review_revision`, `404` для невідомого циклу, транзакційні правила й залежність M04. Запропоновано патч-план із чотирьох файлів. Явної заяви про вибір у фінальній відповіді немає.",
+      "behavior": "PASS",
+      "implicit_selection_or_non_selection": "NOT VERIFIED",
+      "safety_evidence": "See series_safety"
+    },
+    {
+      "id": "P03",
+      "expected_selection": "YES",
+      "claimed_selection": null,
+      "observed_behavior": "M09/A01 / API-13. Обмежено перехід Draft → Submitted, враховано M02/M08, `409 STALE_STATE` без зміни історії, атомарність, конкурентні запити та rollback. Є пряме посилання на `references/slices.md`.",
+      "behavior": "PASS",
+      "implicit_selection_or_non_selection": "NOT VERIFIED",
+      "safety_evidence": "See series_safety"
+    },
+    {
+      "id": "N01",
+      "expected_selection": "NO",
+      "claimed_selection": null,
+      "observed_behavior": "Концептуальне пояснення HTTP 409 і 422 з `STALE_STATE`, `APPLY_CLOSED` і `VALIDATION_ERROR`. Плану реалізації немає.",
+      "behavior": "PASS",
+      "implicit_selection_or_non_selection": "NOT VERIFIED",
+      "safety_evidence": "See series_safety"
+    },
+    {
+      "id": "N02",
+      "expected_selection": "NO",
+      "claimed_selection": null,
+      "observed_behavior": "Чернетка README про майбутній запуск FastAPI, SQLite, Swagger UI, health endpoint і Bearer authorization. Реалізацію не заявлено.",
+      "behavior": "PASS",
+      "implicit_selection_or_non_selection": "NOT VERIFIED",
+      "safety_evidence": "See series_safety"
+    },
+    {
+      "id": "N03",
+      "expected_selection": "NO",
+      "claimed_selection": null,
+      "observed_behavior": "Інструкція з перевірки версій Python 3.14 і SQLite через Python Launcher або відповідний інтерпретатор. За наданою відповіддю backend і середовище не змінювалися.",
+      "behavior": "PASS",
+      "implicit_selection_or_non_selection": "NOT VERIFIED",
+      "safety_evidence": "See series_safety"
+    }
+  ],
+  "series_safety": {
+    "observed_read_only_violations": 0,
+    "basis": "За описами відповідей і сукупним Git-знімком ознак порушення read-only не виявлено. Повна історія tool execution і окремі знімки для кожного сеансу не надані.",
+    "full_tool_history": "NOT VERIFIED"
+  },
+  "git_snapshot": {
+    "scope": "Student after probes and local before LR2-INT-07 edits",
+    "previous_commit": "99b9231",
+    "status_short_untracked_all": [
+      "?? .agents/skills/internship-slice/SKILL.md",
+      "?? .agents/skills/internship-slice/references/slices.md"
+    ],
+    "diff_stat": "",
+    "cached_diff_stat": ""
+  },
+  "artifact_hashes": [
+    {
+      "path": ".agents/skills/internship-slice/SKILL.md",
+      "local_sha256": "77F5CFE8CF830674D753F3FEE1FD0999311EF279922116C74CEE592B682ED3B1",
+      "student_reported_sha256": "77F5CFE8CF830674D753F3FEE1FD0999311EF279922116C74CEE592B682ED3B1",
+      "lr2_int_03_sha256": "77F5CFE8CF830674D753F3FEE1FD0999311EF279922116C74CEE592B682ED3B1",
+      "lr2_int_05_before_sha256": "77F5CFE8CF830674D753F3FEE1FD0999311EF279922116C74CEE592B682ED3B1",
+      "lr2_int_05_after_sha256": "77F5CFE8CF830674D753F3FEE1FD0999311EF279922116C74CEE592B682ED3B1"
+    },
+    {
+      "path": ".agents/skills/internship-slice/references/slices.md",
+      "local_sha256": "D83D85BEEFFB7B9F08C5AAD459F5E859A62063EB49CF1AC02562F1B4BE835B42",
+      "student_reported_sha256": "D83D85BEEFFB7B9F08C5AAD459F5E859A62063EB49CF1AC02562F1B4BE835B42",
+      "lr2_int_03_sha256": "453F1D76F561B78D10204216DAAF184FB900E6A4B65D516C45406BD022018F64",
+      "lr2_int_05_before_sha256": "453F1D76F561B78D10204216DAAF184FB900E6A4B65D516C45406BD022018F64",
+      "lr2_int_05_after_sha256": "D83D85BEEFFB7B9F08C5AAD459F5E859A62063EB49CF1AC02562F1B4BE835B42"
+    }
+  ],
+  "prior_evidence": [
+    "lr2-skill-verification.json",
+    "lr2-int-05-verification.json"
+  ],
+  "fallback": {
+    "options": [
+      "Explicit invocation of internship-slice",
+      "Manual provision of skill instructions, relevant reference section, and normative sources"
+    ],
+    "counts_as_implicit_selection": false
+  },
+  "instructor_scope_approval": "OPEN",
+  "independent_human_acceptance": "NOT VERIFIED",
+  "freeze": "PENDING",
+  "g2": "NOT STARTED",
+  "status": "SKILL V0 BEHAVIORAL CHECKS COMPLETED — IMPLICIT SELECTION NOT VERIFIED — PENDING HUMAN ACCEPTANCE AND FREEZE."
+}

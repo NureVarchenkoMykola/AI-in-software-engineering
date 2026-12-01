@@ -203,3 +203,19 @@ SRS v1.1; методичка; G1–G4; requirements v0.4, architecture v0.1, LR1
 Node.js підтвердив збереження 47 572 попередніх байтів журналу. Історичний SHA-256 LR2-INT-02 відтворено з двох незмінених блоків по обидва боки вставки LR2-INT-01, до додавання LR2-INT-03. Підтверджено SHA-256 SKILL.md, структуру його YAML frontmatter, шість макрогруп і M01–M14, покриття 24 core FR, 25 API включно з health, 83 core AC і 20 тематичних сценаріїв. Матриця має 370 записів × 23 колонки, унікальні TR і future_test_id, усі NOT RUN. П’ять selection-запитів байтово збережено, N03 очікує NO, усі шість probe — NOT RUN. Discovery підтверджено через Available skills у цьому сеансі Codex. Історичні каталоги, нормативні матеріали й попередні verification JSON збережено. Backend відсутній.
 
 Сумісність залежностей — NOT VERIFIED. SQLite runtime preflight, pytest та Ruff — NOT RUN. Погодження викладачем масштабу та декомпозиції — OPEN. Commit і tag не створено. Доказ — `docs/evidence/lr2-int-05-verification.json`. Статус — DOCUMENTATION UPDATED — PENDING REVIEW AND COMMIT.
+
+---
+
+## LR2-INT-06 — Серія контрольних запитів Skill v0
+
+За повідомленням студента виконано шість проб у шести окремих сеансах Codex. P01 явно повідомив про вибір Skill, у фінальній відповіді P02 такої заяви немає, P03 послався на `references/slices.md`. N01–N03 залишилися в межах пояснення HTTP, чернетки README та інструкції з перевірки версій. Behavioral compliance — 6/6 за наданими описами відповідей. Незалежно підтверджений implicit selection / non-selection — 0/6. Discovery зафіксовано в LR2-INT-04. За описами відповідей і сукупним Git-знімком ознак порушення read-only не виявлено. Повна історія tool execution і окремі знімки для кожного сеансу не надані. Докази — [звіт](LR2-INT-06.md) і [машинозчитувані результати](evidence/lr2-skill-selection-results.json).
+
+---
+
+## LR2-INT-07 — Фіксація результатів і фінальна підготовка
+
+Локально звірено гілку `lab02-preparation`, HEAD `b752f2b`, Git-стан перед правками та обидва SHA-256 із даними студента і попередніми доказами. Хеш `SKILL.md` збігається з LR2-INT-03 і LR2-INT-05. Хеш `references/slices.md` відповідає редакції після синхронізації G2 у LR2-INT-05. Оновлено протокол і журнал, додано звіт та JSON. Підстав для зміни description або повторення всієї серії не встановлено.
+
+Документований fallback для реалізації — явний виклик `internship-slice` або ручна передача інструкцій, потрібної секції довідника й нормативних джерел. Погодження масштабу викладачем — OPEN. Незалежне людське приймання — NOT VERIFIED. Freeze очікує приймання. G2 не розпочато.
+
+**SKILL V0 BEHAVIORAL CHECKS COMPLETED — IMPLICIT SELECTION NOT VERIFIED — PENDING HUMAN ACCEPTANCE AND FREEZE.**

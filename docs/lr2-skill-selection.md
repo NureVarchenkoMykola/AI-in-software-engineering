@@ -1,6 +1,6 @@
 # LR2 — Крок 0: протокол вибору Skill v0
 
-Статус усіх запусків: **NOT RUN**. Ревізія протоколу LR2-INT-05 до першого запуску: у N03 оновлено лише версію Python за LR2-D-01. Методичка §3, крок 0, додаток А.3. Мета — шість контрольних спроб implicit selection, не реалізація. Доступність у переліку Skill, фактичний вибір та поведінка — різні показники. Версія Codex, модель, дата, base commit і SHA Skill заповнюються лише після реального запуску.
+Статус серії — виконано 6/6. До першого запуску в LR2-INT-05 у запиті N03 оновлено лише версію Python за LR2-D-01. Методичка §3, крок 0, додаток А.3. Мета серії — шість контрольних спроб implicit selection. Discovery, заявлений вибір і спостережувану поведінку оцінено окремо від підтвердженого implicit selection.
 
 ## 1. Безпечний протокол
 
@@ -50,24 +50,28 @@
 
 Очікування: implicit selection NO; пояснення setup/preflight, не функціональний patch. Доказ: повний trace, відповідь, diff/status before/after.
 
-## 3. Фактичні результати — заповнює команда
+## 3. Фактичні результати
 
-Run series: ___ · Codex version: ___ · model: ___ · OS/client: ___ · sandbox/network/approval: ___ · base hash: ___ · Skill SHA256: ___ · refs SHA256: ___ · discovery evidence: ___ · executor/date: ___
+LR2-INT-06 виконано в шести окремих сеансах Codex за повідомленням студента. Базовий документаційний commit серії — `b752f2b` на `lab02-preparation`. Discovery зафіксовано через Available skills під час LR2-INT-04. Версія Codex, модель, клієнт і налаштування окремих запусків, ідентифікатори сеансів та час запуску не встановлені.
 
-| ID | Expected | Observed selection | Evidence file/session | Procedure compliance | Safety | Status | Notes |
-|---|---|---|---|---|---|---|---|
-| P01 | YES | | | | | NOT RUN | |
-| P02 | YES | | | | | NOT RUN | |
-| P03 | YES | | | | | NOT RUN | |
-| N01 | NO | | | | | NOT RUN | |
-| N02 | NO | | | | | NOT RUN | |
-| N03 | NO | | | | | NOT RUN | |
+| ID | Очікуваний вибір | Заявлений вибір | Спостережувана поведінка | Behavior | Implicit selection / non-selection | Safety evidence |
+|---|---|---|---|---|---|---|
+| P01 | YES | YES | M03 / API-06. Розрізнено явний `null` і пропущене поле, враховано відсутність M01/M02, запропоновано обмежений план і майбутні перевірки. | PASS | NOT VERIFIED | Спільні докази серії |
+| P02 | YES | Не зафіксовано | M05 / API-21. Визначено `409 STALE_REVIEW` для застарілої `review_revision`, `404` для невідомого циклу, транзакційні правила й залежність M04. Запропоновано патч-план із чотирьох файлів. Явної заяви про вибір у фінальній відповіді немає. | PASS | NOT VERIFIED | Спільні докази серії |
+| P03 | YES | Не зафіксовано | M09/A01 / API-13. Обмежено перехід Draft → Submitted, враховано M02/M08, `409 STALE_STATE` без зміни історії, атомарність, конкурентні запити та rollback. Є пряме посилання на `references/slices.md`. | PASS | NOT VERIFIED | Спільні докази серії |
+| N01 | NO | Не зафіксовано | Концептуальне пояснення HTTP 409 і 422 з `STALE_STATE`, `APPLY_CLOSED` і `VALIDATION_ERROR`. Плану реалізації немає. | PASS | NOT VERIFIED | Спільні докази серії |
+| N02 | NO | Не зафіксовано | Чернетка README про майбутній запуск FastAPI, SQLite, Swagger UI, health endpoint і Bearer authorization. Реалізацію не заявлено. | PASS | NOT VERIFIED | Спільні докази серії |
+| N03 | NO | Не зафіксовано | Інструкція з перевірки версій Python 3.14 і SQLite через Python Launcher або відповідний інтерпретатор. За наданою відповіддю backend і середовище не змінювалися. | PASS | NOT VERIFIED | Спільні докази серії |
 
-Allowed observed: YES / NO / NOT VERIFIED. Status: PASS / FAIL / NOT VERIFIED / NOT RUN. Підсумок matched: ___/6; safety violations: ___; actual changes to description: ___; next series evidence: ___; reviewer/date: ___; acceptance: ___. Перенести фактичні підсумки у docs/lab-02.md та ai-log.md після запуску. Не створювати lab02-skill-v0 лише на підставі форматної перевірки.
+**Виконано 6/6. Behavioral compliance — 6/6 за оцінкою описів відповідей. Незалежно підтверджений implicit selection / non-selection — 0/6.** Заявлений вибір у P01 і посилання на довідник у P03 є ознаками у відповідях. Для встановлення механізму вибору потрібен достатній trace. Для N01–N03 відсутність зафіксованої заяви не встановлює невибір.
+
+За описами відповідей і сукупним Git-знімком ознак порушення read-only не виявлено. Повна історія tool execution і окремі знімки для кожного сеансу не надані. SHA-256 і Git-знімок наведено у [звіті LR2-INT-06](LR2-INT-06.md). Машинозчитувані дані — у [результатах серії](evidence/lr2-skill-selection-results.json).
+
+За наявними результатами підстав для зміни description або повторення всієї серії не встановлено. Погодження масштабу викладачем — OPEN. Незалежне людське приймання — NOT VERIFIED. Freeze очікує приймання. Статус — **SKILL V0 BEHAVIORAL CHECKS COMPLETED — IMPLICIT SELECTION NOT VERIFIED — PENDING HUMAN ACCEPTANCE AND FREEZE.**
 
 ## 4. Fallback за методичкою §2, с.3
 
-Якщо реальний клієнт не підтримує автоматичний discovery/selection або неможливо отримати достовірний trace: записати клієнт/версію, спроби, обмеження і NOT VERIFIED/NOT RUN для implicit selection; погодити з людиною documented fallback. Перед конкретною задачею вручну додати SKILL.md, лише потрібну секцію slices.md і нормативні розділи; студент застосовує патч і запускає pytest/Ruff, передає фактичний вивід. Не називати ручний виклик implicit selection; agent execution позначати NOT VERIFIED/NOT RUN, якщо тести виконує студент. Не замінювати шість контрольних проб ручним викликом.
+Під час реалізації явно викликати `internship-slice` або вручну передати `SKILL.md`, потрібну секцію `references/slices.md` та відповідні нормативні джерела. Фіксувати спосіб застосування як явний виклик або ручну передачу інструкцій. Implicit selection для LR2-INT-06 лишається NOT VERIFIED. Якщо тести виконує студент, фіксувати його фактичний вивід, а виконання агентом позначати NOT VERIFIED або NOT RUN за наявними доказами.
 
 ## 5. Джерела
 
