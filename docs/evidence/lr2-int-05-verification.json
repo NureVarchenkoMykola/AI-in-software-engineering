@@ -1,0 +1,235 @@
+{
+  "interaction": "LR2-INT-05",
+  "method": "Node.js structural checks and local Git. Coverage ID matching is lexical, with exact byte preservation outside the approved edits.",
+  "decision": {
+    "id": "LR2-D-01",
+    "python_target": "3.14",
+    "one_participant_reported": {
+      "python": "3.14.5",
+      "sqlite": "3.50.4",
+      "environment": [
+        "Windows",
+        "Visual Studio Code",
+        "OpenAI Codex"
+      ]
+    },
+    "sqlite_3_50_4_journal": "DELETE until WAL-reset fix is confirmed",
+    "dependencies": "NOT VERIFIED",
+    "sqlite_runtime_preflight": "NOT RUN",
+    "instructor_scope_and_decomposition_approval": "OPEN"
+  },
+  "changed": [
+    "docs/architecture.md",
+    "docs/lr2-implementation-plan.md",
+    "docs/lr2-codex-setup.md",
+    "docs/lr2-skill-selection.md",
+    ".agents/skills/internship-slice/references/slices.md",
+    "docs/ai-log.md"
+  ],
+  "created": [
+    "docs/LR2-INT-05.md",
+    "docs/evidence/lr2-int-05-verification.json"
+  ],
+  "sha256": {
+    ".agents/skills/internship-slice/SKILL.md": {
+      "before": "77f5cfe8cf830674d753f3fee1fd0999311ef279922116c74cee592b682ed3b1",
+      "after": "77f5cfe8cf830674d753f3fee1fd0999311ef279922116c74cee592b682ed3b1"
+    },
+    ".agents/skills/internship-slice/references/slices.md": {
+      "before": "453f1d76f561b78d10204216daaf184fb900e6a4b65d516c45406bd022018f64",
+      "after": "d83d85beeffb7b9f08c5aad459f5e859a62063eb49cf1ac02562f1b4be835b42"
+    },
+    "audit/core-coverage-index.csv": {
+      "before": "9a6a36b03e9ebdef147379a6727334f1f891f0b4fb6f0d511db9728aba6914f4",
+      "after": "9a6a36b03e9ebdef147379a6727334f1f891f0b4fb6f0d511db9728aba6914f4"
+    },
+    "audit/verification.json": {
+      "before": "b1a1d5925b00c957f2ccfd218bd91e04d286f461487f6c762a1431700ec944f5",
+      "after": "b1a1d5925b00c957f2ccfd218bd91e04d286f461487f6c762a1431700ec944f5"
+    },
+    "docs/LR2-INT-03.md": {
+      "before": "25860d2791189fd1d54dcb5bb49e5f563a08140b387010999ea329bd0b3c10b7",
+      "after": "25860d2791189fd1d54dcb5bb49e5f563a08140b387010999ea329bd0b3c10b7"
+    },
+    "docs/ai-log.md": {
+      "before": "6ab6f5d014bf739f800e25efe79e24bd346abd2105ee5332539168ad4df9d0f5",
+      "after": "0f80f17f8a8c2512c6f4f04e1bbb501835b7472fd29dfe59c215e725cb7ed7be"
+    },
+    "docs/api-contract.md": {
+      "before": "45ceebec04b85282b3dbaf394ee0846c7b23a5048c78ed414b40715828b4a29f",
+      "after": "45ceebec04b85282b3dbaf394ee0846c7b23a5048c78ed414b40715828b4a29f"
+    },
+    "docs/architecture.md": {
+      "before": "a69da269f8c6347868acfa8dced36e43c97480d89e79c98ffc8ee1513374e3cf",
+      "after": "7a62406656d361262392646b0080cfbc04293cefb35c5fc029b7c87ea05655fc"
+    },
+    "docs/baseline-reconciliation.md": {
+      "before": "c80c9a684aa2b869cc723efd4a4a3b80d74ff679adcb4416d6afd2442d63281c",
+      "after": "c80c9a684aa2b869cc723efd4a4a3b80d74ff679adcb4416d6afd2442d63281c"
+    },
+    "docs/evidence/lr2-skill-verification.json": {
+      "before": "3f81d8e1dcc6dc45204aa9abea0ce129ad353a8bbf23b5e509cfe42a4fa0d233",
+      "after": "3f81d8e1dcc6dc45204aa9abea0ce129ad353a8bbf23b5e509cfe42a4fa0d233"
+    },
+    "docs/instructor-approval-request.md": {
+      "before": "0449590f73c9e89da85a8238f9d0c225cf425e994c4ddeab55114326c50dfe13",
+      "after": "0449590f73c9e89da85a8238f9d0c225cf425e994c4ddeab55114326c50dfe13"
+    },
+    "docs/lab-01.md": {
+      "before": "f6ecc1352e8a0938fe2c3f5ac3473574167d73e96a834057798697f0b1f937ba",
+      "after": "f6ecc1352e8a0938fe2c3f5ac3473574167d73e96a834057798697f0b1f937ba"
+    },
+    "docs/lr2-codex-setup.md": {
+      "before": "97b083d01b317f9118afdaa80c902b9f4f9cacbac627da5ebaeb343ad5510de4",
+      "after": "6ebee8240e571e604f87c5aa5291570c2b9346d16764068a3196d263b3d72a8e"
+    },
+    "docs/lr2-implementation-plan.md": {
+      "before": "05456b897139460198ace13eed5bc061a62af654066d201dca3209c70823fdb8",
+      "after": "fbbf44d3e4c637a12d255511c1fc91c092d7ebb519fbc77b3829b7ed8befc3d5"
+    },
+    "docs/lr2-skill-selection.md": {
+      "before": "1d0e93290a901a712b6091fd3718ba59653093ca0917cbd915b3c57067b51b70",
+      "after": "d8f8f59b3541b4f66114d48ea095fa7738a2df4728ece1a035e48111f3331e65"
+    },
+    "docs/requirements.md": {
+      "before": "53e89c8b7aef7dc5d8aea1796f353b6c181c7657370d3b5ba9f39533e39f0263",
+      "after": "53e89c8b7aef7dc5d8aea1796f353b6c181c7657370d3b5ba9f39533e39f0263"
+    },
+    "docs/traceability.csv": {
+      "before": "7092e99d9776ab719b34302a7faadbb2735fc17206ec7c712c7043b69c715298",
+      "after": "7092e99d9776ab719b34302a7faadbb2735fc17206ec7c712c7043b69c715298"
+    },
+    "docs/LR2-INT-05.md": {
+      "before": null,
+      "after": "6bd32e8cdfaa554a52565bf3ce16ce8cbbeac7d44828d7ec1a4a667916dcdfc9"
+    }
+  },
+  "unchanged": [
+    ".agents/skills/internship-slice/SKILL.md",
+    "audit/core-coverage-index.csv",
+    "audit/verification.json",
+    "docs/LR2-INT-03.md",
+    "docs/api-contract.md",
+    "docs/baseline-reconciliation.md",
+    "docs/evidence/lr2-skill-verification.json",
+    "docs/instructor-approval-request.md",
+    "docs/lab-01.md",
+    "docs/requirements.md",
+    "docs/traceability.csv"
+  ],
+  "checks": {
+    "traceability": {
+      "records": 370,
+      "columns": 23,
+      "unique_tr": 370,
+      "unique_future_test_id": 370,
+      "not_run": 370
+    },
+    "coverage": {
+      "core_fr": 24,
+      "api_including_health": 25,
+      "index_core_ac": 83,
+      "themes": 20,
+      "index_future_test_ids": 164,
+      "reference_normative_ids_checked": 161,
+      "index_rows_not_run": 24
+    },
+    "skill": {
+      "name": "internship-slice",
+      "frontmatter": "PASS — exact two-field YAML structure with a quoted description and unchanged SHA-256",
+      "discovery": "VERIFIED via Available skills in this Codex session",
+      "macro_groups": [
+        "SIM-S01",
+        "SIM-S02",
+        "SIM-S03",
+        "SIM-S04",
+        "SIM-S05",
+        "SIM-S06"
+      ],
+      "sub_slices": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "implicit_selection": "NOT RUN"
+    },
+    "probes": {
+      "ids": [
+        "P01",
+        "P02",
+        "P03",
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "positive": 3,
+      "negative": 3,
+      "not_run": 6,
+      "n03_expected": "NO",
+      "unchanged_other_five": true
+    },
+    "journal": {
+      "prior_prefix_bytes": 47572,
+      "prior_prefix_sha256": "6ab6f5d014bf739f800e25efe79e24bd346abd2105ee5332539168ad4df9d0f5",
+      "historical_revision_bytes": 37818,
+      "historical_sha256": "dc84fcab517b5eb6eeacc9a8b779f8afb37a20b2b4614649836515e7ddc9e238",
+      "source_zero_based_half_open_byte_ranges": [
+        [
+          0,
+          33296
+        ],
+        [
+          36841,
+          41363
+        ]
+      ],
+      "historical_match": true
+    },
+    "historical_paths_unchanged": true,
+    "backend_absent": true,
+    "historical_diff": "MISSING"
+  },
+  "git": {
+    "branch": "lab02-preparation",
+    "head": "99b923126dee22e7f3d86cc503da8d196c60b059",
+    "tag_lab01_spec": "99b923126dee22e7f3d86cc503da8d196c60b059",
+    "tracked_changes": 0,
+    "untracked_paths": [
+      ".agents/skills/internship-slice/SKILL.md",
+      ".agents/skills/internship-slice/references/slices.md",
+      "audit/core-coverage-index.csv",
+      "audit/verification.json",
+      "docs/LR2-INT-03.md",
+      "docs/LR2-INT-05.md",
+      "docs/ai-log.md",
+      "docs/api-contract.md",
+      "docs/architecture.md",
+      "docs/baseline-reconciliation.md",
+      "docs/evidence/lr2-int-05-verification.json",
+      "docs/evidence/lr2-skill-verification.json",
+      "docs/instructor-approval-request.md",
+      "docs/lab-01.md",
+      "docs/lr2-codex-setup.md",
+      "docs/lr2-implementation-plan.md",
+      "docs/lr2-skill-selection.md",
+      "docs/requirements.md",
+      "docs/traceability.csv"
+    ],
+    "untracked_count": 19
+  },
+  "pytest": "NOT RUN",
+  "ruff": "NOT RUN",
+  "g2": "NOT STARTED",
+  "self_hash": "Omitted from this JSON to avoid a self-reference. SHA-256 verified externally after writing."
+}

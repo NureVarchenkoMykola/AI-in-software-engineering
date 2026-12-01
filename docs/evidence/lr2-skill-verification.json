@@ -1,0 +1,506 @@
+{
+  "canonical_baseline_hashes": {
+    "requirements.md": true,
+    "architecture.md": true,
+    "api-contract.md": true,
+    "ai-log.md": true,
+    "lab-01.md": true,
+    "traceability.csv": true
+  },
+  "baseline_trace": {
+    "rows": 370,
+    "columns": 23,
+    "unique_test_ids": 370,
+    "unique_trace_ids": 370,
+    "all_not_run": true
+  },
+  "skill": {
+    "physical_lines": 46,
+    "yaml_parse": true,
+    "frontmatter_keys": [
+      "name",
+      "description"
+    ],
+    "name": "internship-slice",
+    "folder_name_match": true,
+    "description_chars": 518,
+    "description_one_physical_line": true,
+    "positive_and_negative_boundary_markers": true,
+    "references_file_exists": true,
+    "sha256": "77f5cfe8cf830674d753f3fee1fd0999311ef279922116c74cee592b682ed3b1"
+  },
+  "references": {
+    "sections": 20,
+    "macro_groups": 6,
+    "subslice_sections": 14,
+    "known_definition_counts": {
+      "FR": 27,
+      "US": 10,
+      "AC": 79,
+      "LR1-AC": 15,
+      "BR/GR": 17,
+      "D": 88,
+      "API": 26,
+      "LR2-T": 20,
+      "TR": 370
+    },
+    "referenced_unique_counts": {
+      "FR": 25,
+      "US": 9,
+      "AC": 69,
+      "LR1-AC": 14,
+      "BR/GR": 16,
+      "D": 80,
+      "API": 26,
+      "LR2-T": 20,
+      "TR": 1,
+      "future_test_id": 155
+    },
+    "unknown_ids": {
+      "FR": [],
+      "US": [],
+      "AC": [],
+      "LR1-AC": [],
+      "BR/GR": [],
+      "D": [],
+      "API": [],
+      "LR2-T": [],
+      "TR": [],
+      "future_test_id": []
+    },
+    "primary_mapping_errors": [],
+    "core_fr_covered": 24,
+    "api_covered_including_health": 25,
+    "thematic_covered": 20,
+    "coverage_index_rows": 24,
+    "per_section": {
+      "SIM-S01": {
+        "primary_fr": [
+          "FR-01",
+          "FR-02",
+          "FR-03",
+          "FR-04"
+        ],
+        "api_ids": [
+          "API-02",
+          "API-03",
+          "API-04"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T02",
+          "LR2-T03",
+          "LR2-T04",
+          "LR2-T05"
+        ],
+        "test_id_count": 17,
+        "missing_test_ids": []
+      },
+      "SIM-S02": {
+        "primary_fr": [
+          "FR-05"
+        ],
+        "api_ids": [
+          "API-05",
+          "API-06"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T06"
+        ],
+        "test_id_count": 15,
+        "missing_test_ids": []
+      },
+      "SIM-S03": {
+        "primary_fr": [
+          "FR-16",
+          "FR-17",
+          "FR-18",
+          "FR-19",
+          "FR-20"
+        ],
+        "api_ids": [
+          "API-14",
+          "API-15",
+          "API-16",
+          "API-17",
+          "API-18",
+          "API-19",
+          "API-20",
+          "API-21"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T10",
+          "LR2-T11",
+          "LR2-T12",
+          "LR2-T13"
+        ],
+        "test_id_count": 24,
+        "missing_test_ids": []
+      },
+      "SIM-S04": {
+        "primary_fr": [
+          "FR-06",
+          "FR-07",
+          "FR-08"
+        ],
+        "api_ids": [
+          "API-07",
+          "API-08"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T07",
+          "LR2-T08",
+          "LR2-T09"
+        ],
+        "test_id_count": 20,
+        "missing_test_ids": []
+      },
+      "SIM-S05": {
+        "primary_fr": [
+          "FR-09",
+          "FR-10",
+          "FR-11",
+          "FR-12",
+          "FR-13",
+          "FR-14",
+          "FR-15",
+          "FR-27"
+        ],
+        "api_ids": [
+          "API-09",
+          "API-10",
+          "API-11",
+          "API-12",
+          "API-13",
+          "API-24"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T09",
+          "LR2-T14",
+          "LR2-T15",
+          "LR2-T16",
+          "LR2-T17",
+          "LR2-T18"
+        ],
+        "test_id_count": 41,
+        "missing_test_ids": []
+      },
+      "SIM-S06": {
+        "primary_fr": [
+          "FR-21",
+          "FR-22",
+          "FR-23"
+        ],
+        "api_ids": [
+          "API-22",
+          "API-23",
+          "API-24",
+          "API-25"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T19",
+          "LR2-T20"
+        ],
+        "test_id_count": 29,
+        "missing_test_ids": []
+      },
+      "M01": {
+        "primary_fr": [
+          "FR-01"
+        ],
+        "api_ids": [
+          "API-02"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T02",
+          "LR2-T03"
+        ],
+        "test_id_count": 9,
+        "missing_test_ids": []
+      },
+      "M02": {
+        "primary_fr": [
+          "FR-02",
+          "FR-03",
+          "FR-04"
+        ],
+        "api_ids": [
+          "API-03",
+          "API-04"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T04",
+          "LR2-T05"
+        ],
+        "test_id_count": 9,
+        "missing_test_ids": []
+      },
+      "M03": {
+        "primary_fr": [
+          "FR-05"
+        ],
+        "api_ids": [
+          "API-05",
+          "API-06"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T06"
+        ],
+        "test_id_count": 15,
+        "missing_test_ids": []
+      },
+      "M04": {
+        "primary_fr": [
+          "FR-16",
+          "FR-18"
+        ],
+        "api_ids": [
+          "API-14",
+          "API-15",
+          "API-16",
+          "API-17"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T10"
+        ],
+        "test_id_count": 9,
+        "missing_test_ids": []
+      },
+      "M05": {
+        "primary_fr": [
+          "FR-17",
+          "FR-19",
+          "FR-20"
+        ],
+        "api_ids": [
+          "API-18",
+          "API-19",
+          "API-20",
+          "API-21"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T11",
+          "LR2-T12",
+          "LR2-T13"
+        ],
+        "test_id_count": 15,
+        "missing_test_ids": []
+      },
+      "M06": {
+        "primary_fr": [
+          "FR-06",
+          "FR-08"
+        ],
+        "api_ids": [
+          "API-07",
+          "API-08"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T07",
+          "LR2-T09"
+        ],
+        "test_id_count": 13,
+        "missing_test_ids": []
+      },
+      "M07": {
+        "primary_fr": [
+          "FR-07"
+        ],
+        "api_ids": [
+          "API-07"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T08"
+        ],
+        "test_id_count": 7,
+        "missing_test_ids": []
+      },
+      "M08": {
+        "primary_fr": [
+          "FR-09",
+          "FR-10",
+          "FR-11"
+        ],
+        "api_ids": [
+          "API-09"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T09",
+          "LR2-T14",
+          "LR2-T15"
+        ],
+        "test_id_count": 12,
+        "missing_test_ids": []
+      },
+      "M09": {
+        "primary_fr": [
+          "FR-12",
+          "FR-14"
+        ],
+        "api_ids": [
+          "API-11",
+          "API-12",
+          "API-13"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T16",
+          "LR2-T17"
+        ],
+        "test_id_count": 20,
+        "missing_test_ids": []
+      },
+      "M10": {
+        "primary_fr": [
+          "FR-13",
+          "FR-15",
+          "FR-27"
+        ],
+        "api_ids": [
+          "API-10",
+          "API-11",
+          "API-24"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T18"
+        ],
+        "test_id_count": 12,
+        "missing_test_ids": []
+      },
+      "M11": {
+        "primary_fr": [
+          "FR-21"
+        ],
+        "api_ids": [
+          "API-22"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T19"
+        ],
+        "test_id_count": 7,
+        "missing_test_ids": []
+      },
+      "M12": {
+        "primary_fr": [
+          "FR-22"
+        ],
+        "api_ids": [
+          "API-23"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T19",
+          "LR2-T20"
+        ],
+        "test_id_count": 15,
+        "missing_test_ids": []
+      },
+      "M13": {
+        "primary_fr": [
+          "FR-23"
+        ],
+        "api_ids": [
+          "API-24",
+          "API-25"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T20"
+        ],
+        "test_id_count": 9,
+        "missing_test_ids": []
+      },
+      "M14": {
+        "primary_fr": [],
+        "api_ids": [
+          "API-01"
+        ],
+        "lr2_thematic_ids": [
+          "LR2-T01",
+          "LR2-T04",
+          "LR2-T13",
+          "LR2-T16",
+          "LR2-T17",
+          "LR2-T18",
+          "LR2-T19",
+          "LR2-T20"
+        ],
+        "test_id_count": 26,
+        "missing_test_ids": []
+      }
+    },
+    "sha256": "453f1d76f561b78d10204216daaf184fb900e6a4b65d516c45406bd022018f64",
+    "thematic_plan_unique_test_ids": 170,
+    "thematic_plan_missing_test_ids": []
+  },
+  "document_paths": {
+    "audit/core-coverage-index.csv": true,
+    "docs/api-contract.md": true,
+    "docs/architecture.md": true,
+    "docs/lr2-implementation-plan.md": true,
+    "docs/requirements.md": true,
+    "docs/traceability.csv": true
+  },
+  "section_reference_checks": {
+    "checked_explicit_numbered_tokens": 140,
+    "unknown": [],
+    "all_number_tokens_in_M_source_pointer_lines": 258,
+    "unknown_all_number_tokens": []
+  },
+  "semantic_anchor_checks": {
+    "A01_source_row": true,
+    "API13_exact_path": true,
+    "TC_LR2_01_original_unchanged": true,
+    "CLOSED_schema_and_write_code_present": true,
+    "M07_contract_fields": true,
+    "G2_API01_exists": true
+  },
+  "selection": {
+    "prompt_ids": [
+      "P01",
+      "P02",
+      "P03",
+      "N01",
+      "N02",
+      "N03"
+    ],
+    "prompt_count": 6,
+    "positive": 3,
+    "negative": 3,
+    "no_explicit_skill_name_in_prompts": true,
+    "not_run_rows": 6,
+    "all_no_edit_guard": true,
+    "status": "NOT RUN"
+  },
+  "non_duplication_heuristic": {
+    "skill_fenced_code_blocks": 0,
+    "refs_fenced_code_blocks": 0,
+    "skill_contains_json_schema_definitions": false,
+    "refs_contains_json_schema_definitions": false,
+    "semantic_assessment": "Analytical: refs copy index fields and short completion/guard checklist, not full schemas, tables or normative expected_result; not proof of semantic equivalence."
+  },
+  "statuses": {
+    "codex_discovery": "NOT RUN",
+    "codex_selection": "NOT RUN",
+    "pytest_ruff": "NOT RUN",
+    "sqlite_runtime_preflight": "NOT RUN",
+    "human_review": "NOT VERIFIED",
+    "instructor_approval": "OPEN",
+    "github_mutations": "NONE",
+    "backend_created": false
+  },
+  "journal_preservation": {
+    "original_bytes": 37818,
+    "updated_bytes": 47572,
+    "old_content_byte_preserved": true,
+    "ordered_lr2_ids": [
+      "LR2-INT-01",
+      "LR2-INT-02",
+      "LR2-INT-03"
+    ]
+  },
+  "output_file_sha256": {
+    "docs/lr2-skill-selection.md": "1d0e93290a901a712b6091fd3718ba59653093ca0917cbd915b3c57067b51b70",
+    "docs/lr2-codex-setup.md": "97b083d01b317f9118afdaa80c902b9f4f9cacbac627da5ebaeb343ad5510de4",
+    "docs/ai-log.md": "6ab6f5d014bf739f800e25efe79e24bd346abd2105ee5332539168ad4df9d0f5",
+    "docs/LR2-INT-03.md": "25860d2791189fd1d54dcb5bb49e5f563a08140b387010999ea329bd0b3c10b7",
+    ".agents/skills/internship-slice/SKILL.md": "77f5cfe8cf830674d753f3fee1fd0999311ef279922116c74cee592b682ed3b1",
+    ".agents/skills/internship-slice/references/slices.md": "453f1d76f561b78d10204216daaf184fb900e6a4b65d516c45406bd022018f64"
+  }
+}
