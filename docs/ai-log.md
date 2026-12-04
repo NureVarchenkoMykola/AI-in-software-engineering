@@ -231,3 +231,23 @@ Node.js підтвердив збереження 47 572 попередніх б
 Codex підтвердив гілку `lab02-preparation`, HEAD `35d0d471df23f79e7498a318a542e142b6d6bcfc`, чистий робочий стан до цієї правки, наявність Skill і тег `lab01-spec` на `99b923126dee22e7f3d86cc503da8d196c60b059`. Локальний тег `lab02-skill-v0` відсутній. У PowerShell цього сеансу `py`, `python` і `pip` не знайдено. Шлях і версія інтерпретатора та SQLite у цьому середовищі не підтверджені. Python 3.14.5 і SQLite 3.50.4 на ПК учасника зафіксовані раніше в LR2-D-01. Сумісність залежностей — NOT VERIFIED. SQLite runtime preflight, pytest та Ruff — NOT RUN.
 
 Статус G2 — підготовка плану. Програмні файли, коміти й теги не створено. Наступний крок — студент фіксує документаційний коміт і тег `lab02-skill-v0`, виконує preflight та підтверджує базовий хеш і дозволені файли першого патча.
+
+---
+
+## LR2-INT-09 — G2.1: середовище й залежності
+
+Codex підготував `.gitignore` і `pyproject.toml`. Студент створив `.venv` на Python 3.14.5, встановив проєкт і dev-залежності, виконав `pip check` і smoke check. За результатами студента перевірки Pydantic v2, Argon2id hash/verify, email-validator без DNS, ZoneInfo Europe/Kyiv і FastAPI TestClient пройшли. Ruff 0.17.6 доступний. SQLite за повідомленням студента — 3.50.4.
+
+Студент зафіксував 31 залежність у `requirements-lock.txt`, встановив їх у чистому `.venv-lock-check` і повторив `pip check` та smoke check — PASS. LOCK REPRODUCTION — PASS. `git check-ignore` підтвердив ігнорування обох середовищ. Версії за звітом студента: FastAPI 0.165.1, Pydantic 2.14.4, Uvicorn 0.55.0, argon2-cffi 25.1.0, email-validator 2.4.0, tzdata 2026.6, pytest 9.2.0, httpx 0.29.0, Ruff 0.17.6, Starlette 1.10.0.
+
+TestClient в обох середовищах видав `StarletteDeprecationWarning` щодо httpx. Smoke checks пройшли, версії залишено за рішенням користувача. Результати виконання належать студенту. Конфігурацію та lock зафіксовано в `e4718b893a5aef7a69231cb62800f1dd6b0f8795`.
+
+---
+
+## LR2-INT-10 — G2.2: перевірка готовності
+
+Користувач дозволив G2.2 за умови підтвердженого SQLite runtime preflight. Codex звірив чистий початковий стан на `lab02-preparation`, HEAD `e4718b893a5aef7a69231cb62800f1dd6b0f8795`, три конфігураційні файли в HEAD і тег `lab02-skill-v0` на `6b268b063cbd86a7ab83987281e0e81a885ad34f`. Запуск `.venv\Scripts\python.exe` завершився кодом 1 через відмову в доступі до базового інтерпретатора. SQLite runtime preflight — NOT RUN у Codex, результат студента очікується. Запланований режим журналу — DELETE. Програмний патч і тести очікують підтвердження preflight.
+
+Студент підтвердив успішне виконання SQLite runtime preflight у терміналі VS Code і погодив план G2.2. Codex не виконував preflight. Додано `app/data/db.py` і `tests/repository/test_db_init.py`. Патч містить дев’ять таблиць, налаштування кожного connection, атомарну повторювану ініціалізацію та п’ять тестів із тимчасовими SQLite БД через `tmp_path`.
+
+Переглянуто весь патч, імпорти, SQL і тестові fixtures. Тестові записи синтетичні, доступу до робочої БД та мережі в патчі немає. Спроби запуску pytest і Ruff завершилися в Python launcher кодом 103 через відмову в доступі до базового інтерпретатора. Обидві перевірки — NOT RUN, спроб виправлення за результатами тестів не було. Статус G2.2 — патч готовий до локальної перевірки та людського приймання.
