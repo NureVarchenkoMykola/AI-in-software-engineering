@@ -7,6 +7,7 @@ from sqlite3 import Connection
 
 from app.clock import format_utc
 from app.data import internships
+from app.data.applications import find_blocking_application_status
 from app.data.history import (
     insert_initial_internship_event,
     insert_internship_event,
@@ -14,6 +15,7 @@ from app.data.history import (
 )
 from app.data.internships import Internship, InternshipFields
 from app.data.uow import read_transaction
+from app.domain import apply_block_reason, deadline_expired
 from app.services.auth import RoleForbidden, SignupService
 
 
@@ -78,10 +80,61 @@ def _review_projection(internship: Internship, company_name: str) -> dict[str, o
     }
 
 
+def _catalogue_projection(
+    item: Internship, company: str, *, expired: bool
+) -> dict[str, object]:
+    fields = item.editable
+    return {
+        "internship_id": item.internship_id, "company_id": item.company_id,
+        "company_name": company, "status": item.status, "deadline_expired": expired,
+        "title": fields.title, "technology_stack": fields.technology_stack, "location": fields.location,
+        "work_format": fields.work_format, "deadline": fields.deadline,
+    }
+
+
 class InternshipService:
     def __init__(self, path: Path, auth: SignupService) -> None:
         self._path = path
         self._auth = auth
+
+    def catalogue(self, digest: bytes) -> list[dict[str, object]]:
+        with read_transaction(self._path) as connection:
+            _, now = self._auth._session(connection, digest)
+            return [
+                _catalogue_projection(item, company, expired=deadline_expired(item.editable.deadline, now))
+                for item, company in internships.list_published(connection)
+            ]
+
+    def public_detail(self, digest: bytes, internship_id: int) -> dict[str, object]:
+        with read_transaction(self._path) as connection:
+            context, now = self._auth._session(connection, digest)
+            found = internships.find_visible(connection, internship_id)
+            if found is None:
+                raise InternshipNotFound
+            item, company = found
+            fields = item.editable
+            expired = deadline_expired(fields.deadline, now)
+            result = _catalogue_projection(item, company, expired=expired)
+            result.update(
+                direction=fields.direction,
+                description=fields.description,
+                responsibilities=fields.responsibilities,
+                requirements=fields.requirements,
+                places=fields.places,
+                duration=fields.duration,
+                mentor_contact=fields.mentor_contact,
+            )
+            if context.role == "Student":
+                if item.status == "Published" and fields.deadline is None:
+                    raise RuntimeError("Published internship has no deadline")
+                blocking = None
+                if item.status == "Published" and not expired:
+                    blocking = find_blocking_application_status(
+                        connection, context.account_id, internship_id
+                    )
+                reason = apply_block_reason(item.status, expired, blocking)
+                result.update(can_apply=reason is None, apply_block_reason=reason)
+            return result
 
     def _company_session(self, connection: Connection, digest: bytes) -> tuple[int, str, datetime]:
         context, now = self._auth._session(connection, digest)

@@ -114,6 +114,25 @@ def list_pending(connection: Connection) -> list[tuple[Internship, str]]:
     return [(_from_row(row), row["company_name"]) for row in rows]
 
 
+def list_published(connection: Connection) -> list[tuple[Internship, str]]:
+    rows = connection.execute(
+        """SELECT internship.*, company.name AS company_name
+           FROM internship JOIN company ON company.id = internship.company_id
+           WHERE internship.status = 'Published' ORDER BY internship.id"""
+    )
+    return [(_from_row(row), row["company_name"]) for row in rows]
+
+
+def find_visible(connection: Connection, internship_id: int) -> tuple[Internship, str] | None:
+    row = connection.execute(
+        """SELECT internship.*, company.name AS company_name
+           FROM internship JOIN company ON company.id = internship.company_id
+           WHERE internship.id = ? AND internship.status IN ('Published', 'Closed')""",
+        (internship_id,),
+    ).fetchone()
+    return (_from_row(row), row["company_name"]) if row is not None else None
+
+
 def transition(
     connection: Connection, current: Internship, target: str, timestamp: str,
     *, rejection_comment: str | None = None,

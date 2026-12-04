@@ -22,7 +22,8 @@ from app.api.auth import _invalid_request, _json_body
 from app.api.dependencies import bearer_digest, require_roles
 from app.api.errors import NO_STORE, AuthErrorResponse, AuthRoute, error_response
 from app.data.internships import InternshipFields
-from app.services.auth import SignupService
+from app.domain import ApplyBlockReason
+from app.services.auth import AuthContext, RoleForbidden, SignupService
 from app.services.internships import (
     CompanyCommandConflict,
     InternshipNotFound,
@@ -32,6 +33,7 @@ from app.services.internships import (
 )
 
 _MAX_ID = 2**63 - 1
+_STUDENT_FILTERS = frozenset({"q", "company_id", "direction", "technology", "work_format"})
 _TEXT_LIMITS = {
     "title": 150, "direction": 150, "description": 5000, "responsibilities": 5000,
     "requirements": 5000, "location": 200, "duration": 100, "mentor_contact": 200,
@@ -121,6 +123,40 @@ class CompanyInternshipRepresentation(_InternshipRepresentationFields):
 class ModeratorReviewRepresentation(_InternshipRepresentationFields):
     status: Literal["Pending Review"]
     review_revision: Annotated[int, Field(ge=1, le=_MAX_ID)]
+
+
+class _PublicInternshipFields(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    internship_id: Annotated[int, Field(gt=0, le=_MAX_ID)]
+    company_id: Annotated[int, Field(gt=0, le=_MAX_ID)]
+    company_name: str
+    title: str | None
+    technology_stack: list[str]
+    location: str | None
+    work_format: Literal["Remote", "Office"] | None
+    deadline: str | None
+    deadline_expired: bool
+
+
+class InternshipCard(_PublicInternshipFields):
+    status: Literal["Published"]
+
+
+class InternshipDetails(_PublicInternshipFields):
+    status: Literal["Published", "Closed"]
+    direction: str | None
+    description: str | None
+    responsibilities: str | None
+    requirements: str | None
+    places: int | None
+    duration: str | None
+    mentor_contact: str | None
+
+
+class StudentInternshipDetails(InternshipDetails):
+    can_apply: bool
+    apply_block_reason: ApplyBlockReason | None
 
 
 class CompanyInternshipCommand(BaseModel):
@@ -358,7 +394,50 @@ def internship_router(path: Path, auth: SignupService) -> APIRouter:
     combined = APIRouter()
     combined.include_router(router)
     combined.include_router(_moderation_router(service, auth))
+    combined.include_router(_catalogue_router(service, auth))
     return combined
+
+
+def _catalogue_router(service: InternshipService, auth: SignupService) -> APIRouter:
+    authorize = require_roles(auth)
+    router = APIRouter(
+        prefix="/api/v1/internships",
+        route_class=AuthRoute,
+        dependencies=[Depends(HTTPBearer(auto_error=False))],
+        responses={code: {"model": AuthErrorResponse} for code in (401, 403, 422, 500)},
+    )
+
+    @router.get("", operation_id="listCatalogue", response_model=list[InternshipCard])
+    async def list_catalogue(
+        request: Request, response: Response, context: Annotated[AuthContext, Depends(authorize)]
+    ):
+        if context.role != "Student" and _STUDENT_FILTERS.intersection(request.query_params):
+            raise RoleForbidden
+        if await _unexpected_input(request):
+            return _invalid_request()
+        response.headers.update(NO_STORE)
+        return await run_in_threadpool(service.catalogue, bearer_digest(request))
+
+    @router.get(
+        "/{internship_id}", operation_id="getInternshipDetails",
+        response_model=StudentInternshipDetails | InternshipDetails,
+        dependencies=[Depends(authorize)],
+        responses={404: {"model": AuthErrorResponse}},
+    )
+    async def get_internship_details(internship_id: str, request: Request, response: Response):
+        identifier = _positive_id(internship_id)
+        if identifier is None:
+            return _invalid_request()
+        try:
+            result = await run_in_threadpool(service.public_detail, bearer_digest(request), identifier)
+        except InternshipNotFound:
+            return _not_found()
+        if await _unexpected_input(request):
+            return _invalid_request()
+        response.headers.update(NO_STORE)
+        return result
+
+    return router
 
 
 def _moderation_router(service: InternshipService, auth: SignupService) -> APIRouter:
