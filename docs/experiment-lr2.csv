@@ -1,0 +1,1 @@
+task_id,field,executor,mode,tool_model,skill_active,base_commit,first_commit,final_commit,start_time,first_time,end_time,total_seconds,first_passed,first_failed,final_passed,final_failed,meaningful_edits,edit_reasons,ai_requests,agent_test_reruns,quota,evidence,limitations

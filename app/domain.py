@@ -1,5 +1,6 @@
-"""Shared deadline and application eligibility rules."""
+"""Shared deadline, eligibility, and catalogue contracts."""
 
+from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -7,6 +8,22 @@ from zoneinfo import ZoneInfo
 from app.clock import KYIV_TIME_ZONE, as_utc
 
 ApplyBlockReason = Literal["CLOSED", "DEADLINE_EXPIRED", "ALREADY_ACCEPTED", "ACTIVE_APPLICATION"]
+
+
+@dataclass(frozen=True, slots=True)
+class CataloguePredicateInput:
+    company_id: int
+    work_format: Literal["Remote", "Office"] | None
+
+
+def matches_company_id(record: CataloguePredicateInput, company_id: int | None) -> bool:
+    raise NotImplementedError("Reserved for the M07 experiment")
+
+
+def matches_work_format(
+    record: CataloguePredicateInput, work_format: Literal["Remote", "Office"] | None
+) -> bool:
+    raise NotImplementedError("Reserved for the M07 experiment")
 
 
 def deadline_expired(deadline: str | None, now: datetime) -> bool:
