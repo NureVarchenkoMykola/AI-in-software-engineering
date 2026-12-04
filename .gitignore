@@ -1,0 +1,38 @@
+# Python environments, bytecode, and tool caches
+.venv/
+.venv-lock-check/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite databases, sidecar files, and backups
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+*-journal
+*-wal
+*-shm
+backups/
+*.bak
+*.backup
+*.db.*
+*.db3.*
+*.sqlite.*
+*.sqlite3.*
+
+# Package build and installation artifacts
+build/
+dist/
+*.egg
+*.egg-info/
+.eggs/
+*.whl
+pip-wheel-metadata/
