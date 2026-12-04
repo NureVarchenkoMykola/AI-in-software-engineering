@@ -12,10 +12,12 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
+from app.api.auth import signup_router
 from app.clock import Clock
 from app.config import AppConfig
 from app.data.db import initialize_db
 from app.data.uow import read_transaction
+from app.services.auth import SignupService
 
 _NO_STORE = {"Cache-Control": "no-store"}
 
@@ -68,6 +70,7 @@ def create_app(config: AppConfig | None = None, *, clock: Clock | None = None) -
 
     app = FastAPI(title="Student Internship Manager", lifespan=lifespan)
     app.state.ready = False
+    app.include_router(signup_router(SignupService(settings.db_path, app_clock)))
 
     @app.get(
         "/health",
