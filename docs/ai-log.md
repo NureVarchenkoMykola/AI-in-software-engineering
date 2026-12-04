@@ -311,3 +311,19 @@ Safety review охопив SQL, UoW, валідацію, хешування, т�
 Після фіксації M02 Codex перевірив чисте робоче дерево на `lab02-preparation`, HEAD `f0ff0ced6dac0690e3f8546270ebbb7eb6149c7e` і підтвердив той самий тег Skill. Реалізовано API-05/06 для власного Student Profile. PATCH повторно перевіряє сесію і роль під write lock, зливає лише явно передані поля, перевіряє результуючий профіль і не оновлює no-op. Додано тести LR2-T06, зокрема ownership, межі валідації, rollback і одночасні зміни різних полів.
 
 Переглянуто патч, групування імпортів, схеми, SQL, транзакції та тестові fixtures. Тестові БД ізольовані через `tmp_path`, перевірка контактного email виконується без DNS. Pytest і Ruff — NOT RUN у Codex: обидві спроби завершилися кодом 103 у Python launcher через відмову в доступі до базового інтерпретатора. Спроб виправлення за результатами тестів не було. Патч очікує локальної перевірки й приймання G3.
+
+---
+
+## LR2-INT-17 — Master Prompt M04–M14 та підготовка M04
+
+Зареєстровано Master Prompt для послідовної реалізації M04–M14 в одному чаті з погодженням точного плану й людським прийманням кожного підзрізу. Контрольні точки M07 AI/no-AI та M09/A01 збережено. Погодження масштабу та декомпозиції викладачем залишається OPEN, рішення користувача задокументовано в LR2-INT-08.
+
+Baseline до запису чистий: `lab02-preparation`, HEAD M03 `a8fad072366ac2c846b421ff554b0440ef7218f7`, тег `lab02-skill-v0` на `6b268b063cbd86a7ab83987281e0e81a885ad34f`. За повідомленням студента в M03 Ruff виявив F401 через невикористаний імпорт `typing.Annotated` у `app/api/profile.py`, студент видалив імпорт. Попередні I001 у M01 та M02 і F401 у M03 зафіксовано як матеріал для Skill v1. Під час LR2-INT-16 після вузьких дозволів Codex виконав `.\.venv\Scripts\python.exe -m pytest -q` — `95 passed, 1 warning in 25.09s`, і `.\.venv\Scripts\python.exe -m ruff check app tests --select E4,E7,E9,F,I` — `All checks passed!`. Обидві команди завершилися кодом 0, `git diff --check` пройшов. Попередження TestClient щодо httpx залишається. Ручна демонстрація G3 не підтверджена.
+
+Skill v0 застосовано вручну. Підготовлено план M04 за FR-16/18, API-14–17, TX-06/09 та LR2-T10 з межами ownership, history й per-field PATCH. Програмний патч очікує погодження користувача.
+
+Користувач погодив план, критерії та allowlist M04. На базі `a8fad072366ac2c846b421ff554b0440ef7218f7` додано API-14–17 за requirements, architecture й API contract. Створено `app/api/internships.py`, `app/services/internships.py`, `app/data/internships.py`, `app/data/history.py`, `tests/api/test_internships.py`, router підключено в `app/main.py`. Тести LR2-T10 покривають частини TC-AC-07.1/2/10/13-API, DT-08, PT-07/12, LWW-03 та AT-01 для M04. Send, модерація та їхні конкурентні сценарії очікують M05.
+
+Safety review: переглянуто нові файли, імпорти, startup, параметризований SQL, ownership/RBAC, commit і rollback, HTTP-проєкції та fixtures. Тестові бази ізольовані через `tmp_path`, дані синтетичні, зовнішніх викликів у патчі немає.
+
+Перший `.\.venv\Scripts\python.exe -m pytest -q` — `123 passed, 1 warning in 45.52s`, exit 0. Перший `.\.venv\Scripts\python.exe -m ruff check app tests --select E4,E7,E9,F,I` — I001 у довгому імпорті `app/api/internships.py`, exit 1. Codex переніс імпорт у багаторядковий блок за підказкою Ruff і повторив safety review. Після однієї спроби виправлення pytest — `123 passed, 1 warning in 43.62s` (95 попередніх і 28 нових випадків), Ruff — `All checks passed!`, обидва exit 0. `git diff --check` — exit 0, перевірки нових невідстежуваних файлів без пробільних діагностик. Попередження TestClient щодо httpx лишається. Патч очікує людського приймання та коміту.
