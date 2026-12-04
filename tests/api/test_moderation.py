@@ -1,0 +1,292 @@
+import json
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from threading import Barrier
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.clock import Clock, format_utc
+from app.config import AppConfig
+from app.data.uow import read_transaction, write_transaction
+from app.main import create_app
+from app.services.auth import SignupService
+
+COMPANY = "/api/v1/companies/me/internships"
+MODERATION = "/api/v1/moderation/internships"
+AUTH = "/api/v1/auth"
+PASSWORD = "Synthetic Review Password"
+ADMIN = "admin@example.org"
+START = datetime(2026, 12, 4, tzinfo=UTC)
+FULL = {
+    "title": "Backend", "direction": "Software", "technology_stack": ["Python", "SQL"],
+    "description": "Training", "responsibilities": "Build an API", "requirements": "Python",
+    "places": 2, "location": "Kyiv", "work_format": "Remote", "duration": "4 weeks",
+    "mentor_contact": "Synthetic mentor", "deadline": "2027-01-01",
+}
+
+
+@pytest.fixture
+def review_app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    wall = [START]
+    monkeypatch.setattr("app.services.auth.monotonic", lambda: (wall[0] - START).total_seconds())
+    clock = Clock(lambda: wall[0])
+    path = tmp_path / "reviews.sqlite3"
+    with TestClient(create_app(AppConfig(path), clock=clock)) as client:
+        company = register(client, "company@example.org", "Company Representative")
+        staff = SignupService(path, clock)
+        staff.bootstrap(ADMIN, PASSWORD)
+        moderator = moderator_headers(client, staff, "moderator@example.org")
+        yield client, path, company, moderator, staff, wall
+
+
+def register(client, email, role):
+    payload = {"email": email, "password": PASSWORD, "role": role}
+    if role == "Company Representative":
+        payload["company_name"] = "Example Company"
+    response = client.post(f"{AUTH}/signup", json=payload)
+    assert response.status_code == 201
+    return {"Authorization": f"Bearer {response.json()['token']}"}
+
+
+def moderator_headers(client, staff, email):
+    staff.provision_staff(ADMIN, PASSWORD, email, PASSWORD, "Moderator")
+    response = client.post(f"{AUTH}/login", json={"email": email, "password": PASSWORD})
+    assert response.status_code == 200
+    return {"Authorization": f"Bearer {response.json()['token']}"}
+
+
+def create(client, headers, payload):
+    response = client.post(COMPANY, headers=headers, json=payload)
+    assert response.status_code == 201
+    return response.json()["internship_id"]
+
+
+def company_command(client, headers, identifier, action="send_for_review", expected="Draft"):
+    return client.post(
+        f"{COMPANY}/{identifier}/commands", headers=headers,
+        json={"action": action, "expected_status": expected},
+    )
+
+
+def moderate(client, headers, identifier, revision, action="approve", **fields):
+    return client.post(
+        f"{MODERATION}/{identifier}/commands", headers=headers,
+        json={"action": action, "review_revision": revision, **fields},
+    )
+
+
+def persisted(path, identifier):
+    with read_transaction(path) as connection:
+        row = dict(connection.execute("SELECT * FROM internship WHERE id = ?", (identifier,)).fetchone())
+        history = [tuple(row) for row in connection.execute(
+            """SELECT previous_status, new_status, changed_at, initiator_role
+               FROM internship_status_history WHERE internship_id = ? ORDER BY id""",
+            (identifier,),
+        )]
+        return row, history
+
+
+def test_send_queue_rejection_and_resubmission(review_app):
+    client, path, company, moderator, _, wall = review_app
+    identifier = create(client, company, FULL)
+    assert client.get(MODERATION, headers=moderator).json() == []
+    assert client.get(f"{MODERATION}/{identifier}", headers=moderator).status_code == 404
+    wall[0] += timedelta(seconds=1)
+    send = company_command(client, company, identifier)
+    assert send.status_code == 200
+    assert send.json()["status"] == "Pending Review"
+    assert "review_revision" not in send.json()
+    view = {"internship_id": identifier, "company_name": "Example Company",
+            "status": "Pending Review", "review_revision": 1, **FULL}
+    assert client.get(MODERATION, headers=moderator).json() == [view]
+    assert client.get(f"{MODERATION}/{identifier}", headers=moderator).json() == view
+    assert client.get(MODERATION, headers=company).status_code == 403
+    assert client.get(MODERATION).status_code == 401
+    assert company_command(client, moderator, identifier).status_code == 403
+    wall[0] += timedelta(seconds=1)
+    result = moderate(client, moderator, identifier, 1, "reject", comment="  More detail  ")
+    assert result.status_code == 200
+    assert result.json() == {"internship_id": identifier, "action": "reject", "resulting_status": "Rejected"}
+    rejected = persisted(path, identifier)
+    assert rejected[0]["last_rejection_comment"] == "More detail"
+    assert json.loads(rejected[0]["last_rejected_snapshot"]) == FULL
+    assert rejected[0]["review_revision"] == 1
+    assert client.get(MODERATION, headers=moderator).json() == []
+    assert company_command(client, company, identifier, expected="Rejected").json()["code"] == "NO_CORRECTIONS"
+    assert persisted(path, identifier) == rejected
+    for fields in ({"title": " Changed "}, {"title": FULL["title"]}):
+        assert client.patch(f"{COMPANY}/{identifier}", headers=company, json=fields).status_code == 200
+    assert company_command(client, company, identifier, expected="Rejected").json()["code"] == "NO_CORRECTIONS"
+    assert client.patch(f"{COMPANY}/{identifier}", headers=company, json={"places": 3}).status_code == 200
+    assert company_command(client, company, identifier, expected="Rejected").status_code == 200
+    pending = persisted(path, identifier)
+    assert pending[0]["review_revision"] == 2
+    assert pending[0]["last_rejected_snapshot"] == rejected[0]["last_rejected_snapshot"]
+    stale = moderate(client, moderator, identifier, 1, "reject", comment="Must never replace")
+    assert stale.status_code == 409
+    assert stale.json() == {"code": "STALE_REVIEW", "message": "Дія недоступна"}
+    assert persisted(path, identifier) == pending
+    assert moderate(client, moderator, identifier, 3).status_code == 404
+    assert persisted(path, identifier) == pending
+    approved = moderate(client, moderator, identifier, 2)
+    assert approved.status_code == 200
+    assert approved.json() == {
+        "internship_id": identifier, "action": "approve", "resulting_status": "Published",
+    }
+    row, history = persisted(path, identifier)
+    assert row["review_revision"] == 2
+    assert [(before, after) for before, after, _, _ in history] == [
+        (None, "Draft"), ("Draft", "Pending Review"), ("Pending Review", "Rejected"),
+        ("Rejected", "Pending Review"), ("Pending Review", "Published"),
+    ]
+    assert [role for _, _, _, role in history] == [
+        "Company Representative", "Company Representative", "Moderator",
+        "Company Representative", "Moderator",
+    ]
+
+
+def test_invalid_commands_and_unknown_cycles_leave_rows_unchanged(review_app):
+    client, path, company, moderator, _, _ = review_app
+    identifier = create(client, company, {})
+    before = persisted(path, identifier)
+    incomplete = company_command(client, company, identifier)
+    assert incomplete.status_code == 409
+    assert incomplete.json()["code"] == "INCOMPLETE_DRAFT"
+    assert {item["field"] for item in incomplete.json()["field_errors"]} == set(FULL)
+    assert company_command(client, company, identifier, "close", "Draft").json()["code"] == "STATE_CONFLICT"
+    assert company_command(client, company, identifier, "close", "Published").json()["code"] == "STALE_STATE"
+    unknown = moderate(client, moderator, identifier, 1)
+    assert unknown.status_code == 404
+    assert unknown.json() == moderate(client, moderator, identifier + 100, 1).json()
+    for payload in (
+        {"action": "approve"}, {"action": "approve", "review_revision": 1, "comment": None},
+        {"action": "reject", "review_revision": 1, "comment": "x" * 501},
+        *({"action": "approve", "review_revision": bad} for bad in [True, 1.0, "1", 0, -1, 2**63]),
+    ):
+        response = client.post(f"{MODERATION}/{identifier + 100}/commands", headers=moderator, json=payload)
+        assert response.status_code == 422
+    assert persisted(path, identifier) == before
+
+
+@pytest.mark.parametrize("comment", [None, "  ", "x" * 500])
+def test_reject_comment_boundary(review_app, comment):
+    client, path, company, moderator, _, _ = review_app
+    identifier = create(client, company, FULL)
+    assert company_command(client, company, identifier).status_code == 200
+    assert moderate(client, moderator, identifier, 1, "reject", comment=comment).status_code == 200
+    result = client.get(f"{COMPANY}/{identifier}", headers=company).json()
+    assert result["last_rejection_comment"] == ((comment or "").strip() or None)
+    assert len(persisted(path, identifier)[1]) == 3
+
+
+def test_two_moderators_same_revision_only_one_commits(review_app):
+    client, path, company, moderator, staff, _ = review_app
+    second = moderator_headers(client, staff, "second@example.org")
+    identifier = create(client, company, FULL)
+    assert company_command(client, company, identifier).status_code == 200
+    for headers in (moderator, second):
+        assert client.get(f"{MODERATION}/{identifier}", headers=headers).json()["review_revision"] == 1
+    barrier = Barrier(2, timeout=10)
+
+    def decide(headers, comment):
+        barrier.wait()
+        return moderate(client, headers, identifier, 1, "reject", comment=comment)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        one = pool.submit(decide, moderator, "First decision")
+        two = pool.submit(decide, second, "Second decision")
+        first_result, second_result = one.result(timeout=15), two.result(timeout=15)
+    assert sorted([first_result.status_code, second_result.status_code]) == [200, 409]
+    loser = second_result if first_result.status_code == 200 else first_result
+    assert loser.json() == {"code": "STALE_REVIEW", "message": "Дія недоступна"}
+    committed = persisted(path, identifier)
+    row, history = committed
+    assert row["last_rejection_comment"] == (
+        "First decision" if first_result.status_code == 200 else "Second decision"
+    )
+    assert row["review_revision"] == 1
+    assert json.loads(row["last_rejected_snapshot"]) == FULL
+    assert len(history) == 3 and history[-1][:2] == ("Pending Review", "Rejected")
+    assert moderate(client, moderator, identifier, 1).status_code == 409
+    assert persisted(path, identifier) == committed
+
+
+@pytest.mark.parametrize("stage", ["send", "reject", "close"])
+def test_history_fault_rolls_back_whole_transition(review_app, stage):
+    client, path, company, moderator, _, wall = review_app
+    identifier = create(client, company, FULL)
+    if stage != "send":
+        assert company_command(client, company, identifier).status_code == 200
+    if stage == "close":
+        assert moderate(client, moderator, identifier, 1).status_code == 200
+    before = persisted(path, identifier)
+    wall[0] += timedelta(seconds=2)
+    with write_transaction(path) as transaction:
+        transaction.connection.execute(
+            """CREATE TRIGGER reject_review_history BEFORE INSERT ON internship_status_history
+               BEGIN SELECT RAISE(ABORT, 'synthetic transition failure'); END"""
+        )
+        transaction.commit()
+    if stage == "reject":
+        response = moderate(client, moderator, identifier, 1, "reject", comment="Never persists")
+    elif stage == "close":
+        response = company_command(client, company, identifier, "close", "Published")
+    else:
+        response = company_command(client, company, identifier)
+    assert response.status_code == 500
+    assert response.json()["code"] == "INTERNAL_ERROR"
+    assert persisted(path, identifier) == before
+
+
+def test_close_preserves_existing_applications_and_history(review_app):
+    client, path, company, moderator, _, _ = review_app
+    identifier = create(client, company, FULL)
+    assert company_command(client, company, identifier).status_code == 200
+    assert moderate(client, moderator, identifier, 1).status_code == 200
+    register(client, "student@example.org", "Student")
+    timestamp = format_utc(START)
+    with write_transaction(path) as transaction:
+        connection = transaction.connection
+        student = connection.execute("SELECT student_id FROM student_profile").fetchone()[0]
+        application = connection.execute(
+            """INSERT INTO application(student_id, internship_id, status, submitted_at, created_at, updated_at)
+               VALUES (?, ?, 'Submitted', ?, ?, ?) RETURNING id""",
+            (student, identifier, timestamp, timestamp, timestamp),
+        ).fetchone()[0]
+        connection.execute(
+            """INSERT INTO application_status_history
+               (application_id, previous_status, new_status, changed_at, initiator_role)
+               VALUES (?, NULL, 'Submitted', ?, 'Student')""", (application, timestamp),
+        )
+        transaction.commit()
+
+    def applications():
+        with read_transaction(path) as connection:
+            return (
+                [tuple(row) for row in connection.execute("SELECT * FROM application")],
+                [tuple(row) for row in connection.execute("SELECT * FROM application_status_history")],
+            )
+
+    before = applications()
+    response = company_command(client, company, identifier, "close", "Published")
+    assert response.status_code == 200 and response.json()["status"] == "Closed"
+    row, history = persisted(path, identifier)
+    assert row["review_revision"] == 1
+    assert history[-1][:2] == ("Published", "Closed")
+    assert applications() == before
+    assert company_command(client, company, identifier, "close", "Closed").status_code == 409
+    assert applications() == before
+
+
+def test_inconsistent_revision_history_fails_closed(review_app):
+    client, path, company, moderator, _, _ = review_app
+    identifier = create(client, company, FULL)
+    assert company_command(client, company, identifier).status_code == 200
+    with write_transaction(path) as transaction:
+        transaction.connection.execute("UPDATE internship SET review_revision = 2 WHERE id = ?", (identifier,))
+        transaction.commit()
+    before = persisted(path, identifier)
+    assert moderate(client, moderator, identifier, 1).status_code == 500
+    assert persisted(path, identifier) == before

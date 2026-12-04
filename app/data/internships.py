@@ -1,7 +1,7 @@
 """Company-scoped internship persistence."""
 
 import json
-from dataclasses import astuple, dataclass, fields
+from dataclasses import asdict, astuple, dataclass, fields
 from sqlite3 import Connection, Row
 
 
@@ -29,6 +29,7 @@ class Internship:
     editable: InternshipFields
     last_rejection_comment: str | None
     last_rejected_snapshot: dict[str, object] | None
+    review_revision: int
 
 
 def _from_row(row: Row) -> Internship:
@@ -38,6 +39,7 @@ def _from_row(row: Row) -> Internship:
     return Internship(
         row["id"], row["company_id"], row["status"], InternshipFields(**values),
         row["last_rejection_comment"], json.loads(snapshot) if snapshot is not None else None,
+        row["review_revision"],
     )
 
 
@@ -91,3 +93,43 @@ def update_owned(
            WHERE company_id = ? AND id = ?""",
         (*_parameters(editable), timestamp, current.company_id, current.internship_id),
     )
+
+
+def find_for_review(connection: Connection, internship_id: int) -> tuple[Internship, str] | None:
+    row = connection.execute(
+        """SELECT internship.*, company.name AS company_name
+           FROM internship JOIN company ON company.id = internship.company_id
+           WHERE internship.id = ?""",
+        (internship_id,),
+    ).fetchone()
+    return (_from_row(row), row["company_name"]) if row is not None else None
+
+
+def list_pending(connection: Connection) -> list[tuple[Internship, str]]:
+    rows = connection.execute(
+        """SELECT internship.*, company.name AS company_name
+           FROM internship JOIN company ON company.id = internship.company_id
+           WHERE internship.status = 'Pending Review' ORDER BY internship.id"""
+    )
+    return [(_from_row(row), row["company_name"]) for row in rows]
+
+
+def transition(
+    connection: Connection, current: Internship, target: str, timestamp: str,
+    *, rejection_comment: str | None = None,
+) -> int:
+    snapshot = None
+    if target == "Rejected":
+        snapshot = json.dumps(asdict(current.editable), ensure_ascii=False)
+    return connection.execute(
+        """UPDATE internship
+           SET status = ?, updated_at = ?, review_revision = review_revision + ?,
+               last_rejected_snapshot = CASE WHEN ? = 'Rejected' THEN ? ELSE last_rejected_snapshot END,
+               last_rejection_comment = CASE WHEN ? = 'Rejected' THEN ? ELSE last_rejection_comment END
+           WHERE id = ? AND company_id = ? AND status = ? AND review_revision = ?""",
+        (
+            target, timestamp, int(target == "Pending Review"), target, snapshot,
+            target, rejection_comment, current.internship_id, current.company_id,
+            current.status, current.review_revision,
+        ),
+    ).rowcount

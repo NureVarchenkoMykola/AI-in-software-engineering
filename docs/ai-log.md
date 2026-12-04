@@ -327,3 +327,13 @@ Skill v0 застосовано вручну. Підготовлено план 
 Safety review: переглянуто нові файли, імпорти, startup, параметризований SQL, ownership/RBAC, commit і rollback, HTTP-проєкції та fixtures. Тестові бази ізольовані через `tmp_path`, дані синтетичні, зовнішніх викликів у патчі немає.
 
 Перший `.\.venv\Scripts\python.exe -m pytest -q` — `123 passed, 1 warning in 45.52s`, exit 0. Перший `.\.venv\Scripts\python.exe -m ruff check app tests --select E4,E7,E9,F,I` — I001 у довгому імпорті `app/api/internships.py`, exit 1. Codex переніс імпорт у багаторядковий блок за підказкою Ruff і повторив safety review. Після однієї спроби виправлення pytest — `123 passed, 1 warning in 43.62s` (95 попередніх і 28 нових випадків), Ruff — `All checks passed!`, обидва exit 0. `git diff --check` — exit 0, перевірки нових невідстежуваних файлів без пробільних діагностик. Попередження TestClient щодо httpx лишається. Патч очікує людського приймання та коміту.
+
+---
+
+## LR2-INT-18 — M05: Send, moderation and Close
+
+Користувач прийняв M04, створив коміт і погодив план M05. Codex підтвердив чистий baseline `lab02-preparation` на `2eb4282532309261b8549e4e3e75f043b63bc25a`, тег `lab02-skill-v0` на `6b268b063cbd86a7ab83987281e0e81a885ad34f`. Skill v0 застосовано вручну.
+
+За requirements, architecture й API contract реалізовано API-18–21, I01–I05, TX-06/07. У `app/api/internships.py`, `app/services/internships.py`, `app/data/internships.py` і `app/data/history.py` додано company commands, чергу й рішення Moderator, перевірку циклів через історію та умовний перехід за статусом і ревізією. `tests/api/test_moderation.py` охоплює M05-частини LR2-T11–T13, TC-AC-07.3/8/12-API, MAT-INT-12/42/23/24/35/51, PT-14, DT-13, CT-04, MOD-03/04 і CLOSED-08. Окремо перевірено відсутність змін за STALE_REVIEW, конкуренцію двох модераторів і rollback стану, ревізії, snapshot, коментаря й історії при відмові вставки. Наскрізні Closed-guards каталогу й заявок потребують наступних підзрізів.
+
+Safety review охопив повний патч, імпорти, підключення router, проєкції, параметризований SQL, write TX, RBAC/ownership і fixtures. Тестові БД ізольовані через `tmp_path`, дані синтетичні. Перший `.\.venv\Scripts\python.exe -m pytest -q` — `134 passed, 1 warning in 78.15s`, exit 0. Перший `.\.venv\Scripts\python.exe -m ruff check app tests --select E4,E7,E9,F,I` — I001 у розширеному імпорті Pydantic, exit 1. Одне механічне виправлення імпорту за підказкою Ruff і повторний safety review. Повторний pytest — `134 passed, 1 warning in 75.47s` (123 попередні та 11 нових випадків), Ruff — `All checks passed!`, обидва exit 0. Зберігається відоме попередження TestClient щодо httpx. `git diff --check` пройшов, новий файл без пробільних діагностик. Патч очікує людського приймання.

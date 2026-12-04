@@ -1,4 +1,4 @@
-"""Company internship management routes and their public schemas."""
+"""Company internship management and moderator review routes."""
 
 import re
 from datetime import date
@@ -9,7 +9,14 @@ from fastapi import APIRouter, Depends, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPBearer
-from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    TypeAdapter,
+    ValidationInfo,
+    field_validator,
+)
 
 from app.api.auth import _invalid_request, _json_body
 from app.api.dependencies import bearer_digest, require_roles
@@ -17,9 +24,11 @@ from app.api.errors import NO_STORE, AuthErrorResponse, AuthRoute, error_respons
 from app.data.internships import InternshipFields
 from app.services.auth import SignupService
 from app.services.internships import (
+    CompanyCommandConflict,
     InternshipNotFound,
     InternshipService,
     InternshipStateConflict,
+    StaleReview,
 )
 
 _MAX_ID = 2**63 - 1
@@ -82,11 +91,9 @@ class InternshipPatch(InternshipCreate):
     model_config = ConfigDict(json_schema_extra={"minProperties": 1})
 
 
-class CompanyInternshipRepresentation(InternshipCreate):
+class _InternshipRepresentationFields(InternshipCreate):
     internship_id: int
-    company_id: int
     company_name: str
-    status: Literal["Draft", "Pending Review", "Published", "Rejected", "Closed"]
     title: str | None = Field()
     direction: str | None = Field()
     technology_stack: list[str] = Field(max_length=50)
@@ -99,8 +106,87 @@ class CompanyInternshipRepresentation(InternshipCreate):
     duration: str | None = Field()
     mentor_contact: str | None = Field()
     deadline: str | None = Field()
+
+
+_InternshipStatus = Literal["Draft", "Pending Review", "Published", "Rejected", "Closed"]
+
+
+class CompanyInternshipRepresentation(_InternshipRepresentationFields):
+    company_id: int
+    status: _InternshipStatus
     allowed_actions: list[Literal["edit", "send_for_review", "close", "applications"]]
     last_rejection_comment: str | None = None
+
+
+class ModeratorReviewRepresentation(_InternshipRepresentationFields):
+    status: Literal["Pending Review"]
+    review_revision: Annotated[int, Field(ge=1, le=_MAX_ID)]
+
+
+class CompanyInternshipCommand(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+
+    action: Literal["send_for_review", "close"]
+    expected_status: _InternshipStatus
+
+
+class _ReviewCommand(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+
+    review_revision: Annotated[int, Field(ge=1, le=_MAX_ID)]
+
+
+class ApproveCommand(_ReviewCommand):
+    action: Literal["approve"]
+
+
+class RejectCommand(_ReviewCommand):
+    action: Literal["reject"]
+    comment: str | None = None
+
+    @field_validator("comment")
+    @classmethod
+    def normalize_comment(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        value = value.strip()
+        if len(value) > 500:
+            raise ValueError("Comment is too long")
+        value.encode("utf-8")
+        return value or None
+
+
+_MODERATION_COMMAND = TypeAdapter(Annotated[ApproveCommand | RejectCommand, Field(discriminator="action")])
+
+
+class ModerationResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    internship_id: int
+    action: Literal["approve", "reject"]
+    resulting_status: Literal["Published", "Rejected"]
+
+
+class _FieldError(BaseModel):
+    field: str
+    message: str
+
+
+class _CompanyCommandError(AuthErrorResponse):
+    field_errors: list[_FieldError] | None = None
+
+
+def _company_conflict(error: CompanyCommandConflict) -> JSONResponse:
+    if error.code == "INCOMPLETE_DRAFT":
+        body = _CompanyCommandError(
+            code=error.code,
+            message="Заповніть та перевірте обов’язкові поля",
+            field_errors=[_FieldError(field=name, message="Обов’язкове поле") for name in error.missing],
+        )
+        return JSONResponse(body.model_dump(), status_code=409, headers=NO_STORE)
+    if error.code == "NO_CORRECTIONS":
+        return error_response(409, error.code, "Спочатку збережіть виправлення")
+    return error_response(409, error.code, "Дія недоступна")
 
 
 def _not_found() -> JSONResponse:
@@ -124,8 +210,12 @@ async def _unexpected_input(request: Request) -> bool:
 
 
 def _request_body(model: type[BaseModel]) -> dict[str, object]:
+    return _request_body_schema(model.model_json_schema())
+
+
+def _request_body_schema(schema: dict[str, object]) -> dict[str, object]:
     return {"requestBody": {"required": True, "content": {
-        "application/json": {"schema": model.model_json_schema()}
+        "application/json": {"schema": schema}
     }}}
 
 
@@ -224,6 +314,117 @@ def internship_router(path: Path, auth: SignupService) -> APIRouter:
             return _not_found()
         except InternshipStateConflict:
             return error_response(409, "STATE_CONFLICT", "Дія недоступна")
+        response.headers.update(NO_STORE)
+        return result
+
+    @router.post(
+        "/{internship_id}/commands", operation_id="commandCompanyInternship",
+        response_model=CompanyInternshipRepresentation, response_model_exclude_unset=True,
+        responses={
+            **{code: {"model": AuthErrorResponse} for code in (400, 404, 413, 415)},
+            409: {"model": _CompanyCommandError},
+        },
+        openapi_extra=_request_body(CompanyInternshipCommand),
+    )
+    async def command_internship(internship_id: str, request: Request, response: Response):
+        identifier = _positive_id(internship_id)
+        if identifier is None:
+            return _invalid_request()
+        digest = bearer_digest(request)
+        try:
+            await run_in_threadpool(service.get, digest, identifier)
+        except InternshipNotFound:
+            return _not_found()
+        payload = await _json_body(request)
+        if isinstance(payload, JSONResponse):
+            return payload
+        if request.query_params:
+            return _invalid_request()
+        try:
+            command = CompanyInternshipCommand.model_validate(payload)
+        except ValueError:
+            return _invalid_request()
+        try:
+            result = await run_in_threadpool(
+                service.company_command, digest, identifier, command.action, command.expected_status
+            )
+        except InternshipNotFound:
+            return _not_found()
+        except CompanyCommandConflict as error:
+            return _company_conflict(error)
+        response.headers.update(NO_STORE)
+        return result
+
+    combined = APIRouter()
+    combined.include_router(router)
+    combined.include_router(_moderation_router(service, auth))
+    return combined
+
+
+def _moderation_router(service: InternshipService, auth: SignupService) -> APIRouter:
+    router = APIRouter(
+        prefix="/api/v1/moderation/internships",
+        route_class=AuthRoute,
+        dependencies=[Depends(HTTPBearer(auto_error=False)), Depends(require_roles(auth, "Moderator"))],
+        responses={code: {"model": AuthErrorResponse} for code in (401, 403, 422, 500)},
+    )
+
+    @router.get(
+        "", operation_id="listModerationQueue", response_model=list[ModeratorReviewRepresentation],
+    )
+    async def list_queue(request: Request, response: Response):
+        if await _unexpected_input(request):
+            return _invalid_request()
+        response.headers.update(NO_STORE)
+        return await run_in_threadpool(service.moderation_queue, bearer_digest(request))
+
+    @router.get(
+        "/{internship_id}", operation_id="getModerationInternship",
+        response_model=ModeratorReviewRepresentation, responses={404: {"model": AuthErrorResponse}},
+    )
+    async def get_review(internship_id: str, request: Request, response: Response):
+        identifier = _positive_id(internship_id)
+        if identifier is None:
+            return _invalid_request()
+        try:
+            result = await run_in_threadpool(service.moderation_detail, bearer_digest(request), identifier)
+        except InternshipNotFound:
+            return _not_found()
+        if await _unexpected_input(request):
+            return _invalid_request()
+        response.headers.update(NO_STORE)
+        return result
+
+    @router.post(
+        "/{internship_id}/commands", operation_id="moderateInternship", response_model=ModerationResult,
+        responses={code: {"model": AuthErrorResponse} for code in (400, 404, 409, 413, 415)},
+        openapi_extra=_request_body_schema({
+            "oneOf": [ApproveCommand.model_json_schema(), RejectCommand.model_json_schema()],
+        }),
+    )
+    async def moderate_internship(internship_id: str, request: Request, response: Response):
+        identifier = _positive_id(internship_id)
+        if identifier is None:
+            return _invalid_request()
+        payload = await _json_body(request)
+        if isinstance(payload, JSONResponse):
+            return payload
+        if request.query_params:
+            return _invalid_request()
+        try:
+            command = _MODERATION_COMMAND.validate_python(payload)
+        except ValueError:
+            return _invalid_request()
+        comment = command.comment if isinstance(command, RejectCommand) else None
+        try:
+            result = await run_in_threadpool(
+                service.moderate, bearer_digest(request), identifier,
+                command.review_revision, command.action, comment,
+            )
+        except InternshipNotFound:
+            return _not_found()
+        except StaleReview:
+            return error_response(409, "STALE_REVIEW", "Дія недоступна")
         response.headers.update(NO_STORE)
         return result
 
