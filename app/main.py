@@ -1,0 +1,100 @@
+"""FastAPI factory and API-01 readiness endpoint."""
+
+import sqlite3
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Annotated, Literal
+from zoneinfo import ZoneInfoNotFoundError
+
+from fastapi import Depends, FastAPI, Request, Response
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel
+
+from app.clock import Clock
+from app.config import AppConfig
+from app.data.db import initialize_db
+from app.data.uow import read_transaction
+
+_NO_STORE = {"Cache-Control": "no-store"}
+
+
+class HealthResponse(BaseModel):
+    status: Literal["ok"] = "ok"
+
+
+class ErrorResponse(BaseModel):
+    code: str
+    message: str
+
+
+def _error(status: int, code: str, message: str) -> JSONResponse:
+    body = ErrorResponse(code=code, message=message)
+    return JSONResponse(body.model_dump(), status_code=status, headers=_NO_STORE)
+
+
+def _check_database(path: Path) -> None:
+    if not path.is_file():
+        raise FileNotFoundError("SQLite database file is unavailable")
+    with read_transaction(path) as connection:
+        connection.execute("SELECT id FROM user_account LIMIT 1").fetchone()
+
+
+async def _has_unexpected_input(request: Request) -> bool:
+    if request.query_params:
+        return True
+    async for chunk in request.stream():
+        if chunk:
+            return True
+    return False
+
+
+def create_app(config: AppConfig | None = None, *, clock: Clock | None = None) -> FastAPI:
+    """Build the app. SQLite is initialized only when its lifespan starts."""
+    settings = AppConfig.from_env() if config is None else config
+    app_clock = Clock() if clock is None else clock
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        app_clock.kyiv_date()
+        await run_in_threadpool(initialize_db, settings.db_path)
+        await run_in_threadpool(_check_database, settings.db_path)
+        app.state.ready = True
+        try:
+            yield
+        finally:
+            app.state.ready = False
+
+    app = FastAPI(title="Student Internship Manager", lifespan=lifespan)
+    app.state.ready = False
+
+    @app.get(
+        "/health",
+        operation_id="health",
+        response_model=HealthResponse,
+        responses={
+            422: {"model": ErrorResponse},
+            500: {"model": ErrorResponse},
+        },
+    )
+    def health(
+        response: Response,
+        unexpected_input: Annotated[bool, Depends(_has_unexpected_input)],
+    ) -> HealthResponse | JSONResponse:
+        if unexpected_input:
+            return _error(422, "VALIDATION_ERROR", "Некоректні вхідні дані")
+        if not app.state.ready:
+            return _error(500, "INTERNAL_ERROR", "Внутрішня помилка системи")
+        try:
+            _check_database(settings.db_path)
+        except (OSError, sqlite3.Error, RuntimeError):
+            return _error(500, "INTERNAL_ERROR", "Внутрішня помилка системи")
+        try:
+            app_clock.kyiv_date()
+        except (ValueError, ZoneInfoNotFoundError):
+            return _error(500, "CLOCK_UNSAFE", "Тимчасово неможливо безпечно виконати операцію")
+        response.headers.update(_NO_STORE)
+        return HealthResponse()
+
+    return app
