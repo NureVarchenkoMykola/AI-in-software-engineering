@@ -254,3 +254,88 @@ def test_signup_transport_errors(signup_app, body, media_type, status, code) -> 
     assert response.status_code == status
     assert response.json()["code"] == code
     assert row_counts(path) == (0, 0, 0, 0)
+
+
+LOGIN = "/api/v1/auth/login"
+LOGOUT = "/api/v1/auth/logout"
+
+
+def test_login_logout_and_independent_sessions(signup_app, caplog) -> None:
+    client, path = signup_app
+    initial = client.post(SIGNUP, json=STUDENT).json()
+    login = client.post(LOGIN, json={"email": " STUDENT@EXAMPLE.ORG ", "password": PASSWORD})
+    assert login.status_code == 200
+    assert login.headers["cache-control"] == "no-store"
+    result = login.json()
+    assert set(result) == {"token", "expires_at", "role"}
+    assert result["role"] == "Student"
+    assert result["token"] != initial["token"]
+    assert row_counts(path) == (1, 1, 0, 2)
+    with read_transaction(path) as connection:
+        row = connection.execute(
+            "SELECT token_hash, created_at, expires_at FROM session ORDER BY id DESC LIMIT 1"
+        ).fetchone()
+        assert row["token_hash"] == sha256(result["token"].encode("ascii")).digest()
+        assert row["expires_at"] == result["expires_at"]
+        assert datetime.fromisoformat(row["expires_at"]) - datetime.fromisoformat(
+            row["created_at"]
+        ) == timedelta(hours=24)
+    headers = {"Authorization": f"Bearer {result['token']}"}
+    response = client.post(LOGOUT, headers=headers)
+    assert response.status_code == 204
+    assert response.content == b""
+    assert "content-type" not in response.headers
+    assert response.headers["cache-control"] == "no-store"
+    repeated = client.post(LOGOUT, headers=headers)
+    assert repeated.status_code == 401
+    assert repeated.json()["code"] == "AUTH_REQUIRED"
+    assert repeated.headers["www-authenticate"] == "Bearer"
+    assert client.post(LOGOUT, headers={"Authorization": f"Bearer {initial['token']}"}).status_code == 204
+    assert PASSWORD not in caplog.text
+    assert result["token"] not in caplog.text
+
+
+def test_login_unknown_and_wrong_password_are_indistinguishable(signup_app) -> None:
+    client, path = signup_app
+    assert client.post(SIGNUP, json=STUDENT).status_code == 201
+    wrong = client.post(LOGIN, json={"email": STUDENT["email"], "password": "wrong"})
+    unknown = client.post(LOGIN, json={"email": "unknown@example.org", "password": "wrong"})
+    assert wrong.status_code == unknown.status_code == 401
+    assert wrong.content == unknown.content
+    assert wrong.json() == {"code": "INVALID_CREDENTIALS", "message": "Не вдалося увійти"}
+    invalid = client.post(LOGIN, json={"email": STUDENT["email"], "password": ""})
+    assert invalid.status_code == 422
+    assert row_counts(path) == (1, 1, 0, 1)
+
+
+@pytest.mark.parametrize("header", [None, "Basic YQ==", "Bearer invalid", "Bearer " + "A" * 43])
+def test_logout_rejects_missing_invalid_and_unknown_bearer(signup_app, header) -> None:
+    client, path = signup_app
+    headers = {"Authorization": header} if header else {}
+    response = client.post(LOGOUT, headers=headers)
+    assert response.status_code == 401
+    assert response.headers["www-authenticate"] == "Bearer"
+    assert response.json()["code"] == "AUTH_REQUIRED"
+    assert row_counts(path) == (0, 0, 0, 0)
+
+
+def test_login_session_insert_failure_and_concurrent_logout(signup_app) -> None:
+    client, path = signup_app
+    token = client.post(SIGNUP, json=STUDENT).json()["token"]
+    with write_transaction(path) as transaction:
+        transaction.connection.execute(
+            """CREATE TRIGGER reject_login_session BEFORE INSERT ON session
+               BEGIN SELECT RAISE(ABORT, 'synthetic fault'); END"""
+        )
+        transaction.commit()
+    failed = client.post(LOGIN, json={"email": STUDENT["email"], "password": PASSWORD})
+    assert failed.status_code == 500
+    assert failed.json()["code"] == "INTERNAL_ERROR"
+    assert row_counts(path) == (1, 1, 0, 1)
+    headers = {"Authorization": f"Bearer {token}"}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(client.post, LOGOUT, headers=headers)
+        second = pool.submit(client.post, LOGOUT, headers=headers)
+        assert sorted([first.result(timeout=10).status_code, second.result(timeout=10).status_code]) == [
+            204, 401
+        ]
