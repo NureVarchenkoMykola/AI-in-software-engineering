@@ -23,7 +23,10 @@ def matches_company_id(record: CataloguePredicateInput, company_id: int | None) 
 def matches_work_format(
     record: CataloguePredicateInput, work_format: Literal["Remote", "Office"] | None
 ) -> bool:
-    raise NotImplementedError("Reserved for the M07 experiment")
+    if work_format is None:
+        return True
+
+    return record.work_format == work_format
 
 
 def deadline_expired(deadline: str | None, now: datetime) -> bool:
