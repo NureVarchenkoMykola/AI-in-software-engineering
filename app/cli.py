@@ -6,11 +6,13 @@ import sqlite3
 import sys
 import warnings
 from collections.abc import Sequence
+from pathlib import Path
 
 from argon2.exceptions import HashingError, VerificationError
 
 from app.clock import Clock
 from app.config import AppConfig
+from app.data.backup import create_backup, restore_isolated
 from app.data.db import initialize_db
 from app.services.auth import (
     STAFF_ROLES,
@@ -42,6 +44,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     provision = commands.add_parser("create-staff")
     provision.add_argument("--role", choices=STAFF_ROLES, required=True)
     commands.add_parser("purge-sessions", help="Remove one batch of retention-eligible sessions")
+    backup = commands.add_parser("backup", help="Create a verified SQLite backup")
+    backup.add_argument("--directory", type=Path, required=True, help="Protected backup directory")
+    restore = commands.add_parser("restore-test", help="Prepare and verify a separate offline restore")
+    restore.add_argument("--backup", type=Path, required=True)
+    restore.add_argument("--destination", type=Path, required=True)
+    restore.add_argument("--maintenance", action="store_true", required=True,
+                         help="Confirm the API for the restore target is stopped")
     recovery = commands.add_parser("clock-recovery")
     recovery.add_argument(
         "--maintenance", action="store_true", required=True,
@@ -68,6 +77,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 service.provision_staff(admin_email, admin_password, email, password, args.role)
             elif args.command == "purge-sessions":
                 service.purge_sessions(admin_email, admin_password)
+            elif args.command == "backup":
+                now = service.authorize_database_maintenance(admin_email, admin_password)
+                create_backup(path, args.directory, now)
+            elif args.command == "restore-test":
+                now = service.authorize_database_maintenance(admin_email, admin_password)
+                restore_isolated(path, args.backup, args.destination, now)
             else:
                 service.revoke_sessions_after_clock_recovery(admin_email, admin_password)
     except CommitOutcomeUnknown:

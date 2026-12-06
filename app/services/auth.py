@@ -244,6 +244,13 @@ class SignupService:
             count = accounts.purge_old_sessions(connection, cutoff)
         return count
 
+    def authorize_database_maintenance(self, admin_email: str, admin_password: str) -> datetime:
+        email = normalize_email(admin_email)
+        verified = self._verify_credentials(email, admin_password, ("System Administrator",))
+        with read_transaction(self._path) as connection:
+            self._recheck_credentials(connection, email, verified)
+            return self._checked_now()
+
     def revoke_sessions_after_clock_recovery(self, admin_email: str, admin_password: str) -> int:
         email = normalize_email(admin_email)
         verified = self._verify_credentials(email, admin_password, ("System Administrator",))

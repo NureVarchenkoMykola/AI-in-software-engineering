@@ -95,3 +95,10 @@ def revoke_active_sessions(connection: sqlite3.Connection, timestamp: str) -> in
         "UPDATE session SET revoked_at = ? WHERE revoked_at IS NULL AND expires_at > ?",
         (timestamp, timestamp),
     ).rowcount
+
+
+def revoke_restored_sessions(connection: sqlite3.Connection, timestamp: str) -> None:
+    connection.execute(
+        "UPDATE session SET revoked_at = ? WHERE revoked_at IS NULL",
+        (timestamp,),
+    )
