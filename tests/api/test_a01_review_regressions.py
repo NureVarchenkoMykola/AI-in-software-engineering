@@ -22,6 +22,8 @@ M09_OPENAPI = "9f92a0e89528ab9733504015d667d7351d8b9f57a06663464ab30c2f3274d5cf"
 M10_OPENAPI = "48cd3f4664761d83204016a02d29a3e396b0f3e9b128355e7958c7e3e3f34be7"
 # Captured from the accepted M11 commit before the M12 changes.
 M11_OPENAPI = "16cc2bd37f38bee528d0298e84d468408d4123903e8db48b822cd6983333e1d8"
+# Captured from the accepted M12 commit before the M13 changes.
+M12_OPENAPI = "7b6532add433c380345b34258d2646a8c780b45bf0ce53b58c663b1b38534b51"
 
 
 @pytest.mark.parametrize("method", ["list_company_internships", "moderation_queue", "catalogue"])
@@ -37,6 +39,20 @@ def test_api_modules_import_and_openapi_matches_ai_draft(tmp_path):
     assert isinstance(app, FastAPI)
     document = app.openapi()
     paths = document["paths"]
+    for path, method, operation_id in (
+        ("/api/v1/students/me/dashboard", "get", "getDashboard"),
+        ("/api/v1/students/me/notifications/{notification_id}/mark-read", "post", "markNotificationRead"),
+    ):
+        path_item = paths[path]
+        assert path_item.pop(method)["operationId"] == operation_id
+        if not path_item:
+            del paths[path]
+    schemas = document["components"]["schemas"]
+    for name in ("DashboardRepresentation", "NotificationRepresentation", "NotificationReadResult"):
+        assert schemas.pop(name)["title"] == name
+    snapshot = json.dumps(document, sort_keys=True).encode("utf-8")
+    assert hashlib.sha256(snapshot).hexdigest() == M12_OPENAPI
+
     candidate_path = "/api/v1/companies/me/internships/{internship_id}/candidates"
     command_path = candidate_path + "/{reference}/status-commands"
     command_path_item = paths[command_path]
@@ -50,7 +66,6 @@ def test_api_modules_import_and_openapi_matches_ai_draft(tmp_path):
     assert candidate_path_item.pop("get")["operationId"] == "listCandidates"
     if not candidate_path_item:
         del paths[candidate_path]
-    schemas = document["components"]["schemas"]
     assert schemas.pop("CandidatesResponse")["title"] == "CandidatesResponse"
     assert schemas.pop("CandidateRepresentation")["title"] == "CandidateRepresentation"
     snapshot = json.dumps(document, sort_keys=True).encode("utf-8")
