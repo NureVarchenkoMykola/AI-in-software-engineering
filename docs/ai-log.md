@@ -387,3 +387,15 @@ B, Варченко Микола: перевірений baseline `680cdfd2cb7a1
 Контрольоване уточнення TC-LR2-01: у `docs/traceability.csv` TR-0160 / CLOSED-02 для GET API-08 змінено старе `Closed, can_apply=false, причина APPLY_CLOSED` на `Closed, can_apply=false, причина CLOSED`. Джерела — `docs/api-contract.md` §3.2 `InternshipDetails`, §4 API-08 та `docs/lr2-implementation-plan.md` §5.3, TC-LR2-01. API-09/13 зберігають write error `APPLY_CLOSED`. Змінено один expected_result; статус виконання не змінено. Структура матриці — 370 записів по 23 стовпці; trace_id та future_test_id унікальні. Поправку підготовлено до окремої Git-фіксації.
 
 Safety review: звірено повний diff, імпорти, рольову перевірку до валідації, параметризований read UoW, незмінність тестів A/B і залежностей, fixtures через `tmp_path`, заголовки CSV та хеші доказів. Codex: `.\.venv\Scripts\python.exe -m pytest -q` — `149 passed, 1 warning in 55.66s`, exit 0; окремий `pytest -q tests/unit/test_catalogue_predicates.py` — `8 passed in 0.03s`, exit 0; `.\.venv\Scripts\python.exe -m ruff check app tests --select E4,E7,E9,F,I` — `All checks passed!`, exit 0; `git diff --check` — exit 0. Дефектів за перевірками не виявлено, спроб виправлення 0. Відоме попередження TestClient щодо httpx лишається. G5 очікує людського приймання та окремих комітів. M08 не розпочато.
+
+---
+
+## LR2-INT-25 — G6 / M08: створення заявок
+
+Користувач прийняв M07 з обмеженнями експерименту, створив коміти й погодив M08. Початковий стан чистий: `lab02-preparation`, HEAD `c0b05cc2a90ed1d54c26a63c13a501c20b007bf1`, тег `lab02-skill-v0` на `6b268b063cbd86a7ab83987281e0e81a885ad34f`. Skill v0 застосовано вручну.
+
+За FR-09–11, API-09 і TX-03 додано `app/api/applications.py`, `app/services/applications.py` і `tests/api/test_applications.py`. Змінено `app/data/applications.py`, `app/data/history.py` та підключення router в `app/main.py`. Повторна перевірка сесії та guard M06 працюють у write UoW. Заявка з generated reference і перша подія null→Draft або null→Submitted записуються разом. Дублювання контролюють guard і наявний partial unique index. API-13/A01 не реалізовано.
+
+Safety review охопив імпорти й startup, RBAC, параметризований SQL, порядок guard, rollback і невідомий результат commit. Тести LR2-T09/T14/T15 використовують лише синтетичні fixtures через `tmp_path`. Перевірено сценарії TC-AC-04.2/04.3-API, TC-AC-05.1–05.4-API, DT-10/11, AT-01, CT-01/05 і CLOSED-03 у межах API-09. Тести покривають повторну перевірку сесії, одночасне створення, гонку Close/Create, повторне подання, збій вставки історії та відсутність автоматичного повтору після непідтвердженого commit. Експериментальні докази й нейтральні тести M07 без змін.
+
+Codex: `.\.venv\Scripts\python.exe -m pytest -q` — `161 passed, 1 warning in 45.73s` (149 попередніх і 12 нових випадків), exit 0. `.\.venv\Scripts\python.exe -m ruff check app tests --select E4,E7,E9,F,I` — `All checks passed!`, exit 0. `git diff --check` пройшов, нові файли без пробільних діагностик. Спроб виправлення 0. Відоме попередження TestClient щодо httpx лишається. M08 очікує людського приймання та коміту. M09/A01 і Skill v1 не розпочато.

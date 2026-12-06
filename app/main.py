@@ -12,6 +12,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
+from app.api.applications import application_router
 from app.api.auth import signup_router
 from app.api.internships import internship_router
 from app.api.profile import profile_router
@@ -74,6 +75,7 @@ def create_app(config: AppConfig | None = None, *, clock: Clock | None = None) -
     app.state.ready = False
     auth = SignupService(settings.db_path, app_clock)
     app.include_router(signup_router(auth))
+    app.include_router(application_router(settings.db_path, auth))
     app.include_router(internship_router(settings.db_path, auth))
     app.include_router(profile_router(settings.db_path, auth))
 

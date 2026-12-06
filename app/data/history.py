@@ -1,4 +1,4 @@
-"""Internship history stored in the caller's transaction."""
+"""Status history stored in the caller's transaction."""
 
 from sqlite3 import Connection
 
@@ -29,3 +29,15 @@ def review_cycle_count(connection: Connection, internship_id: int) -> int:
            WHERE internship_id = ? AND new_status = 'Pending Review'""",
         (internship_id,),
     ).fetchone()[0]
+
+
+def insert_application_event(
+    connection: Connection, application_id: int, previous: str | None,
+    target: str, timestamp: str, role: str,
+) -> None:
+    connection.execute(
+        """INSERT INTO application_status_history
+           (application_id, previous_status, new_status, changed_at, initiator_role)
+           VALUES (?, ?, ?, ?, ?)""",
+        (application_id, previous, target, timestamp, role),
+    )
