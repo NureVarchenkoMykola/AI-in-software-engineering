@@ -2,6 +2,9 @@
 
 from sqlite3 import Connection, Row
 
+_CANDIDATE_FIELDS = """p.full_name, a.reference AS application_reference, a.status AS application_status,
+                       p.skills, p.interests, p.contact_email, p.phone_number"""
+
 
 def find_blocking_application_status(
     connection: Connection, student_id: int, internship_id: int, *, exclude_id: int | None = None
@@ -48,14 +51,34 @@ def list_owned_applications(
 def list_candidate_profiles(connection: Connection, internship_id: int) -> list[Row]:
     """Project only the profile and application fields allowed by API-22."""
     return connection.execute(
-        """SELECT p.full_name, a.reference AS application_reference, a.status AS application_status,
-                  p.skills, p.interests, p.contact_email, p.phone_number
+        f"""SELECT {_CANDIDATE_FIELDS}
            FROM application AS a
            JOIN student_profile AS p ON p.student_id = a.student_id
            WHERE a.internship_id = ? AND a.status <> 'Draft'
            ORDER BY a.id ASC""",
         (internship_id,),
     ).fetchall()
+
+
+def find_candidate(connection: Connection, internship_id: int, reference: str) -> Row | None:
+    return connection.execute(
+        f"""SELECT a.id AS application_id, {_CANDIDATE_FIELDS}
+           FROM application AS a
+           JOIN student_profile AS p ON p.student_id = a.student_id
+           WHERE a.internship_id = ? AND a.reference = ? AND a.status <> 'Draft'""",
+        (internship_id, reference),
+    ).fetchone()
+
+
+def transition_candidate(
+    connection: Connection, internship_id: int, application_id: int,
+    expected_status: str, target_status: str, timestamp: str,
+) -> bool:
+    return connection.execute(
+        """UPDATE application SET status = ?, updated_at = ?
+           WHERE id = ? AND internship_id = ? AND status = ?""",
+        (target_status, timestamp, application_id, internship_id, expected_status),
+    ).rowcount == 1
 
 
 def submit_draft(

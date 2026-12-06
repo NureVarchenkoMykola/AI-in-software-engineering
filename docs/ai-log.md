@@ -503,3 +503,19 @@ OpenAPI тест зберігає історичні хеші AI-draft і M09. S
 Safety review охопив точний allowlist, параметризований SQL, проєкцію персональних даних, RBAC, snapshot, обробку HTTP-помилок, імпорти й анотації, синтетичні fixtures та новий невідстежуваний тест. Цільовий pytest — 30 passed, 1 warning in 16.98s, exit 0. Ruff — All checks passed!, exit 0. Автоматичних спроб виправлення за результатами перевірок не було.
 
 Фінальна регресія на Python 3.14.5 — 231 passed, 1 warning in 89.90s, exit 0. Помилок збору не було. Попередження стосується httpx у Starlette TestClient. git diff --check — PASS, нові невідстежувані файли перевірено окремо. M11 очікує людського приймання та Git-фіксації.
+
+---
+
+## LR2-INT-33 — G9 / M12: Candidate Status Transitions
+
+Baseline після M11 — 728f6bf686913be3ec2b363e597d93fbcbd08727. Відстежувані файли були чисті, вихідна папка доказів A01 лишалася невідстежуваною. Skill v1 застосовано вручну. Фактичний Python — 3.14.5. Контрольні теги, нормативні документи, lock-файл і докази не змінено.
+
+API-23 реалізує A05 Submitted → Under Review, A06 Under Review → Interview, A07 Under Review → Rejected, A08 Interview → Accepted та A09 Interview → Rejected. Перевірено пріоритет auth/role/path/scoped lookup перед валідацією бізнес-вводу, актуальні сесію, ownership, зв’язок заявки з практикою і expected_status у write UoW. Draft, чужа чи невідповідна заявка дають 404. STALE_STATE та STATE_CONFLICT не змінюють стан, timestamps, історію або сповіщення. Усі п’ять переходів перевірено після спливу дедлайну для Published і Closed. Два Accepted при places=1 підтверджують інформаційний характер поля. Відповідь API-23 повторно використовує сім дозволених полів API-22. PRIV-01 і PRIV-02 перевірено в частині API-23.
+
+A08 змінює статус, додає подію історії та створює Accepted Notification з application_id, created_at і read_at=NULL у тій самій транзакції. Власник сповіщення визначається через Application.student_id. Збої вставки історії та сповіщення перевірено окремими SQLite-тригерами з повним rollback. Фактичний commit із непідтвердженим результатом викликає COMMIT_OUTCOME_UNKNOWN, одна спроба commit, один Accepted, одна нова подія й одне сповіщення. CT-03 перевірено для Accept першим, Withdraw першим та одночасного старту двох HTTP-запитів з Interview. В усіх випадках один 200, один 409 STALE_STATE, одна нова подія та notification лише при перемозі Accept.
+
+OpenAPI M11, знятий до правок, має SHA-256 16cc2bd37f38bee528d0298e84d468408d4123903e8db48b822cd6983333e1d8. Регресія дозволяє лише новий POST API-23, окремо перевірений за шляхом, авторизацією, схемою запиту та семипольовою відповіддю. Попередні відбитки та перевірки AI-draft/A01, M09 і M10 збережено. Safety review охопив параметризацію SQL, ownership, атомарність, спільну проєкцію, імпорти й анотації, синтетичні fixtures та нові невідстежувані файли.
+
+Цільовий прогін, включно з гонкою, A01–A04 та OpenAPI, — 57 passed, 1 warning in 67.85s, exit 0. Ruff — All checks passed!, exit 0. Автоматичних спроб виправлення за результатами перевірок не було.
+
+Фінальна регресія на Python 3.14.5 — 255 passed, 1 warning in 248.10s, exit 0. Помилок збору не було. Попередження стосується httpx у Starlette TestClient. git diff --check — PASS, невідстежувані файли перевірено окремо. M12 очікує людського приймання та Git-фіксації.

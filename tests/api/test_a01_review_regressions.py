@@ -20,6 +20,8 @@ AI_DRAFT_OPENAPI = "9d3186c7d00a968cd82d834f0acb02f377c050cf8b436e92970e77e7b8bb
 M09_OPENAPI = "9f92a0e89528ab9733504015d667d7351d8b9f57a06663464ab30c2f3274d5cf"
 # Captured from the accepted M10 commit before the M11 changes.
 M10_OPENAPI = "48cd3f4664761d83204016a02d29a3e396b0f3e9b128355e7958c7e3e3f34be7"
+# Captured from the accepted M11 commit before the M12 changes.
+M11_OPENAPI = "16cc2bd37f38bee528d0298e84d468408d4123903e8db48b822cd6983333e1d8"
 
 
 @pytest.mark.parametrize("method", ["list_company_internships", "moderation_queue", "catalogue"])
@@ -36,6 +38,14 @@ def test_api_modules_import_and_openapi_matches_ai_draft(tmp_path):
     document = app.openapi()
     paths = document["paths"]
     candidate_path = "/api/v1/companies/me/internships/{internship_id}/candidates"
+    command_path = candidate_path + "/{reference}/status-commands"
+    command_path_item = paths[command_path]
+    assert command_path_item.pop("post")["operationId"] == "commandCandidate"
+    if not command_path_item:
+        del paths[command_path]
+    snapshot = json.dumps(document, sort_keys=True).encode("utf-8")
+    assert hashlib.sha256(snapshot).hexdigest() == M11_OPENAPI
+
     candidate_path_item = paths[candidate_path]
     assert candidate_path_item.pop("get")["operationId"] == "listCandidates"
     if not candidate_path_item:

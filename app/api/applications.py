@@ -54,6 +54,10 @@ class StudentApplicationStatusCommand(BaseModel):
     target_status: ApplicationStatus
 
 
+class CompanyApplicationStatusCommand(StudentApplicationStatusCommand):
+    pass
+
+
 class StudentApplicationRepresentation(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -325,6 +329,51 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
             return not_found()
         except CandidateInputInvalid:
             return _invalid_request()
+        response.headers.update(NO_STORE)
+        return result
+
+    @company_router.post(
+        _COMPANY_CANDIDATES + "/{reference}/status-commands",
+        operation_id="commandCandidate",
+        response_model=CandidateRepresentation,
+        responses={
+            code: {"model": AuthErrorResponse} for code in (400, 401, 403, 404, 409, 413, 415, 422, 500)
+        },
+        openapi_extra=request_body(CompanyApplicationStatusCommand) | {"parameters": [
+            {"name": "internship_id", "in": "path", "required": True,
+             "schema": {"type": "integer", "minimum": 1, "maximum": 2**63 - 1}},
+            {"name": "reference", "in": "path", "required": True,
+             "schema": {"type": "string", "pattern": _REFERENCE, "minLength": 10, "maxLength": 23}},
+        ]},
+    )
+    async def command_candidate(request: Request, response: Response):
+        internship_id = request.path_params["internship_id"]
+        reference = request.path_params["reference"]
+        identifier = positive_id(internship_id)
+        if identifier is None or internship_id != str(identifier) or not _valid_reference(reference):
+            return _invalid_request()
+        payload = await _json_body(request)
+        if isinstance(payload, JSONResponse):
+            return payload
+        digest = bearer_digest(request)
+        try:
+            await run_in_threadpool(service.check_candidate, digest, identifier, reference)
+            if request.query_params:
+                return _invalid_request()
+            try:
+                command = CompanyApplicationStatusCommand.model_validate(payload)
+            except ValueError:
+                return _invalid_request()
+            result = await run_in_threadpool(
+                service.command_candidate, digest, identifier, reference,
+                command.expected_status, command.target_status,
+            )
+        except (InternshipNotFound, ApplicationNotFound):
+            return not_found()
+        except ApplicationStateConflict as error:
+            return error_response(
+                409, "STALE_STATE" if error.stale else "STATE_CONFLICT", "Дія недоступна"
+            )
         response.headers.update(NO_STORE)
         return result
 
