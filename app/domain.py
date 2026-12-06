@@ -17,7 +17,7 @@ class CataloguePredicateInput:
 
 
 def matches_company_id(record: CataloguePredicateInput, company_id: int | None) -> bool:
-    raise NotImplementedError("Reserved for the M07 experiment")
+    return company_id is None or record.company_id == company_id
 
 
 def matches_work_format(
