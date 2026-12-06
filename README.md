@@ -1,9 +1,83 @@
-Варченко Микола
+# Student Internship Manager
 
-Запорожець Олександр
+REST API для публікації практик, подання студентських заявок і відбору кандидатів. Ролі розмежовують доступ до профілів, практик, заявок та сповіщень.
 
-Максименко Марко
+**Команда** — Варченко Микола, Запорожець Олександр, Максименко Марко, Тимбота Гліб, Тавдгірідзе Давид. Підтверджені артефакти наведено в [матриці внеску](docs/evidence/m14/team-contributions.md).
 
-Тимбота Гліб
+## Середовище й архітектура
 
-Тавдгірідзе Давид
+Python `>=3.14,<3.15`, FastAPI, Pydantic v2, Uvicorn, SQLite через `sqlite3`, Argon2id і Bearer-сесії. Перевірено Python **3.14.5** та SQLite **3.50.4**. Мінімум для SQLite — **3.38** із підтримкою JSON, generated columns, foreign keys і partial indexes. Застосунок використовує DELETE journal mode. Для тестування використовуються pytest і httpx, для статичних перевірок — Ruff.
+
+| Каталог | Призначення |
+|---|---|
+| `app/api/` | REST, перевірка запитів та проєкції відповідей |
+| `app/services/` | Правила доступу, бізнес-операції та межі транзакцій |
+| `app/data/` | Параметризовані SQLite-запити, Unit of Work і резервні копії |
+| `app/main.py`, `app/cli.py` | ASGI-застосунок і локальні команди обслуговування |
+| `tests/` | API, repository, unit і конкурентні перевірки |
+| `docs/`, `.agents/skills/` | Контракт, трасування, докази й Skill для Codex |
+
+## Запуск у PowerShell
+
+```powershell
+git clone https://github.com/NureVarchenkoMykola/AI-in-software-engineering.git
+Set-Location AI-in-software-engineering
+git switch lab02-preparation
+py -3.14 --version
+py -3.14 -m venv .venv
+$python = (Resolve-Path .\.venv\Scripts\python.exe).Path
+& $python -m pip install -r requirements-lock.txt
+& $python -m pip check
+& $python -c "import sqlite3; print(sqlite3.sqlite_version)"
+
+$data = Join-Path ([IO.Path]::GetTempPath()) ('sim-local-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $data | Out-Null
+$env:SIM_DB_PATH = Join-Path $data 'sim.sqlite'
+& $python -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+Якщо Windows Python Launcher недоступний, виконайте створення `.venv` повним шляхом до встановленого Python 3.14. У новому терміналі з кореня репозиторію виконайте `Invoke-RestMethod http://127.0.0.1:8000/health`. Очікувана відповідь — `{"status":"ok"}`. Інтерактивний контракт доступний у [Swagger UI](http://127.0.0.1:8000/docs). Для захищених операцій введіть у **Authorize** токен, отриманий через Signup або Login. Зберігайте токен у межах локальної сесії.
+
+## Ролі та адміністрування
+
+- **Student** реєструється, редагує профіль, шукає практики, подає або відкликає заявки, переглядає історію та позначає сповіщення прочитаними.
+- **Company Representative** реєструє компанію, керує власними практиками, надсилає їх на модерацію, переглядає кандидатів і виконує дозволені переходи відбору.
+- **Moderator** читає чергу й ухвалює рішення щодо актуальної редакції практики.
+- **System Administrator** використовується в локальному CLI.
+
+Зупиніть API перед первинним bootstrap. Виконуйте команди з термінала, де вже встановлено `SIM_DB_PATH`. CLI інтерактивно запитує облікові дані.
+
+```powershell
+& $python -m app.cli bootstrap-admin --maintenance
+& $python -m app.cli create-staff --role Moderator
+```
+
+## Тести й обслуговування
+
+```powershell
+& $python -m pytest -q --durations=10
+& $python -m ruff check app tests --select E4,E7,E9,F,I
+git diff --check
+```
+
+Використовуйте окремий захищений каталог поза репозиторієм. Вкажіть лише новий шлях для відновленого файла. `restore-test` перевіряє копію й анулює відновлені сесії у відокремленій БД. Прапорець `--maintenance` підтверджує, що API для цільового файла зупинено.
+
+```powershell
+$backups = Join-Path $data 'backups'
+New-Item -ItemType Directory -Path $backups | Out-Null
+& $python -m app.cli backup --directory $backups
+$backup = Get-ChildItem -LiteralPath $backups -Filter 'sim-backup-*.sqlite' |
+    Sort-Object Name -Descending | Select-Object -First 1
+& $python -m app.cli restore-test --backup $backup.FullName --destination (Join-Path $data 'isolated.sqlite') --maintenance
+& $python -m app.cli purge-sessions
+```
+
+`purge-sessions` прибирає один обмежений пакет сесій, прострочених або відкликаних понад сім діб тому.
+
+## AI-assisted процес і межі
+
+Codex застосовувався вручну через `internship-slice` із погодженням підзрізів, тестами й safety review. Зафіксовано експеримент M07 і контрольований AI-draft A01 з незалежним рев’ю та окремим виправленням. Запуск і core API працюють без AI-провайдера. Автоматична активація Skill не підтверджена.
+
+Фінальна регресія M14 дала 309 успішних тестів у кожному з двох середовищ. Залишається попередження Starlette TestClient щодо httpx. Окремо очікуються ручна демонстрація, незалежний прогін G10 і погодження масштабу викладачем. Розширені fault/performance-перевірки відкладено до ЛР3, AI-рекомендації — до ЛР4.
+
+[Звіт ЛР2](docs/lab-02.md) · [API-контракт](docs/api-contract.md) · [Верифікація M14](docs/evidence/m14/final-verification.md) · [Сценарій демонстрації](docs/evidence/m14/manual-demo-plan.md)
