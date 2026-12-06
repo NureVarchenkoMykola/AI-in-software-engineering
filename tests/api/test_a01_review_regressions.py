@@ -18,6 +18,8 @@ from app.services.internships import InternshipService
 AI_DRAFT_OPENAPI = "9d3186c7d00a968cd82d834f0acb02f377c050cf8b436e92970e77e7b8bb94a8"
 # Captured from the accepted M09 commit before the M10 changes.
 M09_OPENAPI = "9f92a0e89528ab9733504015d667d7351d8b9f57a06663464ab30c2f3274d5cf"
+# Captured from the accepted M10 commit before the M11 changes.
+M10_OPENAPI = "48cd3f4664761d83204016a02d29a3e396b0f3e9b128355e7958c7e3e3f34be7"
 
 
 @pytest.mark.parametrize("method", ["list_company_internships", "moderation_queue", "catalogue"])
@@ -33,6 +35,17 @@ def test_api_modules_import_and_openapi_matches_ai_draft(tmp_path):
     assert isinstance(app, FastAPI)
     document = app.openapi()
     paths = document["paths"]
+    candidate_path = "/api/v1/companies/me/internships/{internship_id}/candidates"
+    candidate_path_item = paths[candidate_path]
+    assert candidate_path_item.pop("get")["operationId"] == "listCandidates"
+    if not candidate_path_item:
+        del paths[candidate_path]
+    schemas = document["components"]["schemas"]
+    assert schemas.pop("CandidatesResponse")["title"] == "CandidatesResponse"
+    assert schemas.pop("CandidateRepresentation")["title"] == "CandidateRepresentation"
+    snapshot = json.dumps(document, sort_keys=True).encode("utf-8")
+    assert hashlib.sha256(snapshot).hexdigest() == M10_OPENAPI
+
     own_applications = "/api/v1/students/me/applications"
     own_application = own_applications + "/{reference}"
     collection = paths[own_applications]
@@ -57,7 +70,6 @@ def test_api_modules_import_and_openapi_matches_ai_draft(tmp_path):
         assert path_item.pop(method)["operationId"] == operation_id
         if not path_item:
             del paths[path]
-    schemas = document["components"]["schemas"]
     details = schemas.pop("StudentApplicationDetails")
     history = schemas.pop("HistoryEvent")
     assert details["properties"]["history"]["items"] == {"$ref": "#/components/schemas/HistoryEvent"}

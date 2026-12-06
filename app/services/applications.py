@@ -1,5 +1,6 @@
 """Student application creation and submission with atomic status history."""
 
+import json
 from pathlib import Path
 from sqlite3 import SQLITE_CONSTRAINT_UNIQUE, Connection, IntegrityError, Row
 from typing import Literal
@@ -9,12 +10,13 @@ from app.data.applications import (
     find_blocking_application_status,
     find_owned_application,
     insert_application,
+    list_candidate_profiles,
     list_owned_applications,
     submit_draft,
     withdraw_application,
 )
 from app.data.history import insert_application_event, list_application_events
-from app.data.internships import find_visible
+from app.data.internships import company_for_account, find_owned, find_visible
 from app.data.uow import read_transaction
 from app.domain import ApplyBlockReason, apply_block_reason, deadline_expired
 from app.services.auth import RoleForbidden, SignupService
@@ -30,6 +32,10 @@ class ApplyConflict(Exception):
 
 class ApplicationNotFound(Exception):
     """The reference is absent from the student's applications."""
+
+
+class CandidateInputInvalid(Exception):
+    """A scoped list request contains query parameters or a body."""
 
 
 class ApplicationStateConflict(Exception):
@@ -79,6 +85,39 @@ class ApplicationService:
                 _representation(row, row["internship_id"], row["title"], row["company_name"])
                 for row in list_owned_applications(connection, student.account_id, internship_id)
             ]
+
+    def list_candidates(
+        self, digest: bytes, internship_id: int, *, unexpected_input: bool,
+    ) -> dict[str, list[dict[str, object]]]:
+        with read_transaction(self._path) as connection:
+            representative, _ = self._auth._session(connection, digest)
+            if representative.role != "Company Representative":
+                raise RoleForbidden
+            company = company_for_account(connection, representative.account_id)
+            if company is None:
+                raise RuntimeError("Company representative has no company")
+            if find_owned(connection, company["id"], internship_id) is None:
+                raise InternshipNotFound
+            if unexpected_input:
+                raise CandidateInputInvalid
+
+            candidates = []
+            withdrawn_history = []
+            for row in list_candidate_profiles(connection, internship_id):
+                candidate = {
+                    "full_name": row["full_name"],
+                    "application_reference": row["application_reference"],
+                    "application_status": row["application_status"],
+                    "skills": json.loads(row["skills"]),
+                    "interests": json.loads(row["interests"]),
+                    "contact_email": row["contact_email"],
+                    "phone_number": row["phone_number"],
+                }
+                if row["application_status"] == "Withdrawn":
+                    withdrawn_history.append(candidate)
+                else:
+                    candidates.append(candidate)
+            return {"candidates": candidates, "withdrawn_history": withdrawn_history}
 
     def details(self, digest: bytes, reference: str, *, resume: bool) -> dict[str, object]:
         with read_transaction(self._path) as connection:

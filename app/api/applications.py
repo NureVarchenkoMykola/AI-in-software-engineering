@@ -1,4 +1,4 @@
-"""Student application creation and Draft submission."""
+"""Student application workflows and the company candidate projection."""
 
 import re
 from pathlib import Path
@@ -20,6 +20,7 @@ from app.services.applications import (
     ApplicationService,
     ApplicationStateConflict,
     ApplyConflict,
+    CandidateInputInvalid,
     InitialApplicationStatus,
 )
 from app.services.auth import AuthContext, SignupService
@@ -34,6 +35,7 @@ _APPLY_ERRORS = {
 _REFERENCE = r"^APP-[0-9]{6,19}$"
 _OWN_APPLICATIONS = "/api/v1/students/me/applications"
 _OWN_APPLICATION = _OWN_APPLICATIONS + "/{reference}"
+_COMPANY_CANDIDATES = "/api/v1/companies/me/internships/{internship_id}/candidates"
 ApplicationStatus = Literal[
     "Draft", "Submitted", "Under Review", "Interview", "Accepted", "Rejected", "Withdrawn"
 ]
@@ -75,6 +77,27 @@ class StudentApplicationDetails(StudentApplicationRepresentation):
     history: list[HistoryEvent]
     can_submit: bool
     submit_block_reason: ApplyBlockReason | Literal["NOT_DRAFT"] | None
+
+
+class CandidateRepresentation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    full_name: Annotated[str, Field(min_length=1, max_length=150)] | None
+    application_reference: Annotated[str, Field(pattern=_REFERENCE, min_length=10, max_length=23)]
+    application_status: Literal["Submitted", "Under Review", "Interview", "Accepted", "Rejected", "Withdrawn"]
+    skills: Annotated[list[Annotated[str, Field(min_length=1, max_length=100)]], Field(max_length=50)]
+    interests: Annotated[list[Annotated[str, Field(min_length=1, max_length=100)]], Field(max_length=50)]
+    contact_email: Annotated[
+        str, Field(min_length=1, max_length=254, json_schema_extra={"format": "email"})
+    ] | None
+    phone_number: Annotated[str, Field(min_length=1, max_length=32)] | None
+
+
+class CandidatesResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    candidates: list[CandidateRepresentation]
+    withdrawn_history: list[CandidateRepresentation]
 
 
 def _valid_reference(reference: str) -> bool:
@@ -270,4 +293,42 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
         response.headers.update(NO_STORE)
         return result
 
-    return router
+    company_router = APIRouter(
+        route_class=AuthRoute,
+        dependencies=[
+            Depends(HTTPBearer(auto_error=False)),
+            Depends(require_roles(auth, "Company Representative")),
+        ],
+    )
+
+    @company_router.get(
+        _COMPANY_CANDIDATES,
+        operation_id="listCandidates",
+        response_model=CandidatesResponse,
+        responses={code: {"model": AuthErrorResponse} for code in (401, 403, 404, 422, 500)},
+        openapi_extra={"parameters": [{
+            "name": "internship_id", "in": "path", "required": True,
+            "schema": {"type": "integer", "minimum": 1, "maximum": 2**63 - 1},
+        }]},
+    )
+    async def list_candidates(request: Request, response: Response):
+        internship_id = request.path_params["internship_id"]
+        identifier = positive_id(internship_id)
+        if identifier is None or internship_id != str(identifier):
+            return _invalid_request()
+        try:
+            result = await run_in_threadpool(
+                service.list_candidates, bearer_digest(request), identifier,
+                unexpected_input=bool(request.query_params) or await _has_body(request),
+            )
+        except InternshipNotFound:
+            return not_found()
+        except CandidateInputInvalid:
+            return _invalid_request()
+        response.headers.update(NO_STORE)
+        return result
+
+    application_routes = APIRouter()
+    application_routes.include_router(router)
+    application_routes.include_router(company_router)
+    return application_routes

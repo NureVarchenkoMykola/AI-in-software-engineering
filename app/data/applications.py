@@ -45,6 +45,19 @@ def list_owned_applications(
     ).fetchall()
 
 
+def list_candidate_profiles(connection: Connection, internship_id: int) -> list[Row]:
+    """Project only the profile and application fields allowed by API-22."""
+    return connection.execute(
+        """SELECT p.full_name, a.reference AS application_reference, a.status AS application_status,
+                  p.skills, p.interests, p.contact_email, p.phone_number
+           FROM application AS a
+           JOIN student_profile AS p ON p.student_id = a.student_id
+           WHERE a.internship_id = ? AND a.status <> 'Draft'
+           ORDER BY a.id ASC""",
+        (internship_id,),
+    ).fetchall()
+
+
 def submit_draft(
     connection: Connection, student_id: int, application_id: int, timestamp: str
 ) -> Row | None:
