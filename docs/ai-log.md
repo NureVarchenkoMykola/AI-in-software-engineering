@@ -439,3 +439,17 @@ OpenAPI отримано з чистого AI-draft до змін. Відсор�
 Рішення щодо AI-draft — CHANGES REQUESTED. Повторне незалежне приймання саме remediation patch — PENDING. Повний REC-SU залишається частково покритим до API-11 у M10. Оригінали human-review.md та human-review-addendum.md у погоджених шляхах і доступних вкладеннях відсутні. Збереження й SHA-256 обох документів — PENDING.
 
 Після внесення доповнення Codex повторив перевірки чинного remediation patch у .venv на Python 3.14.5. Повний pytest — 184 passed, 1 warning in 62.45s, exit 0. Цільовий pytest — 23 passed, 1 warning in 10.16s, exit 0. Ruff — All checks passed!, exit 0. OpenAPI-регресія та примусове обчислення трьох анотацій пройшли у складі обох прогонів. git diff --check — PASS. Нових програмних змін або циклів виправлення не було.
+
+---
+
+## LR2-INT-28 — Остаточне незалежне приймання A01 і Skill v1
+
+AI-draft `e015405cdbf821096383f6e520885ead21b569bf` збережено в `lab02-ai-draft`. Первинний незалежний огляд на 3.13.5 — CHANGES REQUESTED. Повторний незалежний прогін AI-draft на 3.14.10 пройшов, після чого обидва зауваження збережено як мінорні. REV-A01-01 виник до A01 у коді M04/M05, REV-A01-02 — у M08. Патч виправлень `539650b4e9e605f2ec9bd8f8fd4643b2c7b51c48` є прямим нащадком AI-draft і предком вихідного HEAD `d49244e9581d8861171c7f959302e70327149c5f`.
+
+Фінальне незалежне рішення Варченка Миколи від 06.12.2026 — ACCEPTED. У чистому .venv314 на Python 3.14.10 із requirements-lock.txt повний pytest — 184 passed, 1 warning in 41.62s, цільовий — 23 passed, 1 warning in 5.95s, Ruff — All checks passed!, git diff --check — PASS, усі exit 0. REV-A01-01 і REV-A01-02 — RESOLVED, R14 — PASS, нових зауважень немає. Повний REC-SU частково покрито до API-11 у M10.
+
+Оригінали у docs/evidence/a01 звірено за SHA-256. human-review.md — c052e4d1e587a5463407378140ba7a699f8de10faf82deb227fe9285d35b094c; human-review-addendum.md — b1db851f578d02bea25f5da15be74e4c603db78682276e9070b291f20fb129dd; human-review-final.md — 22977a84946771bf43e4a28a35aea4601f06aa65c90292c3ed3d7c63079a6289. Перші два вже відстежуються. Фінальний скопійовано побайтово з наданої папки. Невідстежувану папку джерела залишено на місці.
+
+Skill v1 додає перевірку затінення й get_type_hints за REV-A01-01, межі HTTP-хелперів за REV-A01-02, перевірку інтерпретатора й точний облік збору за незалежним рев’ю, перевірку імпортів за I001/F401, окремий огляд нових файлів, статуси покриття за REC-SU та вузький дозвіл або ручний fallback за LR2-INT-16. Frontmatter і description збережено, 48 фізичних рядків, description 518 символів, довідник і M01–M14 збережено. lab02-skill-v0, lock, нормативні документи й докази M07 без змін. Автоматична активація v1 — NOT VERIFIED. Людське приймання і Git-фіксація v1 — PENDING.
+
+Регресія Codex на Python 3.14.5 — 184 passed, 1 warning in 60.73s, exit 0. Ruff — All checks passed!, exit 0. git diff --check — PASS, усі чотири невідстежувані файли перевірено окремо без пробільних діагностик. Програмних виправлень не було.
