@@ -15,7 +15,14 @@ from app.data.history import (
 )
 from app.data.internships import Internship, InternshipFields
 from app.data.uow import read_transaction
-from app.domain import apply_block_reason, deadline_expired
+from app.domain import (
+    CatalogueFilters,
+    CataloguePredicateInput,
+    apply_block_reason,
+    deadline_expired,
+    matches_company_id,
+    matches_work_format,
+)
 from app.services.auth import RoleForbidden, SignupService
 
 
@@ -92,17 +99,40 @@ def _catalogue_projection(
     }
 
 
+def _matches_catalogue(item: Internship, filters: CatalogueFilters) -> bool:
+    fields = item.editable
+    record = CataloguePredicateInput(item.company_id, fields.work_format)
+    return (
+        matches_company_id(record, filters.company_id)
+        and matches_work_format(record, filters.work_format)
+        and (not filters.q or any(
+            filters.q in value.casefold()
+            for value in (fields.title, fields.description, fields.requirements) if value is not None
+        ))
+        and (filters.direction is None or (
+            fields.direction is not None and filters.direction == fields.direction.strip().casefold()
+        ))
+        and (filters.technology is None or any(
+            filters.technology == technology.strip().casefold()
+            for technology in fields.technology_stack
+        ))
+    )
+
+
 class InternshipService:
     def __init__(self, path: Path, auth: SignupService) -> None:
         self._path = path
         self._auth = auth
 
-    def catalogue(self, digest: bytes) -> list[dict[str, object]]:
+    def catalogue(self, digest: bytes, filters: CatalogueFilters) -> list[dict[str, object]]:
         with read_transaction(self._path) as connection:
-            _, now = self._auth._session(connection, digest)
+            context, now = self._auth._session(connection, digest)
+            if context.role != "Student" and filters != CatalogueFilters():
+                raise RoleForbidden
             return [
                 _catalogue_projection(item, company, expired=deadline_expired(item.editable.deadline, now))
                 for item, company in internships.list_published(connection)
+                if _matches_catalogue(item, filters)
             ]
 
     def public_detail(self, digest: bytes, internship_id: int) -> dict[str, object]:

@@ -178,3 +178,68 @@ def test_close_removes_catalogue_card_but_keeps_direct_details(catalogue_app):
     assert detail(client, student, identifier).json()["apply_block_reason"] == "CLOSED"
     with read_transaction(path) as connection:
         assert connection.execute("SELECT status FROM application").fetchone()[0] == "Draft"
+
+
+def test_search_uses_unicode_substrings_only_in_contract_fields(catalogue_app):
+    client, path, company, student, _, _ = catalogue_app
+    title = fixture_internship(client, path, company, title="Straße")
+    description = fixture_internship(client, path, company, description="Die Straße entlang")
+    requirements = fixture_internship(client, path, company, requirements="Read: Straße")
+    fixture_internship(client, path, company, responsibilities="Straße")
+    fixture_internship(client, path, company, "Closed", title="Straße")
+    response = client.get(CATALOGUE, headers=student, params={"q": "  STRASSE  "})
+    assert response.status_code == 200
+    assert [card["internship_id"] for card in response.json()] == [title, description, requirements]
+    assert client.get(CATALOGUE, headers=student, params={"q": "unmatched"}).json() == []
+    assert client.get(CATALOGUE, headers=student, params={"q": " "}).json() == (
+        client.get(CATALOGUE, headers=student).json()
+    )
+
+
+def test_all_filters_intersect_and_reset_keeps_catalogue_order(catalogue_app):
+    client, path, company, student, _, _ = catalogue_app
+    other = register(client, "other-company@example.org", "Company Representative")
+    fields = {"direction": "Straße", "title": "Target practice", "technology_stack": ["C#"]}
+    selected = fixture_internship(client, path, company, **fields, deadline="2026-06-29")
+    fixture_internship(client, path, other, **fields)
+    fixture_internship(client, path, company, **(fields | {"direction": "Straße Extra"}))
+    fixture_internship(client, path, company, **(fields | {"technology_stack": ["C"]}))
+    fixture_internship(client, path, company, **(fields | {"technology_stack": ["C# tooling"]}))
+    fixture_internship(client, path, company, **(fields | {"title": "Unrelated"}))
+    fixture_internship(client, path, company, **fields, work_format="Office")
+    absent_format = fixture_internship(client, path, company, **fields, work_format=None)
+    fixture_internship(client, path, company, "Closed", **fields)
+
+    params = {
+        "q": "target", "company_id": "1", "direction": " STRASSE ",
+        "technology": " c# ", "work_format": "Remote",
+    }
+    response = client.get(CATALOGUE, headers=student, params=params)
+    assert response.status_code == 200
+    assert [card["internship_id"] for card in response.json()] == [selected]
+    assert response.json()[0]["deadline_expired"] is True
+    params.pop("work_format")
+    assert absent_format in [
+        card["internship_id"] for card in client.get(CATALOGUE, headers=student, params=params).json()
+    ]
+    assert client.get(CATALOGUE, headers=student, params={"company_id": "999"}).json() == []
+    reset = client.get(CATALOGUE, headers=student).json()
+    ids = [card["internship_id"] for card in reset]
+    assert len(ids) == 8 and ids == sorted(ids) and absent_format in ids
+
+
+def test_catalogue_rejects_invalid_and_repeated_query_parameters(catalogue_app):
+    client, _, _, student, _, _ = catalogue_app
+    invalid = [
+        {"unknown": "1"}, {"company_id": ""}, {"company_id": "0"}, {"company_id": "1.0"},
+        {"company_id": "9223372036854775808"}, {"work_format": "remote"},
+        {"work_format": "Remote "}, {"direction": " "}, {"technology": ""},
+        {"q": "я" * 2001}, {"direction": "я" * 151}, {"technology": "я" * 101},
+        [("q", "x"), ("q", "x")], [("company_id", "1"), ("company_id", "2")],
+    ]
+    for params in invalid:
+        response = client.get(CATALOGUE, headers=student, params=params)
+        assert response.status_code == 422, params
+        assert response.json()["code"] == "VALIDATION_ERROR"
+        assert response.headers["cache-control"] == "no-store"
+    assert client.get(CATALOGUE, headers=student, params={"company_id": str(2**63 - 1)}).json() == []

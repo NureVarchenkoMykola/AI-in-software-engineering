@@ -22,7 +22,7 @@ from app.api.auth import _invalid_request, _json_body
 from app.api.dependencies import bearer_digest, require_roles
 from app.api.errors import NO_STORE, AuthErrorResponse, AuthRoute, error_response
 from app.data.internships import InternshipFields
-from app.domain import ApplyBlockReason
+from app.domain import ApplyBlockReason, CatalogueFilters
 from app.services.auth import AuthContext, RoleForbidden, SignupService
 from app.services.internships import (
     CompanyCommandConflict,
@@ -34,6 +34,16 @@ from app.services.internships import (
 
 _MAX_ID = 2**63 - 1
 _STUDENT_FILTERS = frozenset({"q", "company_id", "direction", "technology", "work_format"})
+_CATALOGUE_PARAMETERS = [
+    {"name": name, "in": "query", "required": False, "schema": schema}
+    for name, schema in (
+        ("q", {"type": "string", "maxLength": 2000}),
+        ("company_id", {"type": "integer", "minimum": 1, "maximum": _MAX_ID}),
+        ("direction", {"type": "string", "maxLength": 150}),
+        ("technology", {"type": "string", "maxLength": 100}),
+        ("work_format", {"type": "string", "enum": ["Remote", "Office"]}),
+    )
+]
 _TEXT_LIMITS = {
     "title": 150, "direction": 150, "description": 5000, "responsibilities": 5000,
     "requirements": 5000, "location": 200, "duration": 100, "mentor_contact": 200,
@@ -407,16 +417,24 @@ def _catalogue_router(service: InternshipService, auth: SignupService) -> APIRou
         responses={code: {"model": AuthErrorResponse} for code in (401, 403, 422, 500)},
     )
 
-    @router.get("", operation_id="listCatalogue", response_model=list[InternshipCard])
+    @router.get(
+        "", operation_id="listCatalogue", response_model=list[InternshipCard],
+        openapi_extra={"parameters": _CATALOGUE_PARAMETERS},
+    )
     async def list_catalogue(
         request: Request, response: Response, context: Annotated[AuthContext, Depends(authorize)]
     ):
         if context.role != "Student" and _STUDENT_FILTERS.intersection(request.query_params):
             raise RoleForbidden
-        if await _unexpected_input(request):
+        try:
+            filters = _catalogue_filters(request)
+        except ValueError:
             return _invalid_request()
+        async for chunk in request.stream():
+            if chunk:
+                return _invalid_request()
         response.headers.update(NO_STORE)
-        return await run_in_threadpool(service.catalogue, bearer_digest(request))
+        return await run_in_threadpool(service.catalogue, bearer_digest(request), filters)
 
     @router.get(
         "/{internship_id}", operation_id="getInternshipDetails",
@@ -438,6 +456,38 @@ def _catalogue_router(service: InternshipService, auth: SignupService) -> APIRou
         return result
 
     return router
+
+
+def _catalogue_filters(request: Request) -> CatalogueFilters:
+    params = request.query_params
+    if set(params) - _STUDENT_FILTERS or len(params.multi_items()) != len(params):
+        raise ValueError("Unknown or repeated filter")
+    company = None
+    if "company_id" in params:
+        company = _positive_id(params["company_id"])
+        if company is None:
+            raise ValueError("Invalid company ID")
+    work_format = params.get("work_format")
+    if work_format is not None and work_format not in ("Remote", "Office"):
+        raise ValueError("Invalid work format")
+    q = params.get("q", "").strip()
+    if len(q) > 2000:
+        raise ValueError("Search text is too long")
+    return CatalogueFilters(
+        q=q.casefold(), company_id=company,
+        direction=_exact_text_filter(params.get("direction"), 150),
+        technology=_exact_text_filter(params.get("technology"), 100),
+        work_format=work_format,
+    )
+
+
+def _exact_text_filter(value: str | None, limit: int) -> str | None:
+    if value is None:
+        return None
+    value = value.strip()
+    if not 1 <= len(value) <= limit:
+        raise ValueError("Invalid text filter")
+    return value.casefold()
 
 
 def _moderation_router(service: InternshipService, auth: SignupService) -> APIRouter:
