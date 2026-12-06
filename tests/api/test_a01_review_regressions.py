@@ -1,0 +1,71 @@
+import hashlib
+import json
+from importlib import import_module
+from typing import get_type_hints
+
+import pytest
+from fastapi import FastAPI
+from test_application_status import COMMAND
+from test_application_status import draft as draft
+from test_applications import application_app as application_app
+from test_applications import register, stored
+
+from app.config import AppConfig
+from app.main import create_app
+from app.services.internships import InternshipService
+
+# SHA-256 of sorted JSON captured from lab02-ai-draft on Python 3.14.5.
+AI_DRAFT_OPENAPI = "9d3186c7d00a968cd82d834f0acb02f377c050cf8b436e92970e77e7b8bb94a8"
+
+
+@pytest.mark.parametrize("method", ["list_company_internships", "moderation_queue", "catalogue"])
+def test_internship_service_return_annotations(method):
+    hints = get_type_hints(getattr(InternshipService, method))
+    assert hints["return"] == list[dict[str, object]]
+
+
+def test_api_modules_import_and_openapi_matches_ai_draft(tmp_path):
+    assert callable(import_module("app.api.applications").application_router)
+    assert callable(import_module("app.api.internships").internship_router)
+    app = create_app(AppConfig(tmp_path / "openapi.sqlite3"))
+    assert isinstance(app, FastAPI)
+    snapshot = json.dumps(app.openapi(), sort_keys=True).encode("utf-8")
+    assert hashlib.sha256(snapshot).hexdigest() == AI_DRAFT_OPENAPI
+
+
+@pytest.mark.parametrize("identifier", ["0", "-1", "9223372036854775808", "１２"])
+def test_application_creation_rejects_invalid_id(draft, identifier):
+    client, path, _, student, _, _, _ = draft
+    before = stored(path)
+    response = client.post(
+        f"/api/v1/internships/{identifier}/applications",
+        headers=student,
+        json={"initial_status": "Draft"},
+    )
+    assert response.status_code == 422
+    assert response.json()["code"] == "VALIDATION_ERROR"
+    assert set(response.json()) == {"code", "message"}
+    assert stored(path) == before
+
+
+def test_application_command_preserves_lookup_validation_and_conflict_priority(draft):
+    client, path, _, student, _, _, url = draft
+    other = register(client, "review-other@example.org", "Student")
+    before = stored(path)
+    missing = url.replace("APP-000001", "APP-000099")
+    cases = (
+        (url, other, {}, 404, "NOT_FOUND"),
+        (missing, student, {}, 404, "NOT_FOUND"),
+        (url, student, COMMAND | {"target_status": "Unknown"}, 422, "VALIDATION_ERROR"),
+        (url, student, {"expected_status": "Submitted", "target_status": "Withdrawn"},
+         409, "STALE_STATE"),
+        (url, student, COMMAND | {"target_status": "Withdrawn"}, 409, "STATE_CONFLICT"),
+    )
+    for endpoint, headers, payload, status, code in cases:
+        response = client.post(endpoint, headers=headers, json=payload)
+        body = response.json()
+        assert (response.status_code, body["code"]) == (status, code)
+        assert set(body) == {"code", "message"}
+        if status == 404:
+            assert body["message"] == "Ресурс не знайдено"
+    assert stored(path) == before

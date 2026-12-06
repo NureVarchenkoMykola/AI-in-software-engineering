@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.api.auth import _invalid_request, _json_body
 from app.api.dependencies import bearer_digest, require_roles
 from app.api.errors import NO_STORE, AuthErrorResponse, AuthRoute, error_response
-from app.api.internships import _not_found, _positive_id, _request_body
+from app.api.http import not_found, positive_id, request_body
 from app.services.applications import (
     ApplicationNotFound,
     ApplicationService,
@@ -78,10 +78,10 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
         responses={
             code: {"model": AuthErrorResponse} for code in (400, 401, 403, 404, 409, 413, 415, 422, 500)
         },
-        openapi_extra=_request_body(ApplicationCreate),
+        openapi_extra=request_body(ApplicationCreate),
     )
     async def create_application(internship_id: str, request: Request, response: Response):
-        identifier = _positive_id(internship_id)
+        identifier = positive_id(internship_id)
         if identifier is None:
             return _invalid_request()
         payload = await _json_body(request)
@@ -90,7 +90,7 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
         try:
             await run_in_threadpool(service.check_visible, identifier)
         except InternshipNotFound:
-            return _not_found()
+            return not_found()
         if request.query_params:
             return _invalid_request()
         try:
@@ -102,7 +102,7 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
                 service.create, bearer_digest(request), identifier, command.initial_status
             )
         except InternshipNotFound:
-            return _not_found()
+            return not_found()
         except ApplyConflict as error:
             code, message = _APPLY_ERRORS[error.reason]
             return error_response(409, code, message)
@@ -116,7 +116,7 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
         responses={
             code: {"model": AuthErrorResponse} for code in (400, 401, 403, 404, 409, 413, 415, 422, 500)
         },
-        openapi_extra=_request_body(StudentApplicationStatusCommand),
+        openapi_extra=request_body(StudentApplicationStatusCommand),
     )
     async def command_student_application(
         reference: str, request: Request, response: Response,
@@ -133,7 +133,7 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
         try:
             await run_in_threadpool(service.check_owned, student.account_id, reference)
         except ApplicationNotFound:
-            return _not_found()
+            return not_found()
         if request.query_params:
             return _invalid_request()
         try:
@@ -146,7 +146,7 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
                 command.expected_status, command.target_status,
             )
         except ApplicationNotFound:
-            return _not_found()
+            return not_found()
         except ApplicationStateConflict as error:
             return error_response(
                 409, "STALE_STATE" if error.stale else "STATE_CONFLICT", "Дія недоступна"

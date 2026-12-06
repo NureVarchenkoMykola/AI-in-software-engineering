@@ -21,6 +21,7 @@ from pydantic import (
 from app.api.auth import _invalid_request, _json_body
 from app.api.dependencies import bearer_digest, require_roles
 from app.api.errors import NO_STORE, AuthErrorResponse, AuthRoute, error_response
+from app.api.http import not_found, positive_id, request_body, request_body_schema
 from app.data.internships import InternshipFields
 from app.domain import ApplyBlockReason, CatalogueFilters
 from app.services.auth import AuthContext, RoleForbidden, SignupService
@@ -235,17 +236,6 @@ def _company_conflict(error: CompanyCommandConflict) -> JSONResponse:
     return error_response(409, error.code, "Дія недоступна")
 
 
-def _not_found() -> JSONResponse:
-    return error_response(404, "NOT_FOUND", "Ресурс не знайдено")
-
-
-def _positive_id(value: str) -> int | None:
-    if not re.fullmatch(r"[0-9]{1,19}", value):
-        return None
-    result = int(value)
-    return result if 0 < result <= _MAX_ID else None
-
-
 async def _unexpected_input(request: Request) -> bool:
     if request.query_params:
         return True
@@ -253,16 +243,6 @@ async def _unexpected_input(request: Request) -> bool:
         if chunk:
             return True
     return False
-
-
-def _request_body(model: type[BaseModel]) -> dict[str, object]:
-    return _request_body_schema(model.model_json_schema())
-
-
-def _request_body_schema(schema: dict[str, object]) -> dict[str, object]:
-    return {"requestBody": {"required": True, "content": {
-        "application/json": {"schema": schema}
-    }}}
 
 
 def internship_router(path: Path, auth: SignupService) -> APIRouter:
@@ -285,13 +265,13 @@ def internship_router(path: Path, auth: SignupService) -> APIRouter:
         if await _unexpected_input(request):
             return _invalid_request()
         response.headers.update(NO_STORE)
-        return await run_in_threadpool(service.list, bearer_digest(request))
+        return await run_in_threadpool(service.list_company_internships, bearer_digest(request))
 
     @router.post(
         "", operation_id="createInternship", status_code=201,
         response_model=CompanyInternshipRepresentation, response_model_exclude_unset=True,
         responses={code: {"model": AuthErrorResponse} for code in (400, 413, 415)},
-        openapi_extra=_request_body(InternshipCreate),
+        openapi_extra=request_body(InternshipCreate),
     )
     async def create_internship(request: Request, response: Response):
         payload = await _json_body(request)
@@ -314,13 +294,13 @@ def internship_router(path: Path, auth: SignupService) -> APIRouter:
         responses={404: {"model": AuthErrorResponse}},
     )
     async def get_internship(internship_id: str, request: Request, response: Response):
-        identifier = _positive_id(internship_id)
+        identifier = positive_id(internship_id)
         if identifier is None:
             return _invalid_request()
         try:
             result = await run_in_threadpool(service.get, bearer_digest(request), identifier)
         except InternshipNotFound:
-            return _not_found()
+            return not_found()
         if await _unexpected_input(request):
             return _invalid_request()
         response.headers.update(NO_STORE)
@@ -330,17 +310,17 @@ def internship_router(path: Path, auth: SignupService) -> APIRouter:
         "/{internship_id}", operation_id="patchCompanyInternship",
         response_model=CompanyInternshipRepresentation, response_model_exclude_unset=True,
         responses={code: {"model": AuthErrorResponse} for code in (400, 404, 409, 413, 415)},
-        openapi_extra=_request_body(InternshipPatch),
+        openapi_extra=request_body(InternshipPatch),
     )
     async def patch_internship(internship_id: str, request: Request, response: Response):
-        identifier = _positive_id(internship_id)
+        identifier = positive_id(internship_id)
         if identifier is None:
             return _invalid_request()
         digest = bearer_digest(request)
         try:
             await run_in_threadpool(service.get, digest, identifier)
         except InternshipNotFound:
-            return _not_found()
+            return not_found()
         payload = await _json_body(request)
         if isinstance(payload, JSONResponse):
             return payload
@@ -357,7 +337,7 @@ def internship_router(path: Path, auth: SignupService) -> APIRouter:
                 service.patch, digest, identifier, command.model_dump(exclude_unset=True)
             )
         except InternshipNotFound:
-            return _not_found()
+            return not_found()
         except InternshipStateConflict:
             return error_response(409, "STATE_CONFLICT", "Дія недоступна")
         response.headers.update(NO_STORE)
@@ -370,17 +350,17 @@ def internship_router(path: Path, auth: SignupService) -> APIRouter:
             **{code: {"model": AuthErrorResponse} for code in (400, 404, 413, 415)},
             409: {"model": _CompanyCommandError},
         },
-        openapi_extra=_request_body(CompanyInternshipCommand),
+        openapi_extra=request_body(CompanyInternshipCommand),
     )
     async def command_internship(internship_id: str, request: Request, response: Response):
-        identifier = _positive_id(internship_id)
+        identifier = positive_id(internship_id)
         if identifier is None:
             return _invalid_request()
         digest = bearer_digest(request)
         try:
             await run_in_threadpool(service.get, digest, identifier)
         except InternshipNotFound:
-            return _not_found()
+            return not_found()
         payload = await _json_body(request)
         if isinstance(payload, JSONResponse):
             return payload
@@ -395,7 +375,7 @@ def internship_router(path: Path, auth: SignupService) -> APIRouter:
                 service.company_command, digest, identifier, command.action, command.expected_status
             )
         except InternshipNotFound:
-            return _not_found()
+            return not_found()
         except CompanyCommandConflict as error:
             return _company_conflict(error)
         response.headers.update(NO_STORE)
@@ -443,13 +423,13 @@ def _catalogue_router(service: InternshipService, auth: SignupService) -> APIRou
         responses={404: {"model": AuthErrorResponse}},
     )
     async def get_internship_details(internship_id: str, request: Request, response: Response):
-        identifier = _positive_id(internship_id)
+        identifier = positive_id(internship_id)
         if identifier is None:
             return _invalid_request()
         try:
             result = await run_in_threadpool(service.public_detail, bearer_digest(request), identifier)
         except InternshipNotFound:
-            return _not_found()
+            return not_found()
         if await _unexpected_input(request):
             return _invalid_request()
         response.headers.update(NO_STORE)
@@ -464,7 +444,7 @@ def _catalogue_filters(request: Request) -> CatalogueFilters:
         raise ValueError("Unknown or repeated filter")
     company = None
     if "company_id" in params:
-        company = _positive_id(params["company_id"])
+        company = positive_id(params["company_id"])
         if company is None:
             raise ValueError("Invalid company ID")
     work_format = params.get("work_format")
@@ -512,13 +492,13 @@ def _moderation_router(service: InternshipService, auth: SignupService) -> APIRo
         response_model=ModeratorReviewRepresentation, responses={404: {"model": AuthErrorResponse}},
     )
     async def get_review(internship_id: str, request: Request, response: Response):
-        identifier = _positive_id(internship_id)
+        identifier = positive_id(internship_id)
         if identifier is None:
             return _invalid_request()
         try:
             result = await run_in_threadpool(service.moderation_detail, bearer_digest(request), identifier)
         except InternshipNotFound:
-            return _not_found()
+            return not_found()
         if await _unexpected_input(request):
             return _invalid_request()
         response.headers.update(NO_STORE)
@@ -527,12 +507,12 @@ def _moderation_router(service: InternshipService, auth: SignupService) -> APIRo
     @router.post(
         "/{internship_id}/commands", operation_id="moderateInternship", response_model=ModerationResult,
         responses={code: {"model": AuthErrorResponse} for code in (400, 404, 409, 413, 415)},
-        openapi_extra=_request_body_schema({
+        openapi_extra=request_body_schema({
             "oneOf": [ApproveCommand.model_json_schema(), RejectCommand.model_json_schema()],
         }),
     )
     async def moderate_internship(internship_id: str, request: Request, response: Response):
-        identifier = _positive_id(internship_id)
+        identifier = positive_id(internship_id)
         if identifier is None:
             return _invalid_request()
         payload = await _json_body(request)
@@ -551,7 +531,7 @@ def _moderation_router(service: InternshipService, auth: SignupService) -> APIRo
                 command.review_revision, command.action, comment,
             )
         except InternshipNotFound:
-            return _not_found()
+            return not_found()
         except StaleReview:
             return error_response(409, "STALE_REVIEW", "Дія недоступна")
         response.headers.update(NO_STORE)

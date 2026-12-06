@@ -182,7 +182,7 @@ class InternshipService:
             raise InternshipNotFound
         return internship
 
-    def list(self, digest: bytes) -> list[dict[str, object]]:
+    def list_company_internships(self, digest: bytes) -> list[dict[str, object]]:
         with read_transaction(self._path) as connection:
             company_id, name, _ = self._company_session(connection, digest)
             return [management_projection(item, name) for item in internships.list_owned(
