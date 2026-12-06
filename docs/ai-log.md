@@ -453,3 +453,23 @@ AI-draft `e015405cdbf821096383f6e520885ead21b569bf` збережено в `lab02
 Skill v1 додає перевірку затінення й get_type_hints за REV-A01-01, межі HTTP-хелперів за REV-A01-02, перевірку інтерпретатора й точний облік збору за незалежним рев’ю, перевірку імпортів за I001/F401, окремий огляд нових файлів, статуси покриття за REC-SU та вузький дозвіл або ручний fallback за LR2-INT-16. Frontmatter і description збережено, 48 фізичних рядків, description 518 символів, довідник і M01–M14 збережено. lab02-skill-v0, lock, нормативні документи й докази M07 без змін. Автоматична активація v1 — NOT VERIFIED. Людське приймання і Git-фіксація v1 — PENDING.
 
 Регресія Codex на Python 3.14.5 — 184 passed, 1 warning in 60.73s, exit 0. Ruff — All checks passed!, exit 0. git diff --check — PASS, усі чотири невідстежувані файли перевірено окремо без пробільних діагностик. Програмних виправлень не було.
+
+---
+
+## LR2-INT-29 — Перевірка закриття G7 і меж решти M09
+
+Користувач прийняв Skill v1. На lab02-preparation HEAD і lab02-skill-v1 вказують на 4fd42d5054321bf78ad4a139c9b3d6457a3c3706. Skill у робочому дереві збігається з тегом. lab02-skill-v0 вказує на 6b268b063cbd86a7ab83987281e0e81a885ad34f, lab02-ai-draft — на e015405cdbf821096383f6e520885ead21b569bf. Remediation 539650b4e9e605f2ec9bd8f8fd4643b2c7b51c48 є предком HEAD. Доказ незалежного ACCEPTED і коміти G7 підтверджено. Python чинного .venv — 3.14.5. Відстежувані файли на початку чисті, вихідна папка доказів A01-human-review-evidence лишається невідстежуваною. Умови закриття G7 виконано.
+
+До реалізації Resume виявлено конфлікт між нормативним розширенням OpenAPI і тестом tests/api/test_a01_review_regressions.py, що порівнює SHA-256 усього OpenAPI з AI-draft. Перевірка в пам’яті підтвердила незмінений baseline-хеш і зміну хешу при додаванні документованого GET API-11. Застосунок не запускався, БД не створено. Тест поза погодженим allowlist і потребує окремого дозволу на адаптацію перевірки до розширюваного контракту. Продуктові файли й тести не змінено. Реалізація решти M09 та її pytest/Ruff — NOT RUN.
+
+---
+
+## LR2-INT-30 — Решта M09 та адаптація перевірки OpenAPI
+
+Користувач погодив розширення allowlist лише файлом tests/api/test_a01_review_regressions.py. Baseline 4fd42d5054321bf78ad4a139c9b3d6457a3c3706, Skill v1 застосовано вручну, Python 3.14.5. Первинна перевірка SHA-256 усього OpenAPI встановлювала побайтову ідентичність AI-draft під час remediation. Цей тест зберігається в 539650b4e9e605f2ec9bd8f8fd4643b2c7b51c48. Для M09 та сама контрольна сума перевіряє весь попередній OpenAPI після виділення точно визначених доповнень. Дозволено GET API-11 для view=resume, POST API-12 без тіла і дві нові схеми StudentApplicationDetails та HistoryEvent. Нові операції та їхні схеми перевіряються регресіями Resume і Save. API-13 уже містив усі статуси та потрібні HTTP-коди, тому його OpenAPI, включно зі спільною схемою команд, перевіряється без винятків. Усі попередні сценарії A01 збережено.
+
+Resume повертає власну Draft з історією в порядку changed_at,id і розрахованою можливістю Submit у read snapshot. Closed та прострочення не блокують читання. Save перевіряє власну Draft у read snapshot і не створює рядків, не змінює timestamps або історію. Withdraw A02–A04 повторно перевіряє сесію, ownership і expected_status у write TX. Умовний UPDATE та історія атомарні. Closed і expiry не блокують Withdraw. ID, reference і submitted_at збережено. Тести перевіряють stale, terminal, недозволені запити, один результат при двох Withdraw і rollback при відмові історії. Повний API-11 і REC-SU відкладено до M10, Withdraw/Accept — до M12.
+
+Цільові перевірки. Resume — 14 passed, 1 warning in 4.94s, exit 0. Save разом із Resume та OpenAPI — 19 passed, 1 warning in 8.64s, exit 0. Withdraw та попередні A01-тести — 34 passed, 1 warning in 13.93s, exit 0. Спільний фінальний цільовий прогін — 32 passed, 1 warning in 18.57s, exit 0. Collection errors не було. У Resume та Save знайдено по одному I001 і виправлено порядок імпортів, по одній автоматичній спробі; у Withdraw — 0. Ruff після виправлень пройшов. Safety review охопив повний дозволений diff, нові невідстежувані файли, імпорти, синтетичні fixtures у tmp_path, ownership, пріоритети помилок, параметризацію SQL, атомарність і відсутність змін при конфліктах.
+
+Фінальна повна регресія на Python 3.14.5 — 207 passed, 1 warning in 74.80s, exit 0. Ruff E4,E7,E9,F,I — All checks passed!, exit 0. git diff --check — PASS, усі сім untracked файлів без пробільних діагностик. Залишається попередження Starlette TestClient щодо httpx. Контрольні теги, Skill v0/v1, lock-файл, нормативні документи й докази без змін. M09 очікує людського приймання та окремого коміту.

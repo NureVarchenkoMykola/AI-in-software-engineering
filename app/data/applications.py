@@ -19,8 +19,12 @@ def find_blocking_application_status(
 
 def find_owned_application(connection: Connection, student_id: int, reference: str) -> Row | None:
     return connection.execute(
-        """SELECT id, internship_id, status FROM application
-           WHERE student_id = ? AND reference = ?""",
+        """SELECT a.id, a.internship_id, a.reference, a.status, a.submitted_at,
+                  i.title, i.status AS internship_status, i.deadline, c.name AS company_name
+           FROM application AS a
+           JOIN internship AS i ON i.id = a.internship_id
+           JOIN company AS c ON c.id = i.company_id
+           WHERE a.student_id = ? AND a.reference = ?""",
         (student_id, reference),
     ).fetchone()
 
@@ -33,6 +37,19 @@ def submit_draft(
            WHERE id = ? AND student_id = ? AND status = 'Draft' AND submitted_at IS NULL
            RETURNING id, reference, status, submitted_at""",
         (timestamp, timestamp, application_id, student_id),
+    ).fetchone()
+
+
+def withdraw_application(
+    connection: Connection, student_id: int, application_id: int,
+    expected_status: str, timestamp: str,
+) -> Row | None:
+    return connection.execute(
+        """UPDATE application SET status = 'Withdrawn', updated_at = ?
+           WHERE id = ? AND student_id = ? AND status = ?
+             AND status IN ('Submitted', 'Under Review', 'Interview')
+           RETURNING id, reference, status, submitted_at""",
+        (timestamp, application_id, student_id, expected_status),
     ).fetchone()
 
 

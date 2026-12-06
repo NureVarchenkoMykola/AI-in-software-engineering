@@ -14,6 +14,7 @@ from app.api.auth import _invalid_request, _json_body
 from app.api.dependencies import bearer_digest, require_roles
 from app.api.errors import NO_STORE, AuthErrorResponse, AuthRoute, error_response
 from app.api.http import not_found, positive_id, request_body
+from app.domain import ApplyBlockReason
 from app.services.applications import (
     ApplicationNotFound,
     ApplicationService,
@@ -31,6 +32,7 @@ _APPLY_ERRORS = {
     "ACTIVE_APPLICATION": ("APPLY_ACTIVE", "Активна заявка існує"),
 }
 _REFERENCE = r"^APP-[0-9]{6,19}$"
+_OWN_APPLICATION = "/api/v1/students/me/applications/{reference}"
 ApplicationStatus = Literal[
     "Draft", "Submitted", "Under Review", "Interview", "Accepted", "Rejected", "Withdrawn"
 ]
@@ -58,6 +60,34 @@ class StudentApplicationRepresentation(BaseModel):
     internship_title: Annotated[str, Field(min_length=1, max_length=150)]
     company_name: Annotated[str, Field(min_length=1, max_length=200)]
     submitted_at: Annotated[str, Field(pattern="Z$", json_schema_extra={"format": "date-time"})] | None
+
+
+class HistoryEvent(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    new_status: ApplicationStatus
+    changed_at: Annotated[str, Field(pattern="Z$", json_schema_extra={"format": "date-time"})]
+    initiator_role: Literal["Student", "Company Representative"]
+
+
+class StudentApplicationDetails(StudentApplicationRepresentation):
+    history: list[HistoryEvent]
+    can_submit: bool
+    submit_block_reason: ApplyBlockReason | Literal["NOT_DRAFT"] | None
+
+
+def _valid_reference(reference: str) -> bool:
+    if not re.fullmatch(_REFERENCE, reference):
+        return False
+    identifier = int(reference[4:])
+    return 0 < identifier <= 2**63 - 1 and reference == f"APP-{identifier:06d}"
+
+
+async def _has_body(request: Request) -> bool:
+    async for chunk in request.stream():
+        if chunk:
+            return True
+    return False
 
 
 def application_router(path: Path, auth: SignupService) -> APIRouter:
@@ -109,6 +139,58 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
         response.headers.update(NO_STORE)
         return result
 
+    @router.get(
+        _OWN_APPLICATION,
+        operation_id="getOwnApplication",
+        response_model=StudentApplicationDetails,
+        responses={code: {"model": AuthErrorResponse} for code in (401, 403, 404, 409, 422, 500)},
+        openapi_extra={"parameters": [{
+            "name": "view", "in": "query", "required": True,
+            "schema": {"type": "string", "enum": ["resume"]},
+        }]},
+    )
+    async def resume_application(
+        reference: str, request: Request, response: Response,
+        student: Annotated[AuthContext, Depends(authorize_student)],
+    ):
+        if not _valid_reference(reference):
+            return _invalid_request()
+        try:
+            await run_in_threadpool(service.check_owned, student.account_id, reference)
+            if request.query_params.multi_items() != [("view", "resume")] or await _has_body(request):
+                return _invalid_request()
+            result = await run_in_threadpool(service.resume, bearer_digest(request), reference)
+        except ApplicationNotFound:
+            return not_found()
+        except ApplicationStateConflict:
+            return error_response(409, "STATE_CONFLICT", "Дія недоступна")
+        response.headers.update(NO_STORE)
+        return result
+
+    @router.post(
+        _OWN_APPLICATION + "/save-draft",
+        operation_id="saveExistingDraft",
+        response_model=StudentApplicationRepresentation,
+        responses={code: {"model": AuthErrorResponse} for code in (401, 403, 404, 409, 422, 500)},
+    )
+    async def save_existing_draft(
+        reference: str, request: Request, response: Response,
+        student: Annotated[AuthContext, Depends(authorize_student)],
+    ):
+        if not _valid_reference(reference):
+            return _invalid_request()
+        try:
+            await run_in_threadpool(service.check_owned, student.account_id, reference)
+            if request.query_params or await _has_body(request):
+                return _invalid_request()
+            result = await run_in_threadpool(service.save_draft, bearer_digest(request), reference)
+        except ApplicationNotFound:
+            return not_found()
+        except ApplicationStateConflict:
+            return error_response(409, "STATE_CONFLICT", "Дія недоступна")
+        response.headers.update(NO_STORE)
+        return result
+
     @router.post(
         "/api/v1/students/me/applications/{reference}/status-commands",
         operation_id="commandOwnApplication",
@@ -122,10 +204,7 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
         reference: str, request: Request, response: Response,
         student: Annotated[AuthContext, Depends(authorize_student)],
     ):
-        if not re.fullmatch(_REFERENCE, reference):
-            return _invalid_request()
-        identifier = int(reference[4:])
-        if not 0 < identifier <= 2**63 - 1 or reference != f"APP-{identifier:06d}":
+        if not _valid_reference(reference):
             return _invalid_request()
         payload = await _json_body(request)
         if isinstance(payload, JSONResponse):
@@ -141,10 +220,15 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
         except ValueError:
             return _invalid_request()
         try:
-            result = await run_in_threadpool(
-                service.submit, bearer_digest(request), reference,
-                command.expected_status, command.target_status,
-            )
+            digest = bearer_digest(request)
+            if command.target_status == "Withdrawn":
+                result = await run_in_threadpool(
+                    service.withdraw, digest, reference, command.expected_status
+                )
+            else:
+                result = await run_in_threadpool(
+                    service.submit, digest, reference, command.expected_status, command.target_status
+                )
         except ApplicationNotFound:
             return not_found()
         except ApplicationStateConflict as error:

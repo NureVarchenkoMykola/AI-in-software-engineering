@@ -1,6 +1,6 @@
 """Status history stored in the caller's transaction."""
 
-from sqlite3 import Connection
+from sqlite3 import Connection, Row
 
 
 def insert_initial_internship_event(
@@ -41,3 +41,12 @@ def insert_application_event(
            VALUES (?, ?, ?, ?, ?)""",
         (application_id, previous, target, timestamp, role),
     )
+
+
+def list_application_events(connection: Connection, application_id: int) -> list[Row]:
+    return connection.execute(
+        """SELECT new_status, changed_at, initiator_role
+           FROM application_status_history WHERE application_id = ?
+           ORDER BY changed_at, id""",
+        (application_id,),
+    ).fetchall()

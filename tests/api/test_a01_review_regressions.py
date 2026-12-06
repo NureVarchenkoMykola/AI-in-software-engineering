@@ -29,7 +29,23 @@ def test_api_modules_import_and_openapi_matches_ai_draft(tmp_path):
     assert callable(import_module("app.api.internships").internship_router)
     app = create_app(AppConfig(tmp_path / "openapi.sqlite3"))
     assert isinstance(app, FastAPI)
-    snapshot = json.dumps(app.openapi(), sort_keys=True).encode("utf-8")
+    document = app.openapi()
+    paths = document["paths"]
+    own_application = "/api/v1/students/me/applications/{reference}"
+    for path, method, operation_id in (
+        (own_application, "get", "getOwnApplication"),
+        (own_application + "/save-draft", "post", "saveExistingDraft"),
+    ):
+        path_item = paths[path]
+        assert path_item.pop(method)["operationId"] == operation_id
+        if not path_item:
+            del paths[path]
+    schemas = document["components"]["schemas"]
+    details = schemas.pop("StudentApplicationDetails")
+    history = schemas.pop("HistoryEvent")
+    assert details["properties"]["history"]["items"] == {"$ref": "#/components/schemas/HistoryEvent"}
+    assert set(history["required"]) == {"new_status", "changed_at", "initiator_role"}
+    snapshot = json.dumps(document, sort_keys=True).encode("utf-8")
     assert hashlib.sha256(snapshot).hexdigest() == AI_DRAFT_OPENAPI
 
 
