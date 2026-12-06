@@ -16,6 +16,8 @@ from app.services.internships import InternshipService
 
 # SHA-256 of sorted JSON captured from lab02-ai-draft on Python 3.14.5.
 AI_DRAFT_OPENAPI = "9d3186c7d00a968cd82d834f0acb02f377c050cf8b436e92970e77e7b8bb94a8"
+# Captured from the accepted M09 commit before the M10 changes.
+M09_OPENAPI = "9f92a0e89528ab9733504015d667d7351d8b9f57a06663464ab30c2f3274d5cf"
 
 
 @pytest.mark.parametrize("method", ["list_company_internships", "moderation_queue", "catalogue"])
@@ -31,7 +33,22 @@ def test_api_modules_import_and_openapi_matches_ai_draft(tmp_path):
     assert isinstance(app, FastAPI)
     document = app.openapi()
     paths = document["paths"]
-    own_application = "/api/v1/students/me/applications/{reference}"
+    own_applications = "/api/v1/students/me/applications"
+    own_application = own_applications + "/{reference}"
+    collection = paths[own_applications]
+    assert collection.pop("get")["operationId"] == "listOwnApplications"
+    if not collection:
+        del paths[own_applications]
+    parameters = paths[own_application]["get"]["parameters"]
+    view = next(parameter for parameter in parameters if parameter["name"] == "view")
+    assert view == {
+        "name": "view", "in": "query", "required": False,
+        "schema": {"type": "string", "enum": ["details", "resume"], "default": "details"},
+    }
+    view.update(required=True, schema={"type": "string", "enum": ["resume"]})
+    snapshot = json.dumps(document, sort_keys=True).encode("utf-8")
+    assert hashlib.sha256(snapshot).hexdigest() == M09_OPENAPI
+
     for path, method, operation_id in (
         (own_application, "get", "getOwnApplication"),
         (own_application + "/save-draft", "post", "saveExistingDraft"),

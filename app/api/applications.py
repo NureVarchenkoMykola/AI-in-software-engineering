@@ -32,7 +32,8 @@ _APPLY_ERRORS = {
     "ACTIVE_APPLICATION": ("APPLY_ACTIVE", "Активна заявка існує"),
 }
 _REFERENCE = r"^APP-[0-9]{6,19}$"
-_OWN_APPLICATION = "/api/v1/students/me/applications/{reference}"
+_OWN_APPLICATIONS = "/api/v1/students/me/applications"
+_OWN_APPLICATION = _OWN_APPLICATIONS + "/{reference}"
 ApplicationStatus = Literal[
     "Draft", "Submitted", "Under Review", "Interview", "Accepted", "Rejected", "Withdrawn"
 ]
@@ -140,13 +141,38 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
         return result
 
     @router.get(
+        _OWN_APPLICATIONS,
+        operation_id="listOwnApplications",
+        response_model=list[StudentApplicationRepresentation],
+        responses={code: {"model": AuthErrorResponse} for code in (401, 403, 422, 500)},
+        openapi_extra={"parameters": [{
+            "name": "internship_id", "in": "query", "required": False,
+            "schema": {"type": "integer", "minimum": 1, "maximum": 2**63 - 1},
+        }]},
+    )
+    async def list_own_applications(request: Request, response: Response):
+        internship_id = None
+        query = request.query_params.multi_items()
+        if query:
+            if len(query) != 1 or query[0][0] != "internship_id":
+                return _invalid_request()
+            internship_id = positive_id(query[0][1])
+            if internship_id is None:
+                return _invalid_request()
+        if await _has_body(request):
+            return _invalid_request()
+        result = await run_in_threadpool(service.list_own, bearer_digest(request), internship_id)
+        response.headers.update(NO_STORE)
+        return result
+
+    @router.get(
         _OWN_APPLICATION,
         operation_id="getOwnApplication",
         response_model=StudentApplicationDetails,
         responses={code: {"model": AuthErrorResponse} for code in (401, 403, 404, 409, 422, 500)},
         openapi_extra={"parameters": [{
-            "name": "view", "in": "query", "required": True,
-            "schema": {"type": "string", "enum": ["resume"]},
+            "name": "view", "in": "query", "required": False,
+            "schema": {"type": "string", "enum": ["details", "resume"], "default": "details"},
         }]},
     )
     async def resume_application(
@@ -157,9 +183,12 @@ def application_router(path: Path, auth: SignupService) -> APIRouter:
             return _invalid_request()
         try:
             await run_in_threadpool(service.check_owned, student.account_id, reference)
-            if request.query_params.multi_items() != [("view", "resume")] or await _has_body(request):
+            query = request.query_params.multi_items()
+            if query not in ([], [("view", "details")], [("view", "resume")]) or await _has_body(request):
                 return _invalid_request()
-            result = await run_in_threadpool(service.resume, bearer_digest(request), reference)
+            result = await run_in_threadpool(
+                service.details, bearer_digest(request), reference, resume=query == [("view", "resume")]
+            )
         except ApplicationNotFound:
             return not_found()
         except ApplicationStateConflict:

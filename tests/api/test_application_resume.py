@@ -59,8 +59,8 @@ def test_resume_openapi_declares_view_history_and_response(draft):
     operation = document["paths"]["/api/v1/students/me/applications/{reference}"]["get"]
     view = next(parameter for parameter in operation["parameters"] if parameter["name"] == "view")
     assert view == {
-        "name": "view", "in": "query", "required": True,
-        "schema": {"type": "string", "enum": ["resume"]},
+        "name": "view", "in": "query", "required": False,
+        "schema": {"type": "string", "enum": ["details", "resume"], "default": "details"},
     }
     assert "requestBody" not in operation
     assert set(operation["responses"]) == {"200", "401", "403", "404", "409", "422", "500"}

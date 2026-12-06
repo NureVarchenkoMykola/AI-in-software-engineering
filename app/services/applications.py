@@ -9,6 +9,7 @@ from app.data.applications import (
     find_blocking_application_status,
     find_owned_application,
     insert_application,
+    list_owned_applications,
     submit_draft,
     withdraw_application,
 )
@@ -69,22 +70,36 @@ class ApplicationService:
             raise ApplicationNotFound
         return row
 
-    def resume(self, digest: bytes, reference: str) -> dict[str, object]:
+    def list_own(self, digest: bytes, internship_id: int | None) -> list[dict[str, object]]:
+        with read_transaction(self._path) as connection:
+            student, _ = self._auth._session(connection, digest)
+            if student.role != "Student":
+                raise RoleForbidden
+            return [
+                _representation(row, row["internship_id"], row["title"], row["company_name"])
+                for row in list_owned_applications(connection, student.account_id, internship_id)
+            ]
+
+    def details(self, digest: bytes, reference: str, *, resume: bool) -> dict[str, object]:
         with read_transaction(self._path) as connection:
             student, now = self._auth._session(connection, digest)
             if student.role != "Student":
                 raise RoleForbidden
             row = self._owned(connection, student.account_id, reference)
-            if row["status"] != "Draft":
-                raise ApplicationStateConflict
-            if row["internship_status"] == "Published" and row["deadline"] is None:
-                raise RuntimeError("Published internship has no deadline")
-            blocking = find_blocking_application_status(
-                connection, student.account_id, row["internship_id"], exclude_id=row["id"]
-            )
-            reason = apply_block_reason(
-                row["internship_status"], deadline_expired(row["deadline"], now), blocking
-            )
+            reason: ApplyBlockReason | Literal["NOT_DRAFT"] | None
+            if row["status"] == "Draft":
+                if row["internship_status"] == "Published" and row["deadline"] is None:
+                    raise RuntimeError("Published internship has no deadline")
+                blocking = find_blocking_application_status(
+                    connection, student.account_id, row["internship_id"], exclude_id=row["id"]
+                )
+                reason = apply_block_reason(
+                    row["internship_status"], deadline_expired(row["deadline"], now), blocking
+                )
+            else:
+                if resume:
+                    raise ApplicationStateConflict
+                reason = "NOT_DRAFT"
             history = [dict(event) for event in list_application_events(connection, row["id"])]
             return _representation(row, row["internship_id"], row["title"], row["company_name"]) | {
                 "history": history, "can_submit": reason is None, "submit_block_reason": reason,

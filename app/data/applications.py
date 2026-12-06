@@ -29,6 +29,22 @@ def find_owned_application(connection: Connection, student_id: int, reference: s
     ).fetchone()
 
 
+def list_owned_applications(
+    connection: Connection, student_id: int, internship_id: int | None = None,
+) -> list[Row]:
+    """Read the student-scoped list within the caller's snapshot."""
+    return connection.execute(
+        """SELECT a.reference, a.status, a.internship_id, a.submitted_at,
+                  i.title, c.name AS company_name
+           FROM application AS a
+           JOIN internship AS i ON i.id = a.internship_id
+           JOIN company AS c ON c.id = i.company_id
+           WHERE a.student_id = ? AND (? IS NULL OR a.internship_id = ?)
+           ORDER BY a.id ASC""",
+        (student_id, internship_id, internship_id),
+    ).fetchall()
+
+
 def submit_draft(
     connection: Connection, student_id: int, application_id: int, timestamp: str
 ) -> Row | None:
