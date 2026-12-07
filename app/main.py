@@ -11,9 +11,11 @@ from fastapi import Depends, FastAPI, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from starlette.exceptions import HTTPException
 
 from app.api.applications import application_router
 from app.api.auth import signup_router
+from app.api.http import handle_http_exception
 from app.api.internships import internship_router
 from app.api.notifications import notification_router
 from app.api.profile import profile_router
@@ -73,6 +75,7 @@ def create_app(config: AppConfig | None = None, *, clock: Clock | None = None) -
             app.state.ready = False
 
     app = FastAPI(title="Student Internship Manager", lifespan=lifespan)
+    app.add_exception_handler(HTTPException, handle_http_exception)
     app.state.ready = False
     auth = SignupService(settings.db_path, app_clock)
     app.include_router(signup_router(auth))
