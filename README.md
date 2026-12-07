@@ -90,6 +90,6 @@ $backup = Get-ChildItem -LiteralPath $backups -Filter 'sim-backup-*.sqlite' |
 
 Codex застосовувався вручну через `internship-slice` із погодженням підзрізів, тестами й safety review. Зафіксовано експеримент M07 і контрольований AI-draft A01 з незалежним рев’ю та окремим виправленням. Запуск і core API працюють без AI-провайдера. Автоматична активація Skill не підтверджена.
 
-На інтегрованому програмному SHA `4920fa5` зафіксовано 328 passed, 1 warning, Ruff PASS і ручний каталог 8/8 PASS. Попередження стосується Starlette TestClient і httpx. Незалежний прогін G10 та погодження масштабу викладачем очікуються. Розширені fault/performance-перевірки відкладено до ЛР3, AI-рекомендації — до ЛР4.
+**Внутрішнє G10 — CLOSED — ACCEPTED WITH DOCUMENTED LIMITATIONS.** Варченко Микола прийняв документаційний SHA `2b55679640d266908430384b651700611403d4d3` із програмним baseline `4920fa5f4c53352e79d6e153dd8671395969f533`. Незалежно отримано 328 passed, 1 warning in 100.81s, Ruff PASS і HTTP 200 для Health, Swagger та OpenAPI через TestClient. Ручний каталог 8/8 підтверджено окремим доказом. Формальне погодження масштабу викладачем залишається OPEN. Розширені fault/performance-перевірки відкладено до ЛР3, AI-рекомендації — до ЛР4. [Незалежний звіт](docs/evidence/team/mykola-final-review.md#частина-c--фінальне-приймання-інтегрованого-рішення-g10)
 
 [Звіт ЛР2](docs/lab-02.md) · [API-контракт](docs/api-contract.md) · [Верифікація M14](docs/evidence/m14/final-verification.md) · [Сценарій демонстрації](docs/evidence/m14/manual-demo-plan.md)
