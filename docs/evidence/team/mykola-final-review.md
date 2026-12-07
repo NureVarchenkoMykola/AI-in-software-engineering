@@ -68,4 +68,37 @@
 
 ## Частина C — Фінальне приймання інтегрованого рішення (G10)
 
-- **Статус:** **PENDING** (виконується після отримання фінального інтегрованого SHA від Давида).
+- **Дата перевірки:** 07.12.2026
+- **Гілка:** `lab02-preparation`
+- **Фінальний документаційний SHA (`HEAD` `origin/lab02-preparation`):** `2b55679640d266908430384b651700611403d4d3`
+- **Програмний інтегрований SHA:** `4920fa5f4c53352e79d6e153dd8671395969f533`
+- **Середовище перевірки:** чистий ізольований checkout (`git worktree add --detach`) на точному фінальному SHA `2b55679640d266908430384b651700611403d4d3`, нове ізольоване віртуальне середовище `.venv` (`Python 3.14.10`, `SQLite 3.50.4`), залежності встановлено з `requirements-lock.txt` (`31` пакет).
+
+### 1. Звірка цілісності комітів та артефактів
+
+- Перевірено `git diff --name-status 4920fa5f4c53352e79d6e153dd8671395969f533 2b55679640d266908430384b651700611403d4d3`: між програмним інтегрованим SHA та фінальним `HEAD` змінено виключно 9 файлів документації й трасування (`README.md`, `docs/ai-log.md`, `docs/evidence/m14/catalogue-filter-evidence.json`, `docs/evidence/m14/final-verification.md`, `docs/evidence/m14/independent-acceptance-plan.md`, `docs/evidence/m14/manual-demo-plan.md`, `docs/evidence/m14/team-contributions.md`, `docs/lab-02.md`, `docs/traceability.csv`). Програмний код, тести та `requirements-lock.txt` не змінювалися.
+- Перевірено наявність та узгодженість фінального звіту `docs/evidence/m14/final-verification.md`, плану приймання `docs/evidence/m14/independent-acceptance-plan.md`, журналу AI `docs/ai-log.md`, звіту ЛР2 `docs/lab-02.md` та матриці трасування `docs/traceability.csv`.
+
+### 2. Фактичні результати незалежних перевірок
+
+- **Перевірка залежностей (`pip check`):** `No broken requirements found.` (exit code `0`).
+- **Повний `pytest` (`.\.venv\Scripts\python.exe -m pytest -q --durations=10`):** `328 passed, 1 warning in 100.81s` (exit code `0`).
+- **Ruff (`.\.venv\Scripts\python.exe -m ruff check app tests --select E4,E7,E9,F,I`):** `All checks passed!` (exit code `0`).
+- **`git diff --check`:** вивід порожній, пробільних зауважень немає (exit code `0`).
+- **Матриця трасування (`docs/traceability.csv`):**
+  - Всього записів: `370`, колонок: `23` (збігається з очікуваним);
+  - `PASS`: `154`;
+  - `PARTIAL`: `53`;
+  - `FAIL`: `0`;
+  - `NOT RUN`: `163`;
+  - `NOT VERIFIED`: `0`.
+- **Контрольний запуск FastAPI на ізольованій тимчасовій БД (`with TestClient(create_app(AppConfig(db)))`):**
+  - `GET /health` -> `200` (`{'status': 'ok'}`);
+  - `GET /docs` -> `200`;
+  - `GET /openapi.json` -> `200`.
+
+### 3. Зауваження, обмеження та рішення
+
+- **Findings:** блокувальних зауважень або дефектів не виявлено. Наявне попередження `StarletteDeprecationWarning` щодо `httpx` пов'язане із зафіксованими версіями у `requirements-lock.txt` та не є дефектом коду.
+- **Limitations:** перевірка підтверджує цілісність та працездатність фінального стану `2b55679640d266908430384b651700611403d4d3` в ізольованому середовищі; фінальний тег не створювався і gate G10 самостійно не закривався відповідно до регламенту приймання.
+- **Рішення:** **ACCEPTED** (рекомендовано до фінального закриття G10).
