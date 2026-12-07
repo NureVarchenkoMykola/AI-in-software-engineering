@@ -290,3 +290,59 @@ def test_inconsistent_revision_history_fails_closed(review_app):
     before = persisted(path, identifier)
     assert moderate(client, moderator, identifier, 1).status_code == 500
     assert persisted(path, identifier) == before
+
+
+
+def test_rejected_internship_normalized_patch_is_no_op(review_app):
+    client, path, company, moderator, _, wall = review_app
+    identifier = create(client, company, FULL)
+
+    wall[0] += timedelta(seconds=1)
+    assert company_command(client, company, identifier).status_code == 200
+
+    wall[0] += timedelta(seconds=1)
+    rejected = moderate(
+        client,
+        moderator,
+        identifier,
+        1,
+        "reject",
+        comment="More detail required",
+    )
+    assert rejected.status_code == 200
+
+    before = persisted(path, identifier)
+    assert before[0]["status"] == "Rejected"
+    assert before[0]["review_revision"] == 1
+    assert json.loads(before[0]["last_rejected_snapshot"]) == FULL
+
+    url = f"{COMPANY}/{identifier}"
+    current = client.get(url, headers=company)
+    assert current.status_code == 200
+
+    for _ in range(2):
+        wall[0] += timedelta(seconds=1)
+
+        response = client.patch(
+            url,
+            headers=company,
+            json={
+                "title": f"  {FULL['title']}  ",
+                "technology_stack": [" Python ", "SQL", "Python"],
+            },
+        )
+
+        assert response.status_code == 200
+        assert response.json() == current.json()
+        assert persisted(path, identifier) == before
+
+    resubmit = company_command(
+        client,
+        company,
+        identifier,
+        expected="Rejected",
+    )
+
+    assert resubmit.status_code == 409
+    assert resubmit.json()["code"] == "NO_CORRECTIONS"
+    assert persisted(path, identifier) == before
