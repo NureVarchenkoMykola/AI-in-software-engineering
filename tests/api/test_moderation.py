@@ -6,6 +6,7 @@ from threading import Barrier
 
 import pytest
 from fastapi.testclient import TestClient
+from test_application_status import transition_snapshot
 
 from app.clock import Clock, format_utc
 from app.config import AppConfig
@@ -241,7 +242,7 @@ def test_history_fault_rolls_back_whole_transition(review_app, stage):
 
 
 def test_close_preserves_existing_applications_and_history(review_app):
-    client, path, company, moderator, _, _ = review_app
+    client, path, company, moderator, _, wall = review_app
     identifier = create(client, company, FULL)
     assert company_command(client, company, identifier).status_code == 200
     assert moderate(client, moderator, identifier, 1).status_code == 200
@@ -278,6 +279,15 @@ def test_close_preserves_existing_applications_and_history(review_app):
     assert applications() == before
     assert company_command(client, company, identifier, "close", "Closed").status_code == 409
     assert applications() == before
+    closed = transition_snapshot(path)
+    assert closed[3][0]["status"] == "Closed"
+    wall[0] += timedelta(seconds=1)
+
+    rejected = company_command(client, company, identifier, "send_for_review", "Closed")
+
+    assert rejected.status_code == 409
+    assert rejected.json()["code"] == "STATE_CONFLICT"
+    assert transition_snapshot(path) == closed
 
 
 def test_inconsistent_revision_history_fails_closed(review_app):

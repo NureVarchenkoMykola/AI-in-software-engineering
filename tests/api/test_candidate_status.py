@@ -2,6 +2,7 @@ import sqlite3
 from datetime import timedelta
 
 import pytest
+from test_application_status import transition_snapshot
 from test_applications import application_app as application_app
 from test_applications import apply, internship, register
 from test_catalogue import moderator_headers
@@ -132,6 +133,26 @@ def test_forbidden_company_command_is_read_only(application_app, status, target)
     response = _command(client, company, PATH.format(internship_id=identifier, reference=reference), status, target)
     assert response.status_code == 409 and response.json()["code"] == "STATE_CONFLICT"
     assert _state(path) == before
+
+
+def test_reject_with_stale_under_review_expectation_preserves_interview(application_app):
+    client, path, company, student, wall = application_app
+    identifier = internship(client, path, company)
+    reference = _seed(client, path, student, identifier, "Submitted")
+    url = PATH.format(internship_id=identifier, reference=reference)
+    for source, target in (("Submitted", "Under Review"), ("Under Review", "Interview")):
+        wall[0] += timedelta(seconds=1)
+        assert _command(client, company, url, source, target).status_code == 200
+    before = transition_snapshot(path)
+    assert before[0][0]["status"] == "Interview"
+    assert before[2] == []
+    wall[0] += timedelta(seconds=1)
+
+    response = _command(client, company, url, "Under Review", "Rejected")
+
+    assert response.status_code == 409
+    assert response.json()["code"] == "STALE_STATE"
+    assert transition_snapshot(path) == before
 
 
 def test_candidate_command_checks_scope_before_business_input(application_app):

@@ -581,3 +581,14 @@ pytest collection — 309 випадків, exit 0. Трасування зві�
 На інтегрованому HEAD 7e692e4923088ebb07aa3405e11f6ed888441f10 первинний pytest дав 1 failed, 309 passed, 1 warning; повторний — 310 passed, 1 warning in 203.73s. Контрольований зсув відтворив HTTP 500 CLOCK_UNSAFE на baseline та інтегрованому HEAD. Тіло первинного 500 відсутнє. У LR2-INT-47 узгоджено фіксований календарний час і fixture-scoped monotonic у source. Код застосунку, assertions, SQLite timeout і traceability збережено. [Відтворення та результати перевірок](evidence/m14/backup-restore-clock-stabilization.md)
 
 Повторна контрольна проба після патча, Backup/Restore, порядок після модерації та clock safety пройшли. Повний pytest — 310 passed, 1 warning in 189.30s, exit 0. Ruff і git diff --check — PASS. Автоматичних ітерацій виправлення — 0. G10 відкритий.
+
+
+## LR2-INT-49/50 · інтеграція командних внесків
+
+На старті LR2-INT-51 підтверджено HEAD f7e754a9900b83f09eb830b67b7977b804e864ae. За прийнятими результатами інтеграції, LWW-02 — 2 passed, повний прогін після внеску Олександра — 312 passed. Незалежний review Гліба Миколою — ACCEPTED, 322 passed на SHA патча. Після інтеграції всіх внесків цільовий прогін дав 29 passed, 1 warning in 25.01s, повний pytest — 325 passed, 1 warning in 204.00s. Ruff, git diff --check і push повідомлено як PASS. Ці попередні результати не є повторними запусками LR2-INT-51.
+
+## LR2-INT-51 · залишкові обов’язкові перевірки
+
+Координатор погодив тести A, D, комбінований доказ E і посилення наявного C. Для B повторно використано чинні докази guard і PATCH. Підтвердження достатності фіксованих цілей команд для TR-0216 і TR-0236 та формальне уточнення TR-0042 залишаються відкритими. Статуси traceability й нормативні джерела збережено. G10 відкритий. [Докази й точні node IDs](evidence/m14/remaining-mandatory-verification.md)
+
+Windows, Python 3.14.5. Нові та посилений випадки дали 4 passed, 1 warning in 4.21s. Цільовий набір — 64 passed, 1 warning in 48.62s. Повний pytest — 328 passed, 1 warning in 180.66s. Усі exit codes 0. Ruff E4,E7,E9,F,I та git diff --check — PASS. Автоматичних ітерацій виправлення — 0.

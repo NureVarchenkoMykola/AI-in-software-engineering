@@ -6,7 +6,7 @@ from threading import Event
 import pytest
 from fastapi.testclient import TestClient
 from httpx import ReadError
-from test_application_status import COMMAND
+from test_application_status import COMMAND, transition_snapshot
 from test_application_status import draft as draft
 from test_applications import START, apply, internship, register, stored
 from test_applications import application_app as application_app
@@ -142,6 +142,54 @@ def test_own_details_reads_status_and_history_from_one_snapshot(draft, monkeypat
     latest = client.get(endpoint, headers=student)
     assert latest.status_code == 200 and latest.json()["application_status"] == "Submitted"
     assert [event["new_status"] for event in latest.json()["history"]] == ["Draft", "Submitted"]
+
+
+def test_details_project_connected_persisted_history_without_writes(application_app):
+    client, path, company, student, wall = application_app
+    internship_id = internship(client, path, company, deadline="2026-07-01")
+    created = apply(client, student, internship_id)
+    assert created.status_code == 201
+    reference = created.json()["application_reference"]
+    details_url = f"{OWN_APPLICATIONS}/{reference}"
+    company_url = (
+        f"/api/v1/companies/me/internships/{internship_id}/candidates/{reference}/status-commands"
+    )
+    initial_time = format_utc(wall[0])
+    wall[0] += timedelta(seconds=1)
+    submit_time = format_utc(wall[0])
+    assert client.post(f"{details_url}/status-commands", headers=student, json=COMMAND).status_code == 200
+    company_times = []
+    for source, target in (("Submitted", "Under Review"), ("Under Review", "Interview")):
+        wall[0] += timedelta(seconds=1)
+        company_times.append(format_utc(wall[0]))
+        response = client.post(
+            company_url, headers=company, json={"expected_status": source, "target_status": target},
+        )
+        assert response.status_code == 200
+
+    before = transition_snapshot(path)
+    rows, history = before[:2]
+    assert rows[0]["status"] == "Interview"
+    assert [event["application_id"] for event in history] == [rows[0]["id"]] * 4
+    assert [
+        (event["previous_status"], event["new_status"], event["changed_at"], event["initiator_role"])
+        for event in history
+    ] == [
+        (None, "Draft", initial_time, "Student"),
+        ("Draft", "Submitted", submit_time, "Student"),
+        ("Submitted", "Under Review", company_times[0], "Company Representative"),
+        ("Under Review", "Interview", company_times[1], "Company Representative"),
+    ]
+
+    details = client.get(details_url, headers=student)
+
+    assert details.status_code == 200
+    assert details.json()["application_status"] == "Interview"
+    assert details.json()["history"] == [
+        {field: event[field] for field in ("new_status", "changed_at", "initiator_role")}
+        for event in history
+    ]
+    assert transition_snapshot(path) == before
 
 
 def test_rec_su_recovers_committed_submit_through_own_details(draft, monkeypatch):

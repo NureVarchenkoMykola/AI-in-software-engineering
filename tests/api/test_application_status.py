@@ -8,10 +8,24 @@ from test_applications import MANAGEMENT, START, apply, internship, register, st
 from test_applications import application_app as application_app
 
 from app.clock import format_utc
-from app.data.uow import WriteTransaction, write_transaction
+from app.data.uow import WriteTransaction, read_transaction, write_transaction
 from app.services.applications import ApplicationService
 
 COMMAND = {"expected_status": "Draft", "target_status": "Submitted"}
+
+
+def transition_snapshot(path):
+    with read_transaction(path) as connection:
+        return tuple(
+            [dict(row) for row in connection.execute(query)]
+            for query in (
+                "SELECT * FROM application ORDER BY id",
+                "SELECT * FROM application_status_history ORDER BY id",
+                "SELECT * FROM accepted_notification ORDER BY id",
+                "SELECT * FROM internship ORDER BY id",
+                "SELECT * FROM internship_status_history ORDER BY id",
+            )
+        )
 
 
 @pytest.fixture
@@ -52,6 +66,20 @@ def test_submit_preserves_reference_and_records_timestamp_once(draft):
     repeated = client.post(url, headers=student, json=COMMAND)
     assert repeated.status_code == 409 and repeated.json()["code"] == "STALE_STATE"
     assert stored(path) == (rows, history)
+
+
+def test_owned_draft_cannot_transition_to_accepted(draft):
+    client, path, _, student, wall, _, url = draft
+    before = transition_snapshot(path)
+    assert before[0][0]["status"] == "Draft"
+    assert before[2] == []
+    wall[0] += timedelta(seconds=1)
+
+    response = client.post(url, headers=student, json=COMMAND | {"target_status": "Accepted"})
+
+    assert response.status_code == 409
+    assert response.json()["code"] == "STATE_CONFLICT"
+    assert transition_snapshot(path) == before
 
 
 def test_access_validation_and_state_priority(draft):
