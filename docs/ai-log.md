@@ -574,3 +574,10 @@ pytest collection — 309 випадків, exit 0. Трасування зві�
 - LR2-INT-41 — CLI restore на синтетичній БД успішний; 2 repository tests passed, 1 warning. Локальний trace ручної спроби вказав на InvalidCredentials до копіювання.
 - LR2-INT-42 — прямий і штатний шляхи отримали той самий запис, хеш і пароль, обидва відхилили введення. Повторна проба getpass дала exit 4. Причина розбіжності між введеннями UNKNOWN. Дефект Restore не підтверджено.
 - LR2-INT-43 — демонстрація PARTIAL на HEAD a2083c7ad5644426391f42a4ad4fd5d4f1a7f427. Основний потік і персистентність пройшли; backup exit 0, 118784 байти, перевірки цілісності пройшли. Ручний Restore FAIL, перевірки копії, старих сесій і комбінованих фільтрів NOT RUN. Повторні спроби на хості Давида завершено. Незалежний Restore передано Марку. G10 відкритий. [Докази](evidence/m14/manual-demo-results.md)
+
+
+## LR2-INT-46/47 · стабілізація тестового годинника Backup/Restore
+
+На інтегрованому HEAD 7e692e4923088ebb07aa3405e11f6ed888441f10 первинний pytest дав 1 failed, 309 passed, 1 warning; повторний — 310 passed, 1 warning in 203.73s. Контрольований зсув відтворив HTTP 500 CLOCK_UNSAFE на baseline та інтегрованому HEAD. Тіло первинного 500 відсутнє. У LR2-INT-47 узгоджено фіксований календарний час і fixture-scoped monotonic у source. Код застосунку, assertions, SQLite timeout і traceability збережено. [Відтворення та результати перевірок](evidence/m14/backup-restore-clock-stabilization.md)
+
+Повторна контрольна проба після патча, Backup/Restore, порядок після модерації та clock safety пройшли. Повний pytest — 310 passed, 1 warning in 189.30s, exit 0. Ruff і git diff --check — PASS. Автоматичних ітерацій виправлення — 0. G10 відкритий.

@@ -29,7 +29,8 @@ def _snapshot(path):
 
 
 @pytest.fixture
-def source(tmp_path):
+def source(tmp_path, monkeypatch):
+    monkeypatch.setattr("app.services.auth.monotonic", lambda: 10.0)
     path = tmp_path / "source.sqlite"
     with TestClient(create_app(AppConfig(path), clock=Clock(lambda: NOW))) as client:
         result = client.post("/api/v1/auth/signup", json={
