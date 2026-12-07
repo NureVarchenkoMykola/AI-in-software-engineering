@@ -1,0 +1,139 @@
+{
+    "Head":  "4920fa5f4c53352e79d6e153dd8671395969f533",
+    "CapturedAt":  "2026-12-07T15:13:52.1431730+01:00",
+    "Dataset":  [
+                    {
+                        "Id":  1,
+                        "Company":  1,
+                        "Format":  "Remote"
+                    },
+                    {
+                        "Id":  2,
+                        "Company":  1,
+                        "Format":  "Office"
+                    },
+                    {
+                        "Id":  3,
+                        "Company":  2,
+                        "Format":  "Remote"
+                    },
+                    {
+                        "Id":  4,
+                        "Company":  1,
+                        "Format":  "Remote"
+                    }
+                ],
+    "Requests":  [
+                     {
+                         "Case":  "MF-01",
+                         "Url":  "http://127.0.0.1:8017/api/v1/internships",
+                         "Status":  200,
+                         "ExpectedIds":  [
+                                             1,
+                                             2,
+                                             3,
+                                             4
+                                         ],
+                         "ActualIds":  [
+                                           1,
+                                           2,
+                                           3,
+                                           4
+                                       ],
+                         "Pass":  true
+                     },
+                     {
+                         "Case":  "MF-02",
+                         "Url":  "http://127.0.0.1:8017/api/v1/internships?q=%20mf52-f994710c4d%20",
+                         "Status":  200,
+                         "ExpectedIds":  [
+                                             1,
+                                             2,
+                                             3
+                                         ],
+                         "ActualIds":  [
+                                           1,
+                                           2,
+                                           3
+                                       ],
+                         "Pass":  true
+                     },
+                     {
+                         "Case":  "MF-03",
+                         "Url":  "http://127.0.0.1:8017/api/v1/internships?company_id=1",
+                         "Status":  200,
+                         "ExpectedIds":  [
+                                             1,
+                                             2,
+                                             4
+                                         ],
+                         "ActualIds":  [
+                                           1,
+                                           2,
+                                           4
+                                       ],
+                         "Pass":  true
+                     },
+                     {
+                         "Case":  "MF-04",
+                         "Url":  "http://127.0.0.1:8017/api/v1/internships?work_format=Remote",
+                         "Status":  200,
+                         "ExpectedIds":  [
+                                             1,
+                                             3,
+                                             4
+                                         ],
+                         "ActualIds":  [
+                                           1,
+                                           3,
+                                           4
+                                       ],
+                         "Pass":  true
+                     },
+                     {
+                         "Case":  "MF-05",
+                         "Url":  "http://127.0.0.1:8017/api/v1/internships?q=%20mf52-f994710c4d%20\u0026company_id=1\u0026work_format=Remote",
+                         "Status":  200,
+                         "ExpectedIds":  [
+                                             1
+                                         ],
+                         "ActualIds":  [
+                                           1
+                                       ],
+                         "Pass":  true
+                     },
+                     {
+                         "Case":  "MF-06",
+                         "Url":  "http://127.0.0.1:8017/api/v1/internships?q=%20mf52-f994710c4d%20\u0026company_id=2\u0026work_format=Office",
+                         "Status":  200,
+                         "ExpectedIds":  [
+
+                                         ],
+                         "ActualIds":  [
+
+                                       ],
+                         "Pass":  true
+                     },
+                     {
+                         "Case":  "MF-07",
+                         "Url":  "http://127.0.0.1:8017/api/v1/internships",
+                         "Status":  200,
+                         "ExpectedIds":  [
+                                             1,
+                                             2,
+                                             3,
+                                             4
+                                         ],
+                         "ActualIds":  [
+                                           1,
+                                           2,
+                                           3,
+                                           4
+                                       ],
+                         "Pass":  true
+                     }
+                 ],
+    "MF08":  {
+                 "DatabaseBytesUnchanged":  true
+             }
+}

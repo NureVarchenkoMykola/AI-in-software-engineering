@@ -19,6 +19,8 @@ Python `>=3.14,<3.15`, FastAPI, Pydantic v2, Uvicorn, SQLite через `sqlite3
 
 ## Запуск у PowerShell
 
+Встановіть 64-бітний Python 3.14. Для відтворення базового середовища використайте 3.14.5. Команди нижче створюють локальну `.venv` та окрему синтетичну SQLite-БД. `SIM_DB_PATH` має вказувати на файл у наявному каталозі з правом запису.
+
 ```powershell
 git clone https://github.com/NureVarchenkoMykola/AI-in-software-engineering.git
 Set-Location AI-in-software-engineering
@@ -36,7 +38,15 @@ $env:SIM_DB_PATH = Join-Path $data 'sim.sqlite'
 & $python -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
-Якщо Windows Python Launcher недоступний, виконайте створення `.venv` повним шляхом до встановленого Python 3.14. У новому терміналі з кореня репозиторію виконайте `Invoke-RestMethod http://127.0.0.1:8000/health`. Очікувана відповідь — `{"status":"ok"}`. Інтерактивний контракт доступний у [Swagger UI](http://127.0.0.1:8000/docs). Для захищених операцій введіть у **Authorize** токен, отриманий через Signup або Login. Зберігайте токен у межах локальної сесії.
+Якщо Windows Python Launcher недоступний, виконайте створення `.venv` повним шляхом до встановленого Python 3.14. У другому терміналі перевірте запуск.
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/health
+(Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8000/docs).StatusCode
+(Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8000/openapi.json).StatusCode
+```
+
+Для Health очікується `{"status":"ok"}`, для Swagger і OpenAPI — HTTP 200. Для захищених операцій введіть у **Authorize** [Swagger UI](http://127.0.0.1:8000/docs) токен, отриманий через Signup або Login. Зберігайте токен у межах локальної сесії.
 
 ## Ролі та адміністрування
 
@@ -51,6 +61,8 @@ $env:SIM_DB_PATH = Join-Path $data 'sim.sqlite'
 & $python -m app.cli bootstrap-admin --maintenance
 & $python -m app.cli create-staff --role Moderator
 ```
+
+Після provisioning запустіть API повторно з тим самим `SIM_DB_PATH`.
 
 ## Тести й обслуговування
 
@@ -78,6 +90,6 @@ $backup = Get-ChildItem -LiteralPath $backups -Filter 'sim-backup-*.sqlite' |
 
 Codex застосовувався вручну через `internship-slice` із погодженням підзрізів, тестами й safety review. Зафіксовано експеримент M07 і контрольований AI-draft A01 з незалежним рев’ю та окремим виправленням. Запуск і core API працюють без AI-провайдера. Автоматична активація Skill не підтверджена.
 
-Фінальна регресія M14 дала 309 успішних тестів у кожному з двох середовищ. Залишається попередження Starlette TestClient щодо httpx. Окремо очікуються ручна демонстрація, незалежний прогін G10 і погодження масштабу викладачем. Розширені fault/performance-перевірки відкладено до ЛР3, AI-рекомендації — до ЛР4.
+На інтегрованому програмному SHA `4920fa5` зафіксовано 328 passed, 1 warning, Ruff PASS і ручний каталог 8/8 PASS. Попередження стосується Starlette TestClient і httpx. Незалежний прогін G10 та погодження масштабу викладачем очікуються. Розширені fault/performance-перевірки відкладено до ЛР3, AI-рекомендації — до ЛР4.
 
 [Звіт ЛР2](docs/lab-02.md) · [API-контракт](docs/api-contract.md) · [Верифікація M14](docs/evidence/m14/final-verification.md) · [Сценарій демонстрації](docs/evidence/m14/manual-demo-plan.md)
