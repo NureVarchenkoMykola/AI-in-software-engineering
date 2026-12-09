@@ -34,7 +34,7 @@
 
 Додаткові пакети: `pytest-cov==7.1.0`, `coverage==7.18.0`, `bandit==1.9.4`, `PyYAML==6.0.4`, `stevedore==5.10.0`, `rich==15.0.0`, `markdown-it-py==4.3.0`, `mdurl==0.1.2`.
 
-SHA-256 `requirements-lr3-lock.txt` — `8251f0eeeb522d1bbd3f25a4087ddb3727b290ae9763cbff0ab3671f413e9294`. Файл створено студентом і перевірено побайтовим хешем без редагування. `.venv-lr3/`, `.coverage` і `.coverage.*` ігноруються через локальний `.git/info/exclude`. В інших клонах ці правила слід перевірити окремо.
+SHA-256 `requirements-lr3-lock.txt` — `c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d`. У LR3-INT-04-R2 студент нормалізував 39 закінчень рядків із CRLF до LF. Назви й версії всіх 39 пакетів та відповідність pip freeze збережено. Попередній SHA-256 зафіксовано в AI-журналі. `.venv-lr3/`, `.coverage` і `.coverage.*` ігноруються через локальний `.git/info/exclude`. В інших клонах ці правила слід перевірити окремо.
 
 ## Відтворення учасником команди
 
@@ -48,7 +48,7 @@ $python = (Resolve-Path .\.venv-lr3\Scripts\python.exe).Path
 & $python -B -c "import sys, sqlite3, platform; print(sys.executable, sys.version.split()[0], sqlite3.sqlite_version, platform.platform(), platform.machine()); assert sys.version_info[:3] == (3, 14, 5) and sqlite3.sqlite_version == '3.50.4'"
 if ($LASTEXITCODE -ne 0) { throw 'Python або SQLite відрізняються від baseline' }
 if ((Get-FileHash requirements-lr3-lock.txt -Algorithm SHA256).Hash -ne
-    '8251F0EEEB522D1BBD3F25A4087DDB3727B290AE9763CBFF0AB3671F413E9294') { throw 'Lock SHA-256 відрізняється' }
+    'C5B31B1F597D3E294294A8C659FCFFD523E06709B81A2EE8217B4E199EC0064D') { throw 'Lock SHA-256 відрізняється' }
 & $python -m pip install pip==26.1.1
 if ($LASTEXITCODE -ne 0) { throw 'Встановлення pip завершилося помилкою' }
 & $python -m pip install -r requirements-lr3-lock.txt
