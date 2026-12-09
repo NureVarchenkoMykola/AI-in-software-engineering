@@ -1,0 +1,35 @@
+Experiment: LR3-INT-05
+Executor: Tavdgiridze Davyd
+Artifact type: Retrospective diagnostic summary
+Source: Student-provided terminal output in ChatGPT conversation
+Created at: 2026-12-09T12:57:51.3453173+01:00
+This file is not an original raw execution log.
+
+R0: 26bb87039ccc0529627d6f0fb502fd52b35c148c
+T0 tree: c7d728937eb8cb06abe3ffb03a7c692b6775c654
+Python: 3.14.5
+Environment: .venv-lr3
+
+Health diagnostic run
+Command: python -X faulthandler -m pytest tests/api/test_health.py -vv -s
+Passed: 9
+Warnings: 1
+Pytest elapsed seconds: 14.63
+Exit code: 0
+
+Full T0 diagnostic run
+Command: python -X faulthandler -m pytest -vv -x
+Collected: 328
+Passed: 328
+Failed: 0
+Skipped: 0
+Errors: 0
+Warnings: 1
+Pytest elapsed seconds: 425.77
+Stopwatch elapsed seconds: 442.0416754
+Exit code: 0
+
+Warning: StarletteDeprecationWarning regarding httpx and TestClient.
+Previous abnormal exit -1 was not reproduced.
+Root cause remains unconfirmed.
+Diagnostic timing is not used as the standard T0 benchmark.

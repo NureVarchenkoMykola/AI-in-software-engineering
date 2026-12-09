@@ -1,0 +1,21 @@
+﻿Experiment: LR3-INT-05
+Executor: Tavdgiridze Davyd
+Timestamp: 2026-12-09T01:05:21.8406410+01:00
+Branch: lab03/integration
+HEAD: 8e2a7ed41b90e125d94e29fc1d31e0e5c1db5d37
+R0 candidate: 26bb87039ccc0529627d6f0fb502fd52b35c148c
+App tree: 593c7eb31d8de32b0cc14677112a3d8814f166cb
+T0 tree: c7d728937eb8cb06abe3ffb03a7c692b6775c654
+Skill v1: 4fd42d5054321bf78ad4a139c9b3d6457a3c3706
+Lock SHA256: C5B31B1F597D3E294294A8C659FCFFD523E06709B81A2EE8217B4E199EC0064D
+Interpreter: C:\Users\david\Projects\AI-in-software-engineering\.venv-lr3\Scripts\python.exe
+Python 3.14.5
+SQLite: 3.50.4
+pip 26.1.1 from C:\Users\david\Projects\AI-in-software-engineering\.venv-lr3\Lib\site-packages\pip (python 3.14)
+
+pytest 9.2.0
+Coverage.py, version 7.18.0 with C extension
+Full documentation is at https://coverage.readthedocs.io/en/7.18.0
+python.exe -m bandit 1.9.4
+  python version = 3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]
+ruff 0.17.6
