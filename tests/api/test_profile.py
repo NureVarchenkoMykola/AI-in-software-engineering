@@ -184,3 +184,38 @@ def test_concurrent_patches_merge_independent_fields(profile_app):
     assert client.get(PROFILE, headers=headers).json() == FULL | {
         "skills": ["SQLite"], "interests": ["Testing"]
     }
+
+
+def test_rejected_phone_only_patch_preserves_initial_profile(profile_app):
+    client, path, wall, _ = profile_app
+    headers = register(client)
+
+    before = client.get(PROFILE, headers=headers)
+    assert before.status_code == 200
+    initial_profile = before.json()
+    assert initial_profile["full_name"] is None
+    assert initial_profile["academic_group"] is None
+    assert initial_profile["phone_number"] is None
+
+    profile_rows = "SELECT * FROM student_profile ORDER BY student_id"
+    with read_transaction(path) as connection:
+        before_rows = [dict(row) for row in connection.execute(profile_rows)]
+    assert len(before_rows) == 1
+
+    wall[0] += timedelta(seconds=1)
+    rejected = client.patch(
+        PROFILE,
+        headers=headers,
+        json={"phone_number": "+380501234567"},
+    )
+
+    assert rejected.status_code == 422
+    assert rejected.json()["code"] == "PROFILE_INCOMPLETE"
+
+    after = client.get(PROFILE, headers=headers)
+    assert after.status_code == 200
+    assert after.json() == initial_profile
+
+    with read_transaction(path) as connection:
+        after_rows = [dict(row) for row in connection.execute(profile_rows)]
+    assert after_rows == before_rows

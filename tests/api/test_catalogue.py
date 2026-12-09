@@ -243,3 +243,28 @@ def test_catalogue_rejects_invalid_and_repeated_query_parameters(catalogue_app):
         assert response.json()["code"] == "VALIDATION_ERROR"
         assert response.headers["cache-control"] == "no-store"
     assert client.get(CATALOGUE, headers=student, params={"company_id": str(2**63 - 1)}).json() == []
+
+
+def test_direction_filter_alone_matches_only_normalized_exact_value(catalogue_app):
+    client, path, company, student, _, _ = catalogue_app
+    exact_id = fixture_internship(
+        client, path, company, direction="Straße Engineering",
+    )
+    longer_id = fixture_internship(
+        client, path, company, direction="Straße Engineering Platform",
+    )
+
+    unfiltered = client.get(CATALOGUE, headers=student)
+    assert unfiltered.status_code == 200
+    assert sorted(card["internship_id"] for card in unfiltered.json()) == sorted(
+        [exact_id, longer_id]
+    )
+
+    filtered = client.get(
+        CATALOGUE,
+        headers=student,
+        params={"direction": "  STRASSE ENGINEERING  "},
+    )
+
+    assert filtered.status_code == 200
+    assert [card["internship_id"] for card in filtered.json()] == [exact_id]

@@ -206,3 +206,31 @@ def test_concurrent_patches_merge_independent_fields(management):
         assert first.result(timeout=10).status_code == second.result(timeout=10).status_code == 200
     assert client.get(detail, headers=headers).json() == draft | {"title": "New title", "places": 3}
     assert len(stored(path)[1]) == 1
+
+
+def test_draft_title_preserves_ascii_apostrophe_in_response_and_storage(management):
+    client, path, _ = management
+    headers = register(client)
+    title = "O\u0027Brien Internship"
+
+    created = client.post(URL, headers=headers, json=FULL | {"title": title})
+    assert created.status_code == 201
+    draft = created.json()
+    assert draft["status"] == "Draft"
+    assert draft["title"] == title
+    internship_id = draft["internship_id"]
+
+    details = client.get(f"{URL}/{internship_id}", headers=headers)
+    assert details.status_code == 200
+    body = details.json()
+    assert body["internship_id"] == internship_id
+    assert body["status"] == "Draft"
+    assert body["title"] == title
+
+    with read_transaction(path) as connection:
+        stored = connection.execute(
+            "SELECT title FROM internship WHERE id = ?",
+            (internship_id,),
+        ).fetchone()
+    assert stored is not None
+    assert stored["title"] == title
