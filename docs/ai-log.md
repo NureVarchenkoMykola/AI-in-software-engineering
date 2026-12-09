@@ -665,3 +665,13 @@ Read-only аудит підтвердив опублікований тег lab0
 ## LR3-INT-05-R2 · Збереження доказів і закриття G3
 
 Технічне рев’ю LR3-INT-05-R1 — ACCEPTED, комплект 9/9. Додано локальні Git attributes для збереження байтів доказів та маніфест SHA-256 з дев’ятьма рядками. На Git 2.51.0.windows.2 для кожного артефакту SHA-256 до і після збігся, Git hash-object з атрибутами і без фільтрів повернув однаковий blob ID. Оригінали, метрики, R0 і T0 збережено. Локальні абсолютні шляхи залишаються в доказах; погодження їх публікації не зафіксовано. G1/G2 CLOSED, G3 CLOSED — ACCEPTED, G4–G10 OPEN. T1 і mutation score NOT MEASURED. Формальне погодження викладачем не підтверджено. [Результати](lr3-baseline-results.md)
+
+
+## LR3-INT-06 · Аналіз прогалин T0
+
+HEAD і tracking ref 23daac2db40d6af56b8d5fb6831d93288ecc6c65. Дев’ять доказових Git blobs і робочих файлів збіглися з маніфестом SHA-256. У трасуванні 370 рядків, 154 PASS, 53 PARTIAL, 163 NOT RUN. Створено матрицю 89 реалізованих AC-поверхонь і восьми запропонованих сценаріїв. Картки M1–M3 збережено. Прогноз T0: M1 EXPECTED KILLED, M2/M3 EXPECTED SURVIVED. Нових прогонів і T_AI/T1 немає. BND-01–03 NOT VERIFIED. Аналіз READY FOR REVIEW, G1–G3 CLOSED, G4–G10 OPEN. Особисті підтвердження ролей PENDING. [Аналіз](lr3-test-gap-analysis.md)
+
+
+## LR3-INT-06-R1 · Приймання аналізу прогалин
+
+Технічне рев’ю LR3-INT-06 — ACCEPTED. Підтверджено 370 записів: 154 PASS, 53 PARTIAL, 163 NOT RUN, 0 FAIL, 0 NOT VERIFIED. Із 89 AC-поверхонь 67 мають успадкований PASS із підтвердженим node ID і 22 PARTIAL. У матриці 97 унікальних gap_id. AI-01–03 APPROVED FOR GENERATION; майбутній код потребує окремого рев’ю. Перед G6 потрібне окреме рішення щодо всіх 22 часткових поверхонь. П’ять індивідуальних сценаріїв збережено, особисті підтвердження PENDING. M1 EXPECTED KILLED, M2/M3 EXPECTED SURVIVED є гіпотезами. Mutation Score NOT MEASURED. G1–G3 CLOSED, G4–G10 OPEN. Формальне погодження викладачем не підтверджено. [Аналіз](lr3-test-gap-analysis.md)
