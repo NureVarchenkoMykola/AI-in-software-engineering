@@ -1,0 +1,133 @@
+# LR3-INT-07 — Первинна AI-пропозиція тестів
+
+Звірено документаційний HEAD `53b430e049526af035ffcbd06881454958a500d0` і дерева `app/` та T0 з погодженими ідентифікаторами. Нижче три окремі функції для додавання до наявних тестових модулів. Вони повторно використовують fixtures із тимчасовими SQLite-БД і керованим часом. Код **не запускався**.
+
+## AI-01 — Атомарність відхиленого Profile PATCH
+
+**FR/AC/TR:** FR-05, AC-01.2, AC-01.3, TR-0007, TR-0008, профільна частина TR-0262.  
+**Файл:** `tests/api/test_profile.py`  
+**Функція:** `test_rejected_phone_only_patch_preserves_initial_profile`  
+**Залежності:** fixture `profile_app`, helper `register`, константа `PROFILE`. `timedelta` і `read_transaction` уже імпортовані в цільовому модулі. Додаткових імпортів або helpers не потрібно.
+
+```python
+def test_rejected_phone_only_patch_preserves_initial_profile(profile_app):
+    client, path, wall, _ = profile_app
+    headers = register(client)
+
+    before = client.get(PROFILE, headers=headers)
+    assert before.status_code == 200
+    initial_profile = before.json()
+    assert initial_profile["full_name"] is None
+    assert initial_profile["academic_group"] is None
+    assert initial_profile["phone_number"] is None
+
+    profile_rows = "SELECT * FROM student_profile ORDER BY student_id"
+    with read_transaction(path) as connection:
+        before_rows = [dict(row) for row in connection.execute(profile_rows)]
+    assert len(before_rows) == 1
+
+    wall[0] += timedelta(seconds=1)
+    rejected = client.patch(
+        PROFILE,
+        headers=headers,
+        json={"phone_number": "+380501234567"},
+    )
+
+    assert rejected.status_code == 422
+    assert rejected.json()["code"] == "PROFILE_INCOMPLETE"
+
+    after = client.get(PROFILE, headers=headers)
+    assert after.status_code == 200
+    assert after.json() == initial_profile
+
+    with read_transaction(path) as connection:
+        after_rows = [dict(row) for row in connection.execute(profile_rows)]
+    assert after_rows == before_rows
+```
+
+**Обґрунтування оракулів.** Початковий GET підтверджує нормативний стан профілю. Поле групи в API називається `academic_group`. Телефон має валідний синтаксис, а результат злиття лишається неповним через відсутні ім’я та групу. Саме тому потрібен `422 PROFILE_INCOMPLETE`. Повторний GET перевіряє видиму клієнту незмінність. Повні знімки таблиці додатково перевіряють `updated_at`, який не входить до API-05, та відсутність додаткового рядка профілю. Крок керованого годинника робить можливу зміну timestamp спостережуваною. [API-06](<C:/Users/david/Projects/AI-in-software-engineering/docs/api-contract.md:2451>) · [AC-01.2–01.3](<C:/Users/david/Projects/AI-in-software-engineering/docs/requirements.md:507>)
+
+**Відмінність і межі.** `test_initial_profile_patch_omission_and_clear` передає `phone_number=None` і після відмови одразу виконує успішний PATCH. Тут передається валідний телефон і стан читається до будь-якого наступного запису. Тест покриває відхилений PATCH та його наслідки для Profile. Створення Application з TR-0262 лишається окремим сценарієм.
+
+## AI-02 — Точний round-trip апострофа U+0027
+
+**FR/AC/TR:** FR-16, FR-18, AC-07.1, AC-07.10, TR-0044, TR-0053.  
+**Файл:** `tests/api/test_internships.py`  
+**Функція:** `test_draft_title_preserves_ascii_apostrophe_in_response_and_storage`  
+**Залежності:** fixture `management`, helper `register`, константи `URL` і `FULL`. `read_transaction` уже імпортовано в цільовому модулі. Додаткових імпортів або helpers не потрібно.
+
+```python
+def test_draft_title_preserves_ascii_apostrophe_in_response_and_storage(management):
+    client, path, _ = management
+    headers = register(client)
+    title = "O\u0027Brien Internship"
+
+    created = client.post(URL, headers=headers, json=FULL | {"title": title})
+    assert created.status_code == 201
+    draft = created.json()
+    assert draft["status"] == "Draft"
+    assert draft["title"] == title
+    internship_id = draft["internship_id"]
+
+    details = client.get(f"{URL}/{internship_id}", headers=headers)
+    assert details.status_code == 200
+    body = details.json()
+    assert body["internship_id"] == internship_id
+    assert body["status"] == "Draft"
+    assert body["title"] == title
+
+    with read_transaction(path) as connection:
+        stored = connection.execute(
+            "SELECT title FROM internship WHERE id = ?",
+            (internship_id,),
+        ).fetchone()
+    assert stored is not None
+    assert stored["title"] == title
+```
+
+**Обґрунтування оракулів.** API-15 створює Draft і повертає 201. API-16 повертає власну практику за її ID із 200. Рядок `\u0027` у Python явно задає прямий апостроф. Точна рівність перевіряє значення в трьох місцях: відповіді створення, повторному читанні та збереженому рядку. Це дозволяє розрізнити відхилення в записі й проєкції відповіді. [API-15](<C:/Users/david/Projects/AI-in-software-engineering/docs/api-contract.md:2925>) · [API-16](<C:/Users/david/Projects/AI-in-software-engineering/docs/api-contract.md:3005>)
+
+**Відмінність і межі.** Успадкований `test_draft_creation_and_exact_owner_projection` уже перевіряє створення Draft і звичайну назву. Новий оракул перевіряє точне збереження U+0027. `FULL` дає синтетичний валідний payload. Сценарій завершується на Draft, тож модерація й публікація не потрібні. Тест покриває title-частину TR-0044 і TR-0053.
+
+## AI-03 — Ізольований точний фільтр direction
+
+**FR/AC/TR:** FR-07, AC-03.2, TR-0018.  
+**Файл:** `tests/api/test_catalogue.py`  
+**Функція:** `test_direction_filter_alone_matches_only_normalized_exact_value`  
+**Залежності:** fixture `catalogue_app`, helper `fixture_internship`, константа `CATALOGUE`. Додаткових імпортів або helpers не потрібно.
+
+```python
+def test_direction_filter_alone_matches_only_normalized_exact_value(catalogue_app):
+    client, path, company, student, _, _ = catalogue_app
+    exact_id = fixture_internship(
+        client, path, company, direction="Straße Engineering",
+    )
+    longer_id = fixture_internship(
+        client, path, company, direction="Straße Engineering Platform",
+    )
+
+    unfiltered = client.get(CATALOGUE, headers=student)
+    assert unfiltered.status_code == 200
+    assert sorted(card["internship_id"] for card in unfiltered.json()) == sorted(
+        [exact_id, longer_id]
+    )
+
+    filtered = client.get(
+        CATALOGUE,
+        headers=student,
+        params={"direction": "  STRASSE ENGINEERING  "},
+    )
+
+    assert filtered.status_code == 200
+    assert [card["internship_id"] for card in filtered.json()] == [exact_id]
+```
+
+**Обґрунтування оракулів.** API-07 дозволяє Student фільтрувати Published-каталог. Контракт `CatalogueQuery` задає trim, casefold і **точний** збіг для `direction`. Контрольний GET доводить, що обидві практики видимі до фільтрації. Після запиту з єдиним ключем `direction` точний список ID має містити лише першу. Таким чином довша назва відсіюється саме фільтром. [CatalogueQuery](<C:/Users/david/Projects/AI-in-software-engineering/docs/api-contract.md:75>) · [API-07](<C:/Users/david/Projects/AI-in-software-engineering/docs/api-contract.md:2514>)
+
+**Відмінність і межі.** `test_all_filters_intersect_and_reset_keeps_catalogue_order` вже перевіряє `direction` у спільній AND-комбінації. Тут перевіряється самостійний `direction`. Нейтральні unit-тести каталогу охоплюють інші предикати. `fixture_internship` готує Published як тестову передумову в ізольованій БД; коректність циклу публікації цим сценарієм не оцінюється.
+
+## Підсумок для людського рев’ю
+
+**Запропоновано 3 нові функції, очікувано 3 pytest cases**, без параметризації. Код не додано до репозиторію, `t-ai-draft.txt` не створено, результати виконання відсутні.
+
+Під час рев’ю варто підтвердити достатність snapshot таблиці `student_profile` для AI-01, точність U+0027 у збереженій первинній відповіді для AI-02 та прийнятність наявного Published helper як передумови AI-03. Сценарії покривають конкретні прогалини в погоджених TR. Повнота всіх пов’язаних вимог оцінюватиметься окремо.
