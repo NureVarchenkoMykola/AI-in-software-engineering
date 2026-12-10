@@ -1,0 +1,8 @@
+5b3ce15dbd97f92fdd279fdeddfd87d26eae391ba0bf259b32f446fdda9d617b  tests/api/test_internships.py
+c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d  requirements-lr3-lock.txt
+6fa5d0a6f2e976be185856ae63f843603445cd9489fc0f19fdc2000e6f719890  docs/evidence/team/oleksandr-lr3-hum03.md
+ac7431b5d95b2ab00feb55b54998cc4224a0ead9d51dfb981a8c98ee6636bc84  docs/evidence/team/oleksandr-lr3-hum03/environment.log
+097d3531d154d84466db0203597852f47c42b8c3a21471187e8fe377c85f28e3  docs/evidence/team/oleksandr-lr3-hum03/exit-codes.txt
+7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b  docs/evidence/team/oleksandr-lr3-hum03/pytest-target.log
+7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b  docs/evidence/team/oleksandr-lr3-hum03/pytest-target-repeat.log
+61ab428c71a57d2adce470e736f5f1e5d7b168887f324909d349770169a255cc  docs/evidence/team/oleksandr-lr3-hum03/pytest-module.log

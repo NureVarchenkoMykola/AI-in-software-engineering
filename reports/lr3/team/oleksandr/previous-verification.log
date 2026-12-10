@@ -1,0 +1,20 @@
+Byte-for-byte archive: SHA256SUMS
+Byte-for-byte archive: environment.log
+Byte-for-byte archive: exit-codes.txt
+Byte-for-byte archive: pytest-module.log
+Byte-for-byte archive: pytest-target-repeat.log
+Byte-for-byte archive: pytest-target.log
+Historical manifest OK: tests/api/test_internships.py
+Historical manifest OK: requirements-lr3-lock.txt
+Historical manifest OK: reports/lr3/team/oleksandr/previous/oleksandr-lr3-hum03.md
+Historical manifest OK: reports/lr3/team/oleksandr/previous/environment.log
+Historical manifest OK: reports/lr3/team/oleksandr/previous/exit-codes.txt
+Historical manifest OK: reports/lr3/team/oleksandr/previous/pytest-target.log
+Historical manifest OK: reports/lr3/team/oleksandr/previous/pytest-target-repeat.log
+Historical manifest OK: reports/lr3/team/oleksandr/previous/pytest-module.log
+pytest-target: 1/1 passed, one warning, pytest exit 0
+pytest-target-repeat: 1/1 passed, one warning, pytest exit 0
+pytest-module: 30/30 passed, one warning, pytest exit 0
+Historical environment claims match the raw environment log.
+Historical outer shell codes are recorded in the prior report and task execution transcript.
+The exact cause of the historical outer exit 1 was not established.

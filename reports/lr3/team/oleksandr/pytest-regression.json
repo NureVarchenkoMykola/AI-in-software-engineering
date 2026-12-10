@@ -1,0 +1,13 @@
+{
+  "cwd": "/workspace/work/AI-in-software-engineering",
+  "command": [
+    "/workspace/work/hum03/.venv-lr3/bin/python",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "started_utc": "2026-12-10T21:06:40.981295+00:00",
+  "wall_seconds": 150.617,
+  "process_exit_code": 0,
+  "shell_exit_code": 0
+}

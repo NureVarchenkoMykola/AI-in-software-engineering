@@ -1,0 +1,14 @@
+{
+  "cwd": "/workspace/work/AI-in-software-engineering",
+  "command": [
+    "/workspace/work/hum03/.venv-lr3/bin/python",
+    "-m",
+    "ruff",
+    "check",
+    "tests/api/test_internships.py"
+  ],
+  "started_utc": "2026-12-10T21:06:23.152219+00:00",
+  "wall_seconds": 0.118,
+  "process_exit_code": 0,
+  "shell_exit_code": 0
+}
