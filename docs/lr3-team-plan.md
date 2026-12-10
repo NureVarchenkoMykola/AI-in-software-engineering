@@ -32,3 +32,5 @@
 [Аудит](lr3-repository-audit.md) · [План експерименту](lr3-experiment-plan.md) · [AI-журнал](ai-log.md)
 
 LR3-INT-08 **EXECUTION VERIFIED — READY FOR ACCEPTANCE**. [AI execution](lr3-ai-test-results.md)
+
+LR3-INT-09-R5 — **INTERIM INTEGRATION REGRESSION VERIFIED — READY FOR PUBLICATION**. HUM-01–04 локально інтегровано на de63655a80c598a805edc6dfd782ba7f53456261. Codex за погодженням координатора перевірив докази збору 335 і цільового 4/4, виконав регресію 335/335 і Ruff PASS. G5 OPEN: HUM-05, взаємні пояснення та незалежне рев’ю очікуються. [Звіт інтеграції](lr3-team-integration.md)

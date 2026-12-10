@@ -1,0 +1,22 @@
+{
+  "command": [
+    "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "started_utc": "2026-12-10T22:53:05.071779+00:00",
+  "wall_seconds": 156.81715050000093,
+  "exit_code": 0,
+  "head": "de63655a80c598a805edc6dfd782ba7f53456261",
+  "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+  "tests_tree": "730cb6b1cbc441377f77332a1f79951274e6ff63",
+  "collected": 335,
+  "summary": "335 passed, 1 warning in 149.76s (0:02:29)",
+  "passed": 335,
+  "failed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "warnings": 1,
+  "pytest_seconds": 149.76
+}

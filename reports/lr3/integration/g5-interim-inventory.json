@@ -1,0 +1,182 @@
+[
+  {
+    "file": "g5-interim-collect.json",
+    "bytes": 469,
+    "sha256": "2269886b8938fd8684a5ebeb2d4babcdc1a398c2f7880059bef7dedfbfe511e5",
+    "encoding": "UTF-8",
+    "bom": "none",
+    "crlf": 0,
+    "lf": 18,
+    "cr": 0,
+    "git_attributes": [
+      "reports/lr3/integration/g5-interim-collect.json: text: unset",
+      "reports/lr3/integration/g5-interim-collect.json: whitespace: cr-at-eol",
+      "reports/lr3/integration/g5-interim-collect.json: filter: unspecified",
+      "reports/lr3/integration/g5-interim-collect.json: working-tree-encoding: unspecified"
+    ],
+    "git_blob": "d9d70959220de92fe339862076f53f6f7f889d55",
+    "filters_preserve_bytes": true
+  },
+  {
+    "file": "g5-interim-collect.log",
+    "bytes": 31357,
+    "sha256": "38b4f1238693eb509cb61b026c437c050bced5f435db7cef423052a6051269eb",
+    "encoding": "UTF-8",
+    "bom": "none",
+    "crlf": 343,
+    "lf": 0,
+    "cr": 0,
+    "git_attributes": [
+      "reports/lr3/integration/g5-interim-collect.log: text: unset",
+      "reports/lr3/integration/g5-interim-collect.log: whitespace: cr-at-eol",
+      "reports/lr3/integration/g5-interim-collect.log: filter: unspecified",
+      "reports/lr3/integration/g5-interim-collect.log: working-tree-encoding: unspecified"
+    ],
+    "git_blob": "fab2690a892f70b5b2ee9bb36d37635aa770a9b6",
+    "filters_preserve_bytes": true
+  },
+  {
+    "file": "g5-interim-environment.json",
+    "bytes": 1985,
+    "sha256": "84a0713a8d769afc2765f518ae8a0b52be4719dd6082523872b87730cfeeb3b6",
+    "encoding": "UTF-8",
+    "bom": "none",
+    "crlf": 0,
+    "lf": 64,
+    "cr": 0,
+    "git_attributes": [
+      "reports/lr3/integration/g5-interim-environment.json: text: unset",
+      "reports/lr3/integration/g5-interim-environment.json: whitespace: cr-at-eol",
+      "reports/lr3/integration/g5-interim-environment.json: filter: unspecified",
+      "reports/lr3/integration/g5-interim-environment.json: working-tree-encoding: unspecified"
+    ],
+    "git_blob": "0196a4b62ca1a3e6669fa50c1cb786804aeebd4f",
+    "filters_preserve_bytes": true
+  },
+  {
+    "file": "g5-interim-pip-check.log",
+    "bytes": 31,
+    "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+    "encoding": "UTF-8",
+    "bom": "none",
+    "crlf": 1,
+    "lf": 0,
+    "cr": 0,
+    "git_attributes": [
+      "reports/lr3/integration/g5-interim-pip-check.log: text: unset",
+      "reports/lr3/integration/g5-interim-pip-check.log: whitespace: cr-at-eol",
+      "reports/lr3/integration/g5-interim-pip-check.log: filter: unspecified",
+      "reports/lr3/integration/g5-interim-pip-check.log: working-tree-encoding: unspecified"
+    ],
+    "git_blob": "5c7a95a1123daef23ddc6831a08c3a59baedb153",
+    "filters_preserve_bytes": true
+  },
+  {
+    "file": "g5-interim-regression.json",
+    "bytes": 618,
+    "sha256": "adde4edcfec3665a13e92118d50564d0d1770a281b6fe487a807dfc514e92bb6",
+    "encoding": "UTF-8",
+    "bom": "none",
+    "crlf": 0,
+    "lf": 22,
+    "cr": 0,
+    "git_attributes": [
+      "reports/lr3/integration/g5-interim-regression.json: text: unset",
+      "reports/lr3/integration/g5-interim-regression.json: whitespace: cr-at-eol",
+      "reports/lr3/integration/g5-interim-regression.json: filter: unspecified",
+      "reports/lr3/integration/g5-interim-regression.json: working-tree-encoding: unspecified"
+    ],
+    "git_blob": "7d3aaabd2df234f629c349868853f560d14a1c5d",
+    "filters_preserve_bytes": true
+  },
+  {
+    "file": "g5-interim-regression.log",
+    "bytes": 948,
+    "sha256": "266fb730e3f425d3be0d0b9233e3a407b4c128ec70ea041554bd7ef5a730b5c2",
+    "encoding": "UTF-8",
+    "bom": "none",
+    "crlf": 12,
+    "lf": 0,
+    "cr": 0,
+    "git_attributes": [
+      "reports/lr3/integration/g5-interim-regression.log: text: unset",
+      "reports/lr3/integration/g5-interim-regression.log: whitespace: cr-at-eol",
+      "reports/lr3/integration/g5-interim-regression.log: filter: unspecified",
+      "reports/lr3/integration/g5-interim-regression.log: working-tree-encoding: unspecified"
+    ],
+    "git_blob": "6e8c107cfe20b4001a56a644faf4ce93abe3beaa",
+    "filters_preserve_bytes": true
+  },
+  {
+    "file": "g5-interim-ruff.json",
+    "bytes": 551,
+    "sha256": "e934f41f74cb5e125ccf44a6c0894bfee0a55bd53069cc4a01458489a1200daf",
+    "encoding": "UTF-8",
+    "bom": "none",
+    "crlf": 0,
+    "lf": 20,
+    "cr": 0,
+    "git_attributes": [
+      "reports/lr3/integration/g5-interim-ruff.json: text: unset",
+      "reports/lr3/integration/g5-interim-ruff.json: whitespace: cr-at-eol",
+      "reports/lr3/integration/g5-interim-ruff.json: filter: unspecified",
+      "reports/lr3/integration/g5-interim-ruff.json: working-tree-encoding: unspecified"
+    ],
+    "git_blob": "a552e1bf42d4b4e49e69d473eacfcfb4fbca929f",
+    "filters_preserve_bytes": true
+  },
+  {
+    "file": "g5-interim-ruff.log",
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "encoding": "UTF-8",
+    "bom": "none",
+    "crlf": 0,
+    "lf": 1,
+    "cr": 0,
+    "git_attributes": [
+      "reports/lr3/integration/g5-interim-ruff.log: text: unset",
+      "reports/lr3/integration/g5-interim-ruff.log: whitespace: cr-at-eol",
+      "reports/lr3/integration/g5-interim-ruff.log: filter: unspecified",
+      "reports/lr3/integration/g5-interim-ruff.log: working-tree-encoding: unspecified"
+    ],
+    "git_blob": "1f5f344d054fae10f39140fb7199c99321d9190a",
+    "filters_preserve_bytes": true
+  },
+  {
+    "file": "g5-interim-targeted.json",
+    "bytes": 877,
+    "sha256": "4ba5b33bd425cc3d8fc68f943e6116b41321b0ec40eeccc8a12501650e03caca",
+    "encoding": "UTF-8",
+    "bom": "none",
+    "crlf": 0,
+    "lf": 21,
+    "cr": 0,
+    "git_attributes": [
+      "reports/lr3/integration/g5-interim-targeted.json: text: unset",
+      "reports/lr3/integration/g5-interim-targeted.json: whitespace: cr-at-eol",
+      "reports/lr3/integration/g5-interim-targeted.json: filter: unspecified",
+      "reports/lr3/integration/g5-interim-targeted.json: working-tree-encoding: unspecified"
+    ],
+    "git_blob": "301f9a9f5b4021641fc8679cad949748372259cf",
+    "filters_preserve_bytes": true
+  },
+  {
+    "file": "g5-interim-targeted.log",
+    "bytes": 1406,
+    "sha256": "f227788b1e48a275ceb5a9e0db02703799b2f18b957e3e1a1114a5bc23c7fdda",
+    "encoding": "UTF-8",
+    "bom": "none",
+    "crlf": 20,
+    "lf": 0,
+    "cr": 0,
+    "git_attributes": [
+      "reports/lr3/integration/g5-interim-targeted.log: text: unset",
+      "reports/lr3/integration/g5-interim-targeted.log: whitespace: cr-at-eol",
+      "reports/lr3/integration/g5-interim-targeted.log: filter: unspecified",
+      "reports/lr3/integration/g5-interim-targeted.log: working-tree-encoding: unspecified"
+    ],
+    "git_blob": "6a6c68ac6792140ef97409dea9d9d853a2d6e914",
+    "filters_preserve_bytes": true
+  }
+]

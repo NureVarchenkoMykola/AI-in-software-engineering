@@ -1,0 +1,20 @@
+{
+  "command": [
+    "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+    "-m",
+    "ruff",
+    "check",
+    "app",
+    "tests",
+    "--select",
+    "E4,E7,E9,F,I"
+  ],
+  "started_utc": "2026-12-10T22:55:41.899051+00:00",
+  "wall_seconds": 0.24584309999954712,
+  "exit_code": 0,
+  "head": "de63655a80c598a805edc6dfd782ba7f53456261",
+  "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+  "tests_tree": "730cb6b1cbc441377f77332a1f79951274e6ff63",
+  "version": "0.17.6",
+  "summary": "All checks passed!"
+}
