@@ -278,3 +278,124 @@ def test_unknown_commit_does_not_repeat_application_creation(application_app, mo
     rows, history = stored(path)
     assert len(rows) == len(history) == 1
     assert history[0]["application_id"] == rows[0]["id"]
+
+
+def test_rejected_profile_patch_does_not_prevent_application_draft_creation(
+    application_app,
+):
+    client, path, company, student, wall = application_app
+    identifier = internship(
+        client, path, company, deadline="2026-07-02"
+    )
+    profile_url = "/api/v1/students/me/profile"
+    profile_query = "SELECT * FROM student_profile ORDER BY student_id"
+
+    # Arrange: capture the initial incomplete profile and student identity.
+    initial = client.get(profile_url, headers=student)
+    assert initial.status_code == 200
+
+    initial_profile = initial.json()
+    assert initial_profile == {
+        "full_name": None,
+        "academic_group": None,
+        "contact_email": None,
+        "phone_number": None,
+        "skills": [],
+        "interests": [],
+    }
+
+    with read_transaction(path) as connection:
+        account = connection.execute(
+            "SELECT id FROM user_account WHERE email = ? AND role = ?",
+            ("student@example.org", "Student"),
+        ).fetchone()
+        assert account is not None
+        student_id = account["id"]
+
+        before_profile = [
+            dict(row) for row in connection.execute(profile_query)
+        ]
+
+    assert len(before_profile) == 1
+    assert before_profile[0]["student_id"] == student_id
+    assert stored(path) == ([], [])
+
+    # Act 1: reject a valid phone-only PATCH on an incomplete profile.
+    wall[0] += timedelta(seconds=1)
+
+    rejected = client.patch(
+        profile_url,
+        headers=student,
+        json={"phone_number": "+380501234567"},
+    )
+
+    assert rejected.status_code == 422
+    assert rejected.json()["code"] == "PROFILE_INCOMPLETE"
+
+    after_rejection = client.get(profile_url, headers=student)
+    assert after_rejection.status_code == 200
+    assert after_rejection.json() == initial_profile
+
+    with read_transaction(path) as connection:
+        rejected_profile = [
+            dict(row) for row in connection.execute(profile_query)
+        ]
+
+    assert rejected_profile == before_profile
+    assert stored(path) == ([], [])
+
+    # Act 2: create a Draft despite the rejected Profile PATCH.
+    wall[0] += timedelta(seconds=1)
+
+    created = apply(client, student, identifier, "Draft")
+
+    assert created.status_code == 201
+
+    rows, history = stored(path)
+    assert len(rows) == 1
+    assert len(history) == 1
+
+    application = rows[0]
+    event = history[0]
+
+    assert application["student_id"] == student_id
+    assert application["internship_id"] == identifier
+    assert application["status"] == "Draft"
+    assert application["submitted_at"] is None
+
+    assert application["reference"] == f"APP-{application['id']:06}"
+
+    assert created.json() == {
+        "application_reference": application["reference"],
+        "application_status": "Draft",
+        "internship_id": identifier,
+        "internship_title": "Backend",
+        "company_name": "Example Company",
+        "submitted_at": None,
+    }
+
+    # Assert the initial Application history event.
+    expected_time = wall[0].isoformat(
+        timespec="microseconds"
+    ).replace("+00:00", "Z")
+
+    assert application["created_at"] == expected_time
+    assert application["updated_at"] == expected_time
+
+    assert event["application_id"] == application["id"]
+    assert event["previous_status"] is None
+    assert event["new_status"] == "Draft"
+    assert event["initiator_role"] == "Student"
+    assert event["changed_at"] == expected_time
+
+    # Assert cross-workflow isolation: Profile is still unchanged.
+    final_profile = client.get(profile_url, headers=student)
+    assert final_profile.status_code == 200
+    assert final_profile.json() == initial_profile
+
+    with read_transaction(path) as connection:
+        final_profile_rows = [
+            dict(row) for row in connection.execute(profile_query)
+        ]
+
+    assert final_profile_rows == before_profile
