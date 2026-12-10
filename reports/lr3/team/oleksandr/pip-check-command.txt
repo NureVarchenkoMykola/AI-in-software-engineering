@@ -1,0 +1,2 @@
+Command: PYTHONPATH=/workspace/work/hum03/pip-check-tool PYTHONDONTWRITEBYTECODE=1 /workspace/work/hum03/.venv-lr3/bin/python -m pip check
+pip tooling kept outside the checked venv.

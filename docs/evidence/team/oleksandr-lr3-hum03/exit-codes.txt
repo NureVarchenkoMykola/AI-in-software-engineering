@@ -1,0 +1,3 @@
+pytest-target 0
+pytest-module 0
+pytest-target-repeat 0

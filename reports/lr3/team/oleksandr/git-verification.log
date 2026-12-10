@@ -1,0 +1,18 @@
+lab03/oleksandr-tests
+M	tests/api/test_internships.py
+ M tests/api/test_internships.py
+HEAD: 7e5031eb276454a5a95c26212c1925846ba9ac9b
+app at HEAD: 593c7eb31d8de32b0cc14677112a3d8814f166cb
+R0: 26bb87039ccc0529627d6f0fb502fd52b35c148c
+app at R0: 593c7eb31d8de32b0cc14677112a3d8814f166cb
+T0: c7d728937eb8cb06abe3ffb03a7c692b6775c654
+T0+AI: 619db86d7cdc59057fba674cd742f21b7249ad9d
+Skill v1: 4fd42d5054321bf78ad4a139c9b3d6457a3c3706
+Skill subtree matches Skill v1.
+Added test function: tests/api/test_internships.py:239::test_incomplete_draft_can_be_corrected_after_rejected_send
+Target SHA-256: 5b3ce15dbd97f92fdd279fdeddfd87d26eae391ba0bf259b32f446fdda9d617b
+Verified 34 committed tests/ paths. Exactly one new function; inherited bytes, AST, fixtures and assertions preserved.
+Preserved AI test: tests/api/test_profile.py::test_rejected_phone_only_patch_preserves_initial_profile
+Preserved AI test: tests/api/test_internships.py::test_draft_title_preserves_ascii_apostrophe_in_response_and_storage
+Preserved AI test: tests/api/test_catalogue.py::test_direction_filter_alone_matches_only_normalized_exact_value
+The audit only adds evidence files and later appends to the existing untracked personal report.

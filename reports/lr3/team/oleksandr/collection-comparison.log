@@ -1,0 +1,9 @@
+Baseline log reports/lr3/pytest-t0-plus-ai-collect.log: sha256=8ee887bcda22658a4e7321f3f90286d511853e5cb16f2963a7914e80bda7c487, UTF-16 LE BOM/CRLF
+Baseline nodes: 331, unique: 331
+Current nodes: 332, unique: 332
+Added: ['tests/api/test_internships.py::test_incomplete_draft_can_be_corrected_after_rejected_send']
+Missing: []
+Duplicates: []
+Inherited relative order preserved: True
+Collection process exit: 0, shell exit: 0
+Gate: PASS

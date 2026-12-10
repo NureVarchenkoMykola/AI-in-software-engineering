@@ -1,0 +1,14 @@
+Python: 3.14.5
+Interpreter: /workspace/work/hum03/.venv-lr3/bin/python
+SQLite: 3.53.1
+Platform: Linux-6.18.64-x86_64-with-glibc2.41
+Lock SHA-256: c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d
+pytest: 9.2.0
+pytest-cov: 7.1.0
+coverage: 7.18.0
+bandit: 1.9.4
+ruff: 0.17.6
+Lock packages: 39; installed: 39; exact match: True
+Using Python 3.14.5 environment at: /workspace/work/hum03/.venv-lr3
+Checked 39 packages in 2ms
+All installed packages are compatible
