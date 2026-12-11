@@ -399,3 +399,31 @@ def test_rejected_profile_patch_does_not_prevent_application_draft_creation(
         ]
 
     assert final_profile_rows == before_profile
+
+
+def test_expired_internship_takes_precedence_over_accepted_application(application_app):
+    client, path, company, student, wall = application_app
+    identifier = internship(client, path, company)
+    submitted = apply(client, student, identifier, "Submitted")
+    assert submitted.status_code == 201
+    reference = submitted.json()["application_reference"]
+    url = f"{MANAGEMENT}/{identifier}/candidates/{reference}/status-commands"
+    for source, target in (
+        ("Submitted", "Under Review"),
+        ("Under Review", "Interview"),
+        ("Interview", "Accepted"),
+    ):
+        result = client.post(
+            url, headers=company, json={"expected_status": source, "target_status": target},
+        )
+        assert result.status_code == 200
+        assert result.json()["application_status"] == target
+
+    assert apply(client, student, identifier).json()["code"] == "APPLY_ACCEPTED"
+    before = stored(path)
+    assert len(before[0]) == 1 and before[0][0]["status"] == "Accepted"
+    wall[0] += timedelta(microseconds=1)
+    response = apply(client, student, identifier)
+    assert response.status_code == 409
+    assert response.json()["code"] == "APPLY_EXPIRED"
+    assert stored(path) == before

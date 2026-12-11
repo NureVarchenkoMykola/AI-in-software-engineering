@@ -517,3 +517,54 @@ def test_stale_approve_preserves_current_pending_review(review_app):
     assert len(history) == len(before[1]) + 1
     assert history[-1][:2] == ("Pending Review", "Published")
     assert history[-1][3] == "Moderator"
+
+
+def test_catalogue_visibility_follows_moderation_decisions(review_app):
+    client, _, company, moderator, _, _ = review_app
+    student = register(client, "catalogue-student@example.org", "Student")
+    identifier = create(client, company, FULL)
+    review = f"{MODERATION}/{identifier}"
+    catalogue = "/api/v1/internships"
+
+    assert company_command(client, company, identifier).status_code == 200
+    first = client.get(review, headers=moderator)
+    assert first.status_code == 200
+    rejected = moderate(client, moderator, identifier, first.json()["review_revision"], "reject")
+    assert rejected.status_code == 200
+    assert rejected.json()["resulting_status"] == "Rejected"
+    hidden = client.get(catalogue, headers=student)
+    assert hidden.status_code == 200
+    assert identifier not in [card["internship_id"] for card in hidden.json()]
+
+    assert client.patch(f"{COMPANY}/{identifier}", headers=company, json={"places": 3}).status_code == 200
+    assert company_command(client, company, identifier, expected="Rejected").status_code == 200
+    second = client.get(review, headers=moderator)
+    assert second.status_code == 200
+    approved = moderate(client, moderator, identifier, second.json()["review_revision"])
+    assert approved.status_code == 200
+    assert approved.json()["resulting_status"] == "Published"
+    visible = client.get(catalogue, headers=student)
+    assert visible.status_code == 200
+    assert [card["internship_id"] for card in visible.json()] == [identifier]
+
+
+def test_stale_approve_error_does_not_disclose_private_state(review_app):
+    client, _, company, moderator, _, _ = review_app
+    identifier = create(client, company, FULL)
+    review = f"{MODERATION}/{identifier}"
+
+    assert company_command(client, company, identifier).status_code == 200
+    previous = client.get(review, headers=moderator)
+    assert previous.status_code == 200
+    old_revision = previous.json()["review_revision"]
+    assert moderate(client, moderator, identifier, old_revision, "reject").status_code == 200
+    assert client.patch(f"{COMPANY}/{identifier}", headers=company, json={"places": 3}).status_code == 200
+    assert company_command(client, company, identifier, expected="Rejected").status_code == 200
+    current = client.get(review, headers=moderator)
+    assert current.status_code == 200
+    assert current.json()["status"] == "Pending Review"
+    assert current.json()["review_revision"] == old_revision + 1
+
+    stale = moderate(client, moderator, identifier, old_revision)
+    assert stale.status_code == 409
+    assert stale.json() == {"code": "STALE_REVIEW", "message": "Дія недоступна"}

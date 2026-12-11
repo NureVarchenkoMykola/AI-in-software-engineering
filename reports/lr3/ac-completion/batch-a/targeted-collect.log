@@ -1,0 +1,14 @@
+tests/api/test_applications.py::test_expired_internship_takes_precedence_over_accepted_application
+tests/api/test_auth.py::test_login_returns_trusted_session_for_each_product_role[Company Representative-/api/v1/companies/me/internships]
+tests/api/test_auth.py::test_login_returns_trusted_session_for_each_product_role[Moderator-/api/v1/moderation/internships]
+tests/api/test_http_errors.py::test_patch_combined_failures_follow_staged_priority
+tests/api/test_moderation.py::test_catalogue_visibility_follows_moderation_decisions
+tests/api/test_moderation.py::test_stale_approve_error_does_not_disclose_private_state
+
+============================== warnings summary ===============================
+.venv-lr3\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\david\Projects\AI-in-software-engineering\.venv-lr3\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 tests collected in 0.93s

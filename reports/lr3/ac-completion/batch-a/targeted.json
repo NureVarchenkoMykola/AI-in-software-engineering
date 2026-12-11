@@ -1,0 +1,37 @@
+{
+  "command": [
+    "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-vv",
+    "tests/api/test_applications.py::test_expired_internship_takes_precedence_over_accepted_application",
+    "tests/api/test_auth.py::test_login_returns_trusted_session_for_each_product_role",
+    "tests/api/test_http_errors.py::test_patch_combined_failures_follow_staged_priority",
+    "tests/api/test_moderation.py::test_catalogue_visibility_follows_moderation_decisions",
+    "tests/api/test_moderation.py::test_stale_approve_error_does_not_disclose_private_state"
+  ],
+  "started_utc": "2026-12-10T23:23:11.693966+00:00",
+  "interpreter": "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+  "python": "3.14.5",
+  "sqlite": "3.50.4",
+  "pytest": "9.2.0",
+  "locked_packages": 39,
+  "starting_head": "d49e9615346cf9f54586883d7f3027cf360a7fe5",
+  "test_sha256": {
+    "tests/api/test_applications.py": "f7fe2ea534076ce889cbe502d9db5dcf175f5d26a08d3c618c2c050125e02031",
+    "tests/api/test_auth.py": "87fce33bd042af8e5e5c525ccd97cee10bbe262be1c30d6f20886beddb948e57",
+    "tests/api/test_http_errors.py": "9ea7cb709e8536ffc3b7848d89adb402f7c114e3ea62db685556f23c30c9c63c",
+    "tests/api/test_moderation.py": "83ff639119128aea08265d14404d7d994220714b8273919bd340aa39687af4f8"
+  },
+  "wall_seconds": 5.9130003999998735,
+  "pytest_seconds": 4.92,
+  "exit_code": 0,
+  "collected": 6,
+  "summary": "======================== 6 passed, 1 warning in 4.92s =========================",
+  "passed": 6,
+  "warning": 1,
+  "failed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "warnings": 1
+}
