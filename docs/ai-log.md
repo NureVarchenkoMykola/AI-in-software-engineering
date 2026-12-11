@@ -729,3 +729,7 @@ HEAD e87d7e6caa1b39f4751fd9d3307f2324110cd5fe збігається з локал
 ### LR3-INT-10-R4 / LR3-FAST-01 — Batch B review
 
 The coordinator accepted all six Batch B functions. Codex reconciled 22 original PARTIAL surfaces and corrected the P07 link to DT-07 / TR-0245. TR-0042 and TR-0057 clarifications remain proposed. Saved evidence confirms 8 targeted passes and 349 collected cases. G5/G6 remain OPEN and T1 is not frozen.
+
+### LR3-FAST-01 — P11 / TR-0147
+
+Codex added the isolated display-case and list-order scenarios under D-77 using the existing tmp_path fixture and aligned clocks. Targeted pytest: 2 passed, 1 warning in 3.19 s, exit 0. Evidence in reports/lr3/ac-completion/p11/. Production unchanged.

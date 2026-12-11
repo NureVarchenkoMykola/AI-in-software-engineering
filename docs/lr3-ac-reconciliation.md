@@ -22,7 +22,7 @@ E = SUFFICIENT EXISTING EVIDENCE; I = SUFFICIENT AFTER INTEGRATION; N = PENDING 
 | TR-0057 AC-07.14 | actor wording | role matrix + real Approve/Reject | E |
 | TR-0063 AC-08.6 | only Draft empty result | P06 + zero/Withdrawn/mixed inherited cases | E |
 | TR-0144 LR1-AC-05 | phone, optional email | profile boundary/atomic invalid/clear tests; P07 maps to DT-07 separately | E |
-| TR-0147 LR1-AC-08 | isolated persisted spelling/order difference | inherited revert/no-op, substantive places correction; P11 pending | T |
+| TR-0147 LR1-AC-08 | isolated persisted spelling/order difference | inherited revert/no-op, substantive places correction; P11 isolated case/order PASS | E |
 | TR-0148 LR1-AC-09 | strict and nullable Places / empty Stack | P05 + invalid create/PATCH and omission/null cases | E |
 | TR-0149 LR1-AC-10 | live projection beyond Places | P08 | E |
 | TR-0153 LR1-AC-14 | staged PATCH and identical foreign/missing errors | P09 + ERR-P03 + AI-01 | E |
@@ -35,3 +35,7 @@ TR-0269 has sufficient evidence: the inherited stale Reject case, HUM-02 stale A
 
 - TR-0042: SQLite history stores previous/new status, time and role. API-11 HistoryEvent exposes exactly new_status, changed_at and initiator_role. The existing combined SQLite/API test verifies both surfaces. The wording remains pending human agreement.
 - TR-0057: Moderator calls API-15/API-17 and receives 403. Valid Moderator Approve/Reject through API-21 returns 200. This action-cell clarification remains pending human agreement. The runtime evidence for both outcomes already exists.
+
+## P11 execution
+
+D-77 / LR1-AC-08 / TR-0147: a case-only change and an order-only change to technology_stack each persist the exact edited array. The PATCH preserves all other persisted fields except updated_at and appends no history. Send succeeds with revision 2 and adds exactly one Rejected to Pending Review event. Both targeted paths passed in 3.19 s, one warning, exit 0. [Run evidence](../reports/lr3/ac-completion/p11/run-metadata.json).

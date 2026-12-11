@@ -568,3 +568,46 @@ def test_stale_approve_error_does_not_disclose_private_state(review_app):
     stale = moderate(client, moderator, identifier, old_revision)
     assert stale.status_code == 409
     assert stale.json() == {"code": "STALE_REVIEW", "message": "Дія недоступна"}
+
+
+@pytest.mark.parametrize(
+    "stack",
+    [["python", "SQL"], ["SQL", "Python"]],
+    ids=["display-case", "list-order"],
+)
+def test_rejected_internship_stack_case_or_order_allows_resubmission(review_app, stack):
+    client, path, company, moderator, _, wall = review_app
+    assert FULL["technology_stack"] == ["Python", "SQL"]
+    identifier = create(client, company, FULL)
+    assert company_command(client, company, identifier).status_code == 200
+    assert moderate(client, moderator, identifier, 1, "reject").status_code == 200
+    rejected, history = persisted(path, identifier)
+    assert rejected["status"] == "Rejected"
+    assert rejected["review_revision"] == 1
+    assert json.loads(rejected["last_rejected_snapshot"]) == FULL
+
+    wall[0] += timedelta(seconds=1)
+    url = f"{COMPANY}/{identifier}"
+    patch = client.patch(url, headers=company, json={"technology_stack": stack})
+    assert patch.status_code == 200
+    assert patch.json()["technology_stack"] == stack
+    edited, edited_history = persisted(path, identifier)
+    assert edited | {"technology_stack": rejected["technology_stack"],
+                     "updated_at": rejected["updated_at"]} == rejected
+    assert json.loads(edited["technology_stack"]) == stack
+    assert edited["updated_at"] == format_utc(wall[0])
+    assert edited_history == history
+
+    wall[0] += timedelta(seconds=1)
+    sent = company_command(client, company, identifier, expected="Rejected")
+    assert sent.status_code == 200
+    assert sent.json()["status"] == "Pending Review"
+    after, after_history = persisted(path, identifier)
+    assert after == edited | {
+        "status": "Pending Review",
+        "review_revision": 2,
+        "updated_at": format_utc(wall[0]),
+    }
+    assert after_history == history + [
+        ("Rejected", "Pending Review", format_utc(wall[0]), "Company Representative"),
+    ]
