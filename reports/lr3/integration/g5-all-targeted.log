@@ -1,0 +1,23 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\david\Projects\AI-in-software-engineering\.venv-lr3\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\david\Projects\AI-in-software-engineering
+configfile: pyproject.toml
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 7 items
+
+tests/api/test_moderation.py::test_allowed_actions_follow_internship_lifecycle PASSED [ 14%]
+tests/api/test_moderation.py::test_stale_approve_preserves_current_pending_review PASSED [ 28%]
+tests/api/test_internships.py::test_incomplete_draft_can_be_corrected_after_rejected_send PASSED [ 42%]
+tests/api/test_applications.py::test_rejected_profile_patch_does_not_prevent_application_draft_creation PASSED [ 57%]
+tests/api/test_internships.py::test_calendar_leap_day_create_and_patch[leap-day-accepted] PASSED [ 71%]
+tests/api/test_internships.py::test_calendar_leap_day_create_and_patch[non-leap-day-rejected] PASSED [ 85%]
+tests/api/test_moderation.py::test_send_for_review_after_deadline_succeeds PASSED [100%]
+
+============================== warnings summary ===============================
+.venv-lr3\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\david\Projects\AI-in-software-engineering\.venv-lr3\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 7 passed, 1 warning in 5.73s =========================

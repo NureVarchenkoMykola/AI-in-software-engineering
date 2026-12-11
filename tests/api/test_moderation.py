@@ -358,6 +358,34 @@ def test_rejected_internship_normalized_patch_is_no_op(review_app):
     assert persisted(path, identifier) == before
 
 
+def test_send_for_review_after_deadline_succeeds(review_app):
+    client, path, company, moderator, _, wall = review_app
+    fields = FULL | {"deadline": "2026-12-04"}
+    identifier = create(client, company, fields)
+    before_row, before_history = persisted(path, identifier)
+    assert before_row["status"] == "Draft"
+    assert before_row["review_revision"] == 0
+
+    # 22:00 UTC is the next Kyiv midnight in December; sessions are still valid.
+    wall[0] = START + timedelta(hours=22)
+    response = company_command(client, company, identifier)
+    assert response.status_code == 200
+    assert response.json()["status"] == "Pending Review"
+    assert {key: response.json()[key] for key in fields} == fields
+    after_row, after_history = persisted(path, identifier)
+    assert after_row == before_row | {
+        "status": "Pending Review", "review_revision": 1,
+        "updated_at": "2026-12-04T22:00:00.000000Z",
+    }
+    assert after_history == before_history + [(
+        "Draft", "Pending Review", "2026-12-04T22:00:00.000000Z",
+        "Company Representative",
+    )]
+    queue = client.get(MODERATION, headers=moderator)
+    assert queue.status_code == 200
+    assert [item["internship_id"] for item in queue.json()] == [identifier]
+
+
 def test_allowed_actions_follow_internship_lifecycle(review_app):
     client, _, company, moderator, _, _ = review_app
     identifier = create(client, company, {})
@@ -417,3 +445,103 @@ def test_allowed_actions_follow_internship_lifecycle(review_app):
         client, company, identifier, action="close", expected="Published"
     ).status_code == 200
     check_owner("closed", "Closed", {"applications"})
+
+
+def test_stale_approve_preserves_current_pending_review(review_app):
+    client, path, company, moderator, _, wall = review_app
+    identifier = create(client, company, FULL)
+    url = f"{MODERATION}/{identifier}"
+
+    wall[0] += timedelta(seconds=1)
+    response = company_command(client, company, identifier)
+    assert response.status_code == 200
+    assert response.json()["status"] == "Pending Review"
+
+    first_review = client.get(url, headers=moderator)
+    assert first_review.status_code == 200
+    old_revision = first_review.json()["review_revision"]
+    assert old_revision == 1
+
+    wall[0] += timedelta(seconds=1)
+    rejected = moderate(
+        client,
+        moderator,
+        identifier,
+        old_revision,
+        "reject",
+        comment="More detail required",
+    )
+    assert rejected.status_code == 200
+    assert rejected.json()["resulting_status"] == "Rejected"
+
+    wall[0] += timedelta(seconds=1)
+    corrected = client.patch(
+        f"{COMPANY}/{identifier}",
+        headers=company,
+        json={"places": 3},
+    )
+    assert corrected.status_code == 200
+
+    resubmitted = company_command(
+        client,
+        company,
+        identifier,
+        expected="Rejected",
+    )
+    assert resubmitted.status_code == 200
+    assert resubmitted.json()["status"] == "Pending Review"
+
+    current_review = client.get(url, headers=moderator)
+    assert current_review.status_code == 200
+    current_view = current_review.json()
+    current_revision = current_view["review_revision"]
+
+    assert current_revision == old_revision + 1
+    assert current_view["status"] == "Pending Review"
+    assert current_view["places"] == 3
+
+    before = persisted(path, identifier)
+    assert before[0]["status"] == "Pending Review"
+    assert before[0]["review_revision"] == current_revision
+    assert len(before[1]) == 4
+
+    wall[0] += timedelta(seconds=1)
+    stale = moderate(
+        client,
+        moderator,
+        identifier,
+        old_revision,
+        "approve",
+    )
+
+    assert stale.status_code == 409
+    assert stale.json()["code"] == "STALE_REVIEW"
+
+    assert persisted(path, identifier) == before
+
+    unchanged = client.get(url, headers=moderator)
+    assert unchanged.status_code == 200
+    assert unchanged.json() == current_view
+
+    wall[0] += timedelta(seconds=1)
+    approved = moderate(
+        client,
+        moderator,
+        identifier,
+        current_revision,
+        "approve",
+    )
+    assert approved.status_code == 200
+    assert approved.json() == {
+        "internship_id": identifier,
+        "action": "approve",
+        "resulting_status": "Published",
+    }
+
+    row, history = persisted(path, identifier)
+    assert row["status"] == "Published"
+    assert row["review_revision"] == current_revision
+    assert history[:-1] == before[1]
+    assert len(history) == len(before[1]) + 1
+    assert history[-1][:2] == ("Pending Review", "Published")
+    assert history[-1][3] == "Moderator"

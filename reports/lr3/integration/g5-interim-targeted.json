@@ -1,0 +1,21 @@
+{
+  "head": "de63655a80c598a805edc6dfd782ba7f53456261",
+  "started_utc": "2026-12-10T22:49:50.186949+00:00",
+  "command": [
+    "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-vv",
+    "tests/api/test_moderation.py::test_allowed_actions_follow_internship_lifecycle",
+    "tests/api/test_moderation.py::test_stale_approve_preserves_current_pending_review",
+    "tests/api/test_internships.py::test_incomplete_draft_can_be_corrected_after_rejected_send",
+    "tests/api/test_applications.py::test_rejected_profile_patch_does_not_prevent_application_draft_creation"
+  ],
+  "wall_seconds": 4.4912175999998,
+  "exit_code": 0,
+  "summary": "======================== 4 passed, 1 warning in 3.54s =========================",
+  "python": "3.14.5",
+  "sqlite": "3.50.4",
+  "locked_packages": 39,
+  "collected": 4
+}

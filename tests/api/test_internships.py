@@ -234,3 +234,144 @@ def test_draft_title_preserves_ascii_apostrophe_in_response_and_storage(manageme
         ).fetchone()
     assert stored is not None
     assert stored["title"] == title
+
+
+def test_incomplete_draft_can_be_corrected_after_rejected_send(management):
+    client, path, wall = management
+    headers = register(client)
+    fields = FULL | {"deadline": "2027-01-01"}
+    draft = create(client, headers, fields)
+    internship_id = draft["internship_id"]
+    detail = f"{URL}/{internship_id}"
+    commands = f"{detail}/commands"
+    send = {"action": "send_for_review", "expected_status": "Draft"}
+    assert draft["status"] == "Draft"
+    assert {field: draft[field] for field in fields} == fields
+
+    def snapshot():
+        with read_transaction(path) as connection:
+            row = connection.execute(
+                "SELECT * FROM internship WHERE id = ?", (internship_id,)
+            ).fetchone()
+            assert row is not None
+            history = connection.execute(
+                "SELECT * FROM internship_status_history WHERE internship_id = ? ORDER BY id",
+                (internship_id,),
+            )
+            return dict(row), [dict(event) for event in history]
+
+    initial_row, initial_history = snapshot()
+    assert initial_row["status"] == "Draft"
+    assert initial_row["location"] == fields["location"]
+    assert initial_row["review_revision"] == 0
+    assert len(initial_history) == 1
+    initial_event = initial_history[0]
+    assert initial_event["previous_status"] is None
+    assert initial_event["new_status"] == "Draft"
+    assert initial_event["initiator_role"] == "Company Representative"
+
+    wall[0] += timedelta(seconds=1)
+    cleared = client.patch(detail, headers=headers, json={"location": None})
+    assert cleared.status_code == 200
+    before_send = client.get(detail, headers=headers)
+    assert before_send.status_code == 200
+    before_api = before_send.json()
+    assert cleared.json() == before_api
+    assert before_api["internship_id"] == internship_id
+    assert before_api["status"] == "Draft"
+    assert {field: before_api[field] for field in fields} == fields | {"location": None}
+    before_row, before_history = snapshot()
+    assert before_row == initial_row | {
+        "location": None,
+        "updated_at": wall[0].strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
+    }
+    assert before_history == initial_history
+
+    wall[0] += timedelta(seconds=1)
+    rejected = client.post(commands, headers=headers, json=send)
+    assert rejected.status_code == 409
+    error = rejected.json()
+    assert error["code"] == "INCOMPLETE_DRAFT"
+    assert [item["field"] for item in error["field_errors"]] == ["location"]
+    after_rejection = client.get(detail, headers=headers)
+    assert after_rejection.status_code == 200
+    assert after_rejection.json() == before_api
+    assert snapshot() == (before_row, before_history)
+
+    wall[0] += timedelta(seconds=1)
+    restored = client.patch(detail, headers=headers, json={"location": fields["location"]})
+    assert restored.status_code == 200
+    restored_api = restored.json()
+    assert restored_api["internship_id"] == internship_id
+    assert restored_api["status"] == "Draft"
+    assert {field: restored_api[field] for field in fields} == fields
+    restored_row, restored_history = snapshot()
+    assert restored_row == before_row | {
+        "location": fields["location"],
+        "updated_at": wall[0].strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
+    }
+    assert restored_history == before_history
+
+    wall[0] += timedelta(seconds=1)
+    sent = client.post(commands, headers=headers, json=send)
+    assert sent.status_code == 200
+    pending = client.get(detail, headers=headers)
+    assert pending.status_code == 200
+    pending_api = pending.json()
+    assert pending_api == sent.json()
+    assert pending_api["internship_id"] == internship_id
+    assert pending_api["status"] == "Pending Review"
+    assert {field: pending_api[field] for field in fields} == fields
+    pending_row, pending_history = snapshot()
+    sent_at = wall[0].strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+    assert pending_row == restored_row | {
+        "status": "Pending Review", "review_revision": 1, "updated_at": sent_at,
+    }
+    assert len(pending_history) == 2
+    assert pending_history[:1] == initial_history
+    transition = pending_history[1]
+    assert transition["previous_status"] == "Draft"
+    assert transition["new_status"] == "Pending Review"
+    assert transition["initiator_role"] == "Company Representative"
+    assert transition["changed_at"] == sent_at
+
+
+@pytest.mark.parametrize(
+    ("deadline", "valid"),
+    [("2028-02-29", True), ("2027-02-29", False)],
+    ids=["leap-day-accepted", "non-leap-day-rejected"],
+)
+def test_calendar_leap_day_create_and_patch(management, deadline, valid):
+    client, path, _ = management
+    headers = register(client)
+    draft = create(client, headers, FULL)
+    before = stored(path)
+    payload = {"deadline": deadline}
+    response = client.post(URL, headers=headers, json=payload)
+    if valid:
+        assert response.status_code == 201
+        assert response.json()["deadline"] == deadline
+        created_url = f"{URL}/{response.json()['internship_id']}"
+        assert client.get(created_url, headers=headers).json()["deadline"] == deadline
+    else:
+        assert response.status_code == 422
+        assert response.json()["code"] == "VALIDATION_ERROR"
+        assert stored(path) == before
+
+    before_patch = stored(path)
+    detail = f"{URL}/{draft['internship_id']}"
+    response = client.patch(detail, headers=headers, json=payload)
+    if valid:
+        assert response.status_code == 200
+        assert response.json()["deadline"] == deadline
+        assert client.get(detail, headers=headers).json()["deadline"] == deadline
+        with read_transaction(path) as connection:
+            assert [row[0] for row in connection.execute(
+                "SELECT deadline FROM internship ORDER BY id"
+            )] == [deadline, deadline]
+        assert stored(path)[1] == before_patch[1]
+    else:
+        assert response.status_code == 422
+        assert response.json()["code"] == "VALIDATION_ERROR"
+        assert stored(path) == before_patch
+        assert client.get(detail, headers=headers).json()["deadline"] == FULL["deadline"]
