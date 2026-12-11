@@ -356,3 +356,31 @@ def test_rejected_internship_normalized_patch_is_no_op(review_app):
     assert resubmit.status_code == 409
     assert resubmit.json()["code"] == "NO_CORRECTIONS"
     assert persisted(path, identifier) == before
+
+
+def test_send_for_review_after_deadline_succeeds(review_app):
+    client, path, company, moderator, _, wall = review_app
+    fields = FULL | {"deadline": "2026-12-04"}
+    identifier = create(client, company, fields)
+    before_row, before_history = persisted(path, identifier)
+    assert before_row["status"] == "Draft"
+    assert before_row["review_revision"] == 0
+
+    # 22:00 UTC is the next Kyiv midnight in December; sessions are still valid.
+    wall[0] = START + timedelta(hours=22)
+    response = company_command(client, company, identifier)
+    assert response.status_code == 200
+    assert response.json()["status"] == "Pending Review"
+    assert {key: response.json()[key] for key in fields} == fields
+    after_row, after_history = persisted(path, identifier)
+    assert after_row == before_row | {
+        "status": "Pending Review", "review_revision": 1,
+        "updated_at": "2026-12-04T22:00:00.000000Z",
+    }
+    assert after_history == before_history + [(
+        "Draft", "Pending Review", "2026-12-04T22:00:00.000000Z",
+        "Company Representative",
+    )]
+    queue = client.get(MODERATION, headers=moderator)
+    assert queue.status_code == 200
+    assert [item["internship_id"] for item in queue.json()] == [identifier]

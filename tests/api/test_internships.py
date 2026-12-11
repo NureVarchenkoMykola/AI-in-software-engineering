@@ -234,3 +234,44 @@ def test_draft_title_preserves_ascii_apostrophe_in_response_and_storage(manageme
         ).fetchone()
     assert stored is not None
     assert stored["title"] == title
+
+
+@pytest.mark.parametrize(
+    ("deadline", "valid"),
+    [("2028-02-29", True), ("2027-02-29", False)],
+    ids=["leap-day-accepted", "non-leap-day-rejected"],
+)
+def test_calendar_leap_day_create_and_patch(management, deadline, valid):
+    client, path, _ = management
+    headers = register(client)
+    draft = create(client, headers, FULL)
+    before = stored(path)
+    payload = {"deadline": deadline}
+    response = client.post(URL, headers=headers, json=payload)
+    if valid:
+        assert response.status_code == 201
+        assert response.json()["deadline"] == deadline
+        created_url = f"{URL}/{response.json()['internship_id']}"
+        assert client.get(created_url, headers=headers).json()["deadline"] == deadline
+    else:
+        assert response.status_code == 422
+        assert response.json()["code"] == "VALIDATION_ERROR"
+        assert stored(path) == before
+
+    before_patch = stored(path)
+    detail = f"{URL}/{draft['internship_id']}"
+    response = client.patch(detail, headers=headers, json=payload)
+    if valid:
+        assert response.status_code == 200
+        assert response.json()["deadline"] == deadline
+        assert client.get(detail, headers=headers).json()["deadline"] == deadline
+        with read_transaction(path) as connection:
+            assert [row[0] for row in connection.execute(
+                "SELECT deadline FROM internship ORDER BY id"
+            )] == [deadline, deadline]
+        assert stored(path)[1] == before_patch[1]
+    else:
+        assert response.status_code == 422
+        assert response.json()["code"] == "VALIDATION_ERROR"
+        assert stored(path) == before_patch
+        assert client.get(detail, headers=headers).json()["deadline"] == FULL["deadline"]
