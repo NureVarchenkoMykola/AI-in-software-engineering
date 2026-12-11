@@ -1,0 +1,129 @@
+{
+  "head": "3604d81dc7f8592c5eed0980060f048c119c9f20",
+  "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+  "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+  "python": "3.14.5",
+  "sqlite": "3.50.4",
+  "interpreter": "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+  "locked_packages": 39,
+  "lock_sha256": "c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d",
+  "runs": [
+    {
+      "name": "pip-check",
+      "command": [
+        "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "utc_started": "2026-12-11T22:53:01.195883+00:00",
+      "seconds": 1.4158595999906538,
+      "exit_code": 0,
+      "summary": "No broken requirements found."
+    },
+    {
+      "name": "collect",
+      "command": [
+        "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "--collect-only",
+        "-q"
+      ],
+      "utc_started": "2026-12-11T22:53:02.618762+00:00",
+      "seconds": 1.860560599991004,
+      "exit_code": 0,
+      "summary": "354 tests collected in 1.05s"
+    },
+    {
+      "name": "regression",
+      "command": [
+        "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "utc_started": "2026-12-11T22:53:04.520599+00:00",
+      "seconds": 198.81528759999492,
+      "exit_code": 0,
+      "summary": "354 passed, 1 warning in 191.78s (0:03:11)"
+    },
+    {
+      "name": "coverage",
+      "command": [
+        "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "--cov=app",
+        "--cov-branch",
+        "--cov-report=term-missing",
+        "--cov-report=json:reports/lr3/coverage-t1-candidate.json"
+      ],
+      "utc_started": "2026-12-11T22:56:23.353960+00:00",
+      "seconds": 174.3424828999996,
+      "exit_code": 0,
+      "summary": "================= 354 passed, 1 warning in 167.10s (0:02:47) =================="
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "app",
+        "tests",
+        "--select",
+        "E4,E7,E9,F,I"
+      ],
+      "utc_started": "2026-12-11T22:59:17.756225+00:00",
+      "seconds": 0.18531659999280237,
+      "exit_code": 0,
+      "summary": "All checks passed!"
+    }
+  ],
+  "collection": {
+    "unique": 354,
+    "inherited_sources": {
+      "T0": 328,
+      "T0+AI": 331,
+      "G5": 338,
+      "G6": 349
+    },
+    "p11": 2,
+    "exact_union": true
+  },
+  "coverage_totals": {
+    "covered_lines": 1941,
+    "num_statements": 2042,
+    "percent_covered": 92.43264659270999,
+    "percent_covered_display": "92",
+    "missing_lines": 101,
+    "excluded_lines": 0,
+    "percent_statements_covered": 95.05386875612145,
+    "percent_statements_covered_display": "95",
+    "num_branches": 482,
+    "num_partial_branches": 86,
+    "covered_branches": 392,
+    "missing_branches": 90,
+    "percent_branches_covered": 81.32780082987551,
+    "percent_branches_covered_display": "81"
+  },
+  "baseline_coverage_totals": {
+    "covered_lines": 1941,
+    "num_statements": 2042,
+    "percent_covered": 92.43264659270999,
+    "percent_covered_display": "92",
+    "missing_lines": 101,
+    "excluded_lines": 0,
+    "percent_statements_covered": 95.05386875612145,
+    "percent_statements_covered_display": "95",
+    "num_branches": 482,
+    "num_partial_branches": 86,
+    "covered_branches": 392,
+    "missing_branches": 90,
+    "percent_branches_covered": 81.32780082987551,
+    "percent_branches_covered_display": "81"
+  },
+  "coverage_sha256": "9426625d0a8ab65daacfe334e82ac6a963e392ad4c05b2e4e5c84bec1a538655"
+}

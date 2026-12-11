@@ -18,7 +18,7 @@
 | G2 · Baseline і середовище | **CLOSED — ACCEPTED** | Технічне рев’ю прийняло надані результати локальної перевірки Давида. Звірено 39 залежностей, з яких 31 успадкована та 8 додаткових. SHA-256 lock — `8251f0eeeb522d1bbd3f25a4087ddb3727b290ae9763cbff0ab3671f413e9294`. R0 залишається кандидатом до початкових вимірювань. [Доказ](lr3-environment.md) |
 | G3 · Початкові вимірювання | **CLOSED — ACCEPTED** | Технічне рев’ю LR3-INT-05-R1 прийнято. Звірено 9/9 оригінальних доказів і їх збереження через Git attributes. [Результати](lr3-baseline-results.md) |
 | G4 · Первинний AI-пакет | **CLOSED — ACCEPTED** | Збережено й перевірено первинний артефакт із трьома запропонованими функціями. Людське рев’ю оракулів — наступний окремий етап. [Доказ](lr3-ai-test-generation.md) |
-| G5 · Рев’ю оракулів і людські тести | OPEN (AI review and execution completed, individual contributions pending) | Оракули зіставлені з контрактом, п’ять власних сценаріїв і п’ять пояснень чужих тестів. |
+| G5 · Рев’ю оракулів і людські тести | OPEN (HUM-01 through HUM-05 integrated, human acceptance and outstanding cross-explanations pending) | Оракули зіставлені з контрактом, п’ять власних сценаріїв і п’ять пояснень чужих тестів. |
 | G6 · Freeze T1 | OPEN | T0 і T1 проходять на спільному R0, доказами звірено всі погоджені AC реалізованої частини. Неперевірені погоджені AC утримують gate відкритим. SHA/tree фіксуються до мутаційних прогонів. |
 | G7 · Кваліфікація мутацій | OPEN | Три незалежні копії та поведінкові докази дефектів. |
 | G8 · Матриця | OPEN | Шість виміряних клітинок із node IDs, артефактами та коректною класифікацією відмов. |
@@ -38,3 +38,5 @@ LR3-INT-09-R5 — **INTERIM INTEGRATION REGRESSION VERIFIED — READY FOR PUBLIC
 LR3-HUM-01-XR (11.12.2026): Давид → HUM-03 — **CROSS-EXPLANATION RECORDED, AI CONTENT REVIEW ACCEPTED**. G5 OPEN. [Доказ](evidence/team/david-lr3-hum03-cross-explanation.md)
 
 LR3-INT-09-R9 — усі п’ять HUM-внесків локально інтегровано на cb0046db6f17daa05e30805300c7d31eeb153666. Є 338 унікальних ID, 7/7 targeted PASS, 338/338 regression PASS і Ruff PASS. G5 OPEN до командного приймання, особистих підтверджень та незалежного рев’ю. G6 OPEN. Batch A збережено окремо. [Звіт інтеграції](lr3-team-integration.md)
+
+LR3-FAST-01 — технічний кандидат T1 перевірено на 3604d81dc7f8592c5eed0980060f048c119c9f20, 354 унікальні випадки, повна регресія й Ruff PASS. Усі HUM-01–05 інтегровано в кандидат. G5 OPEN до людського приймання та підтвердження взаємних пояснень. G6 OPEN, T1 NOT FROZEN. [Метрики й нормативна звірка](lr3-ac-reconciliation.md).

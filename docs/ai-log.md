@@ -737,3 +737,7 @@ Codex added the isolated display-case and list-order scenarios under D-77 using 
 ## LR3-INT-09-R9 · Контрольована інтеграція HUM-05
 
 Після приймання аудиту R8 координатор погодив локальний merge. Codex зберіг погоджені оракули, вирішив один конфлікт у test_internships.py, перевірив текст і AST та створив один merge-коміт cb0046db6f17daa05e30805300c7d31eeb153666. Collection 338, targeted 7/7 PASS, регресія 338/338 PASS (170.89 с, 1 warning), Ruff PASS. Усі exit codes 0. SHA-256 нових доказів 11/11. Batch A відокремлено. Особисте приймання Глібом та командне рев’ю очікуються. G5/G6 OPEN, T1 NOT FROZEN. [Звіт](lr3-team-integration.md)
+
+### LR3-FAST-01 — Integrated T1 candidate
+
+Codex integrated the pinned G5 SHA and kept both test additions and AI-log entries. Text and AST of inherited declarations match both parents. Candidate 3604d81dc7f8592c5eed0980060f048c119c9f20, app tree 593c7eb31d8de32b0cc14677112a3d8814f166cb, tests tree 468be5ca1035c9b2e80e5bcedcf259b35ffc42fd. Exact union 354 collected; 354 passed, 1 warning in 191.78s (0:03:11); coverage and Ruff PASS. Evidence saved under reports/lr3/t1-candidate/ and reports/lr3/coverage-t1-candidate.json. Human acceptance of G5 and final T1 freeze remain pending.

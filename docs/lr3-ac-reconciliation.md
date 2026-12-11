@@ -39,3 +39,19 @@ TR-0269 has sufficient evidence: the inherited stale Reject case, HUM-02 stale A
 ## P11 execution
 
 D-77 / LR1-AC-08 / TR-0147: a case-only change and an order-only change to technology_stack each persist the exact edited array. The PATCH preserves all other persisted fields except updated_at and appends no history. Send succeeds with revision 2 and adds exactly one Rejected to Pending Review event. Both targeted paths passed in 3.19 s, one warning, exit 0. [Run evidence](../reports/lr3/ac-completion/p11/run-metadata.json).
+
+## LR3-FAST-01 — T1 candidate verification
+
+Tested merge commit: 3604d81dc7f8592c5eed0980060f048c119c9f20. App tree: 593c7eb31d8de32b0cc14677112a3d8814f166cb. Tests tree: 468be5ca1035c9b2e80e5bcedcf259b35ffc42fd. Python 3.14.5, SQLite 3.50.4, all 39 lock versions matched, pip check PASS.
+
+| Metric | T0 | T1 candidate |
+| --- | --- | --- |
+| Collected cases | 328 | 354, exact union of inherited IDs plus P11 |
+| Standard pytest | 328 passed, 1 warning in 341.03s | 354 passed, 1 warning in 191.78s (0:03:11) |
+| Standard wall time | 357.04s | 198.82s |
+| Line coverage | 1941/2042 = 95.05% | 1941/2042 = 95.05% |
+| Branch coverage | 392/482 = 81.33% | 392/482 = 81.33% |
+
+The coverage run exited 0 in 174.34s wall time. All execution exit codes, exact commands and logs are in the [run evidence](../reports/lr3/t1-candidate/run-metadata.json); the [raw coverage JSON](../reports/lr3/coverage-t1-candidate.json) is bound to the execution metadata by SHA-256. Ruff E4,E7,E9,F,I passed. Runtime comparisons use the standard uninstrumented pytest runs; the observed times include host load. All five HUM contributions and P01–P11 are present. The isolated TR-0147 oracle and the HUM-05 calendar evidence are now available in the candidate.
+
+Updated technical disposition: 21 surfaces with sufficient candidate evidence and TR-0042 pending normative wording. The actor wording clarification for TR-0057 remains proposed; runtime evidence is sufficient. G5 human acceptance and remaining personal cross-explanations/confirmations are pending. G5/G6 OPEN, final T1 NOT FROZEN. Mutation score NOT MEASURED.
