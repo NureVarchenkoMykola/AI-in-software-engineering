@@ -741,3 +741,8 @@ Codex added the isolated display-case and list-order scenarios under D-77 using 
 ### LR3-FAST-01 — Integrated T1 candidate
 
 Codex integrated the pinned G5 SHA and kept both test additions and AI-log entries. Text and AST of inherited declarations match both parents. Candidate 3604d81dc7f8592c5eed0980060f048c119c9f20, app tree 593c7eb31d8de32b0cc14677112a3d8814f166cb, tests tree 468be5ca1035c9b2e80e5bcedcf259b35ffc42fd. Exact union 354 collected; 354 passed, 1 warning in 191.78s (0:03:11); coverage and Ruff PASS. Evidence saved under reports/lr3/t1-candidate/ and reports/lr3/coverage-t1-candidate.json. Human acceptance of G5 and final T1 freeze remain pending.
+
+
+### LR3-FAST-02-FINAL — Mutation execution instructions
+
+Published the M1–M3 execution protocol and independent security handoff in [lr3-mutation-execution.md](lr3-mutation-execution.md). It records local interpreter and SQLite differences, equivalent baseline reuse, separate app/tests source SHAs and import-origin verification, unchanged fail → fix → pass oracles, and distinct evidence destinations. G5/G6 remain OPEN and T1 is NOT FROZEN. Mutation results remain NOT MEASURED.
