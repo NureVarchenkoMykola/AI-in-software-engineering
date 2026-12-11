@@ -21,3 +21,13 @@
 Python 3.14.5, SQLite 3.50.4, pytest 9.2.0, усі 39 версій збігаються з lock. Відома StarletteDeprecationWarning стосується httpx у TestClient. Нові тести використовують синтетичні fixtures та tmp_path SQLite. Підтверджених FAIL або підозр на дефект за цими прогонами немає. [Цільовий лог](../reports/lr3/ac-completion/batch-a/targeted.log) · [Повний збір](../reports/lr3/ac-completion/batch-a/full-collect.log) · [SHA-256](../reports/lr3/ac-completion/batch-a/SHA256SUMS)
 
 Рішення: пакет A готовий до людського рев’ю. Цільовий доказ обмежений сценаріями таблиці. Остаточні AC-статуси й трасування очікують приймання. P03/P05–P08, HUM-05 та уточнення scope залишаються окремими. Повна регресія не виконувалася. G5/G6 OPEN, T1 NOT FROZEN.
+
+
+## Focused Oracle Review · LR3-INT-10-R2-R1
+
+Координатор прийняв P01, P02, P04, P09 і P10. Обов’язкових змін коду немає.
+
+- P02: 2026-06-30 20:59:59.999999Z відповідає 2026-06-30 23:59:59.999999+03:00 у Europe/Kyiv. Через одну мікросекунду 2026-06-30 21:00:00Z відповідає 2026-07-01 00:00:00+03:00. Це перший прострочений момент. P02 доводить пріоритет APPLY_EXPIRED. Нормативний HTTP 409 для APPLY_ACCEPTED підтверджено успадкованим test_existing_application_status_controls_reapply[Accepted]. stored(path) охоплює всі рядки application і application_status_history.
+- P09: SQL-встановлення Closed створює синтетичний стан із неповною історією для ізольованої перевірки PATCH guards. Штатний перехід Draft → Closed цим тестом не перевіряється. Порядок: session → role → scoped lookup → payload validation → state guard. Успадкований foreign/missing test доповнює оракул. Знімки охоплюють student_profile, internship та internship_status_history.
+
+Збережені результати Batch A: 6/6 targeted PASS, 341 унікальний node ID, 335 успадкованих ID та 6/6 збігів SHA-256. Повну регресію 341 випадку не виконували.

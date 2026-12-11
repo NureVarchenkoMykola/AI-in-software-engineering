@@ -712,3 +712,20 @@ HEAD e87d7e6caa1b39f4751fd9d3307f2324110cd5fe збігається з локал
 ## LR3-HUM-01-XR · Особисте пояснення HUM-03
 
 11.12.2026 зафіксовано шість переданих відповідей Давида після ознайомлення з кодом Олександра та попереднього AI-розбору. Git blob тесту збігся з інтегрованою версією. AI прийняв зміст і окремо уточнив межі знімків SQLite, незмінного ID та валідації для Send. CROSS-EXPLANATION RECORDED, AI CONTENT REVIEW ACCEPTED. G5 OPEN. [Доказ](evidence/team/david-lr3-hum03-cross-explanation.md)
+
+
+## LR3-INT-10-R2-R2 · Приймання Batch A
+
+Координатор прийняв P01, P02, P04, P09 і P10. AI допоміг із нормативним аналізом, реалізацією та focused oracle review. У звіті уточнено межу опівночі Europe/Kyiv для P02 і синтетичний Closed для P09. За наявними доказами 6/6 targeted PASS, 341 унікальний ID, 335 успадкованих ID і 6/6 SHA-256. Повну регресію 341 випадку не виконували. Незалежного людського рев’ю та погодження викладачем цим записом не встановлено. [Звіт Batch A](lr3-ac-completion-batch-a.md)
+
+
+### LR3-INT-10-R3 — Acceptance Coverage Completion Batch B
+
+- Codex manually applied internship-slice v1 and added six test functions for P03, P05–P08. The coordinator's review of this patch is pending.
+- Starting HEAD `09cf86280f13314bfb979a2b6f8b3071cca3799c`. Verified Python 3.14.5, SQLite 3.50.4 and all 39 locked packages.
+- Targeted collection 8 cases. Targeted execution 8 passed, 1 warning in 5.83 s. Full collection 349 unique cases with all 341 inherited IDs and relative order preserved. Exit 0 for each command.
+- Evidence: `reports/lr3/ac-completion/batch-b/`. Full regression NOT RUN. Forecast after combining G5, Batch A and Batch B: 352. G5 and G6 OPEN. T1 NOT FROZEN.
+
+### LR3-INT-10-R4 / LR3-FAST-01 — Batch B review
+
+The coordinator accepted all six Batch B functions. Codex reconciled 22 original PARTIAL surfaces and corrected the P07 link to DT-07 / TR-0245. TR-0042 and TR-0057 clarifications remain proposed. Saved evidence confirms 8 targeted passes and 349 collected cases. G5/G6 remain OPEN and T1 is not frozen.

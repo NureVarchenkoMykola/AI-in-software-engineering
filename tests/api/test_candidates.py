@@ -220,3 +220,18 @@ def test_candidate_openapi_matches_contract(application_app):
     for group in groups["properties"].values():
         assert group["type"] == "array"
         assert group["items"] == {"$ref": "#/components/schemas/CandidateRepresentation"}
+
+
+def test_candidate_list_is_empty_when_only_drafts_exist(application_app):
+    client, path, company, student, _ = application_app
+    identifier = internship(client, path, company)
+    reference = _submit(client, student, identifier, initial="Draft")
+    before = _snapshot(path)
+    assert [
+        (row["reference"], row["internship_id"], row["status"]) for row in before[0]
+    ] == [(reference, identifier, "Draft")]
+
+    response = client.get(PATH.format(internship_id=identifier), headers=company)
+    assert response.status_code == 200
+    assert response.json() == {"candidates": [], "withdrawn_history": []}
+    assert _snapshot(path) == before

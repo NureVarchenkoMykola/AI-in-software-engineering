@@ -1,0 +1,115 @@
+{
+  "starting_head": "09cf86280f13314bfb979a2b6f8b3071cca3799c",
+  "interpreter": "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+  "python": "3.14.5",
+  "sqlite": "3.50.4",
+  "locked_packages": 39,
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "coverage": "7.18.0",
+    "bandit": "1.9.4",
+    "ruff": "0.17.6"
+  },
+  "test_module_sha256": {
+    "tests/api/test_application_withdraw.py": "1f98881fd5da7aa901c4224fbc3b54b5a67742750107449a1a940b1ecc80924d",
+    "tests/api/test_candidate_status.py": "634a898f12b47c9bc69f17dcbbb197b5d0cdb01ce2061383e790c392e3f0c5e4",
+    "tests/api/test_candidates.py": "6a9187d8f2054390368a5c71a8820d265c7fe6e16cf0def85d213ab16b3fafc7",
+    "tests/api/test_internships.py": "e3e1de9fb3f2e4a1da82bbd25c1df109f57bc9dbd10b2573a08f0bc0ea737f6c",
+    "tests/api/test_profile.py": "acac1becb28b39e02eae7be9ed35c9c9b6157d75aa0c10a73f1eea24c4977482"
+  },
+  "inherited_source_and_ast_preserved": true,
+  "runs": [
+    {
+      "name": "targeted-collect",
+      "command": [
+        "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "--collect-only",
+        "-q",
+        "tests/api/test_application_withdraw.py::test_terminal_application_has_no_delete_operation",
+        "tests/api/test_candidate_status.py::test_second_accept_preserves_places_and_live_candidate_projection",
+        "tests/api/test_candidates.py::test_candidate_list_is_empty_when_only_drafts_exist",
+        "tests/api/test_internships.py::test_places_rejects_remaining_strict_invalid_values",
+        "tests/api/test_internships.py::test_incomplete_draft_send_rejects_missing_places_or_stack",
+        "tests/api/test_profile.py::test_profile_lists_keep_first_seen_values_and_order"
+      ],
+      "started_utc": "2026-12-11T22:34:17.037220+00:00",
+      "external_seconds": 1.8932693999959156,
+      "pytest_seconds": 1.0,
+      "exit_code": 0,
+      "collected": 8,
+      "summary": "8 tests collected in 1.00s",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "error": 0,
+      "warning": 0
+    },
+    {
+      "name": "targeted",
+      "command": [
+        "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/api/test_application_withdraw.py::test_terminal_application_has_no_delete_operation",
+        "tests/api/test_candidate_status.py::test_second_accept_preserves_places_and_live_candidate_projection",
+        "tests/api/test_candidates.py::test_candidate_list_is_empty_when_only_drafts_exist",
+        "tests/api/test_internships.py::test_places_rejects_remaining_strict_invalid_values",
+        "tests/api/test_internships.py::test_incomplete_draft_send_rejects_missing_places_or_stack",
+        "tests/api/test_profile.py::test_profile_lists_keep_first_seen_values_and_order"
+      ],
+      "started_utc": "2026-12-11T22:34:18.945697+00:00",
+      "external_seconds": 7.021603200002573,
+      "pytest_seconds": 5.83,
+      "exit_code": 0,
+      "collected": 8,
+      "summary": "8 passed, 1 warning in 5.83s",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "error": 0,
+      "warning": 1
+    },
+    {
+      "name": "full-collect",
+      "command": [
+        "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "--collect-only",
+        "-q"
+      ],
+      "started_utc": "2026-12-11T22:34:25.984203+00:00",
+      "external_seconds": 2.41375349998998,
+      "pytest_seconds": 1.32,
+      "exit_code": 0,
+      "collected": 349,
+      "summary": "349 tests collected in 1.32s",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "error": 0,
+      "warning": 0
+    }
+  ],
+  "targeted_node_ids": [
+    "tests/api/test_application_withdraw.py::test_terminal_application_has_no_delete_operation",
+    "tests/api/test_candidate_status.py::test_second_accept_preserves_places_and_live_candidate_projection",
+    "tests/api/test_candidates.py::test_candidate_list_is_empty_when_only_drafts_exist",
+    "tests/api/test_internships.py::test_places_rejects_remaining_strict_invalid_values[negative]",
+    "tests/api/test_internships.py::test_places_rejects_remaining_strict_invalid_values[numeric-string]",
+    "tests/api/test_internships.py::test_incomplete_draft_send_rejects_missing_places_or_stack[missing-places]",
+    "tests/api/test_internships.py::test_incomplete_draft_send_rejects_missing_places_or_stack[empty-stack]",
+    "tests/api/test_profile.py::test_profile_lists_keep_first_seen_values_and_order"
+  ],
+  "collection_comparison": {
+    "inherited": 341,
+    "new": 8,
+    "total": 349,
+    "relative_order_preserved": true,
+    "duplicates": 0
+  }
+}

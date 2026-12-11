@@ -258,3 +258,54 @@ def test_candidate_command_openapi_matches_contract(application_app):
         "$ref": "#/components/schemas/CandidateRepresentation",
     }
     assert set(document["components"]["schemas"]["CandidateRepresentation"]["properties"]) == FIELDS
+
+
+def test_second_accept_preserves_places_and_live_candidate_projection(application_app):
+    client, path, company, first, _ = application_app
+    second = register(client, "second-candidate@example.org", "Student")
+    identifier = internship(client, path, company, places=1)
+    references = []
+    for student in (first, second):
+        created = apply(client, student, identifier, "Submitted")
+        assert created.status_code == 201
+        reference = created.json()["application_reference"]
+        references.append(reference)
+        url = PATH.format(internship_id=identifier, reference=reference)
+        for previous, target in (
+            ("Submitted", "Under Review"),
+            ("Under Review", "Interview"),
+            ("Interview", "Accepted"),
+        ):
+            result = _command(client, company, url, previous, target)
+            assert result.status_code == 200
+            assert result.json()["application_status"] == target
+
+    with read_transaction(path) as connection:
+        practice = connection.execute(
+            "SELECT status, places FROM internship WHERE id = ?", (identifier,),
+        ).fetchone()
+        assert tuple(practice) == ("Published", 1)
+        applications = connection.execute(
+            "SELECT reference, status FROM application WHERE internship_id = ? ORDER BY id",
+            (identifier,),
+        )
+        assert [tuple(row) for row in applications] == [(ref, "Accepted") for ref in references]
+
+    profile = {
+        "full_name": "Updated Candidate", "academic_group": "Private Group",
+        "contact_email": "updated-contact@example.org", "phone_number": "+380501234567",
+        "skills": ["SQLite"], "interests": ["Testing"],
+    }
+    updated = client.patch("/api/v1/students/me/profile", headers=second, json=profile)
+    assert updated.status_code == 200
+    response = client.get(f"/api/v1/companies/me/internships/{identifier}/candidates", headers=company)
+    assert response.status_code == 200
+    body = response.json()
+    assert body["withdrawn_history"] == []
+    assert [row["application_reference"] for row in body["candidates"]] == references
+    assert all(set(row) == FIELDS for row in body["candidates"])
+    assert body["candidates"][1] == {
+        "application_reference": references[1], "application_status": "Accepted",
+        "full_name": "Updated Candidate", "contact_email": "updated-contact@example.org",
+        "phone_number": "+380501234567", "skills": ["SQLite"], "interests": ["Testing"],
+    }

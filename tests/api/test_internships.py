@@ -334,3 +334,48 @@ def test_incomplete_draft_can_be_corrected_after_rejected_send(management):
     assert transition["new_status"] == "Pending Review"
     assert transition["initiator_role"] == "Company Representative"
     assert transition["changed_at"] == sent_at
+
+
+@pytest.mark.parametrize("places", [-1, "2"], ids=["negative", "numeric-string"])
+def test_places_rejects_remaining_strict_invalid_values(management, places):
+    client, path, _ = management
+    headers = register(client)
+    draft = create(client, headers, FULL)
+    detail = f"{URL}/{draft['internship_id']}"
+    before = stored(path)
+    for method, url in (("POST", URL), ("PATCH", detail)):
+        response = client.request(method, url, headers=headers, json={"places": places})
+        assert response.status_code == 422
+        assert response.json()["code"] == "VALIDATION_ERROR"
+        assert stored(path) == before
+
+
+@pytest.mark.parametrize(("field", "value"), [("places", None), ("technology_stack", [])],
+                         ids=["missing-places", "empty-stack"])
+def test_incomplete_draft_send_rejects_missing_places_or_stack(management, field, value):
+    client, path, wall = management
+    headers = register(client)
+    draft = create(client, headers, FULL)
+    detail = f"{URL}/{draft['internship_id']}"
+    _, initial_history = stored(path)
+
+    cleared = client.patch(detail, headers=headers, json={field: value})
+    assert cleared.status_code == 200
+    assert cleared.json()["status"] == "Draft"
+    assert {key: cleared.json()[key] for key in FULL} == FULL | {field: value}
+    before = stored(path)
+    assert before[1] == initial_history
+    with read_transaction(path) as connection:
+        assert connection.execute("SELECT review_revision FROM internship").fetchone()[0] == 0
+
+    wall[0] += timedelta(seconds=1)
+    rejected = client.post(
+        f"{detail}/commands", headers=headers,
+        json={"action": "send_for_review", "expected_status": "Draft"},
+    )
+    assert rejected.status_code == 409
+    assert rejected.json()["code"] == "INCOMPLETE_DRAFT"
+    assert [issue["field"] for issue in rejected.json()["field_errors"]] == [field]
+    after = client.get(detail, headers=headers)
+    assert after.status_code == 200 and after.json() == cleared.json()
+    assert stored(path) == before

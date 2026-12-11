@@ -117,3 +117,30 @@ def test_withdraw_requires_owned_application_and_current_state(draft):
     stale = client.post(url, headers=student, json=payload | {"expected_status": "Interview"})
     assert stale.status_code == 409 and stale.json()["code"] == "STALE_STATE"
     assert stored(path) == before
+
+
+def test_terminal_application_has_no_delete_operation(draft):
+    client, path, _, student, _, _, command_url = draft
+    _submit(draft)
+    withdrawn = client.post(command_url, headers=student, json={
+        "expected_status": "Submitted", "target_status": "Withdrawn",
+    })
+    assert withdrawn.status_code == 200
+    detail_url = command_url.removesuffix("/status-commands")
+    before = client.get(detail_url, headers=student)
+    assert before.status_code == 200
+    assert before.json()["application_status"] == "Withdrawn"
+    snapshot = stored(path)
+
+    schema = client.get("/openapi.json")
+    assert schema.status_code == 200
+    methods = schema.json()["paths"]["/api/v1/students/me/applications/{reference}"]
+    assert "get" in methods and "delete" not in methods
+
+    rejected = client.delete(detail_url, headers=student)
+    assert rejected.status_code == 405
+    assert rejected.json() == {"code": "METHOD_NOT_ALLOWED", "message": "Метод недоступний"}
+    assert "GET" in {method.strip() for method in rejected.headers["allow"].split(",")}
+    after = client.get(detail_url, headers=student)
+    assert after.status_code == 200 and after.json() == before.json()
+    assert stored(path) == snapshot
