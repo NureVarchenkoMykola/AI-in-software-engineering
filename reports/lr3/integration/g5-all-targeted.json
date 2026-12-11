@@ -1,0 +1,39 @@
+{
+  "command": [
+    "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-vv",
+    "tests/api/test_moderation.py::test_allowed_actions_follow_internship_lifecycle",
+    "tests/api/test_moderation.py::test_stale_approve_preserves_current_pending_review",
+    "tests/api/test_internships.py::test_incomplete_draft_can_be_corrected_after_rejected_send",
+    "tests/api/test_applications.py::test_rejected_profile_patch_does_not_prevent_application_draft_creation",
+    "tests/api/test_internships.py::test_calendar_leap_day_create_and_patch",
+    "tests/api/test_moderation.py::test_send_for_review_after_deadline_succeeds"
+  ],
+  "interpreter": "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+  "started_utc": "2026-12-11T22:19:59.941018+00:00",
+  "head": "cb0046db6f17daa05e30805300c7d31eeb153666",
+  "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+  "tests_tree": "7400e2646d911404912fe10c1004a7a59a111f93",
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "coverage": "7.18.0",
+    "bandit": "1.9.4",
+    "ruff": "0.17.6",
+    "python": "3.14.5",
+    "sqlite": "3.50.4"
+  },
+  "wall_seconds": 6.8114810999977635,
+  "pytest_seconds": 5.73,
+  "exit_code": 0,
+  "collected": 7,
+  "summary": "======================== 7 passed, 1 warning in 5.73s =========================",
+  "passed": 7,
+  "warning": 1,
+  "failed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "warnings": 1
+}

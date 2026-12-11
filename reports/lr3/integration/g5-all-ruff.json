@@ -1,0 +1,31 @@
+{
+  "command": [
+    "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+    "-m",
+    "ruff",
+    "check",
+    "app",
+    "tests",
+    "--select",
+    "E4,E7,E9,F,I"
+  ],
+  "interpreter": "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+  "started_utc": "2026-12-11T22:23:06.495046+00:00",
+  "head": "cb0046db6f17daa05e30805300c7d31eeb153666",
+  "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+  "tests_tree": "7400e2646d911404912fe10c1004a7a59a111f93",
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "coverage": "7.18.0",
+    "bandit": "1.9.4",
+    "ruff": "0.17.6",
+    "python": "3.14.5",
+    "sqlite": "3.50.4"
+  },
+  "wall_seconds": 0.3007171999925049,
+  "pytest_seconds": null,
+  "exit_code": 0,
+  "collected": null,
+  "summary": "All checks passed!"
+}

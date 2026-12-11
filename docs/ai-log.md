@@ -712,3 +712,7 @@ HEAD e87d7e6caa1b39f4751fd9d3307f2324110cd5fe збігається з локал
 ## LR3-HUM-01-XR · Особисте пояснення HUM-03
 
 11.12.2026 зафіксовано шість переданих відповідей Давида після ознайомлення з кодом Олександра та попереднього AI-розбору. Git blob тесту збігся з інтегрованою версією. AI прийняв зміст і окремо уточнив межі знімків SQLite, незмінного ID та валідації для Send. CROSS-EXPLANATION RECORDED, AI CONTENT REVIEW ACCEPTED. G5 OPEN. [Доказ](evidence/team/david-lr3-hum03-cross-explanation.md)
+
+## LR3-INT-09-R9 · Контрольована інтеграція HUM-05
+
+Після приймання аудиту R8 координатор погодив локальний merge. Codex зберіг погоджені оракули, вирішив один конфлікт у test_internships.py, перевірив текст і AST та створив один merge-коміт cb0046db6f17daa05e30805300c7d31eeb153666. Collection 338, targeted 7/7 PASS, регресія 338/338 PASS (170.89 с, 1 warning), Ruff PASS. Усі exit codes 0. SHA-256 нових доказів 11/11. Batch A відокремлено. Особисте приймання Глібом та командне рев’ю очікуються. G5/G6 OPEN, T1 NOT FROZEN. [Звіт](lr3-team-integration.md)

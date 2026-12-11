@@ -58,3 +58,22 @@ HUM-05 — NOT COMPLETED. G5 OPEN. Остаточний T1 — NOT FROZEN. Пі�
 ### Оновлення після R5 · 11.12.2026
 
 Давид → HUM-03 — **CROSS-EXPLANATION RECORDED, AI CONTENT REVIEW ACCEPTED**. Шість особистих відповідей збережено дослівно, AI feedback наведено окремо. Інші статуси взаємних пояснень і незалежного рев’ю збережено. G5 OPEN. [Доказ](evidence/team/david-lr3-hum03-cross-explanation.md)
+
+## LR3-INT-09-R9 · Локальна інтеграція HUM-05
+
+Координатор прийняв аудит LR3-INT-09-R8 і погодив контрольовану інтеграцію. На lab03/g5-integration створено один merge-коміт cb0046db6f17daa05e30805300c7d31eeb153666 з батьками d49e9615346cf9f54586883d7f3027cf360a7fe5 і 9d0200257a8d3bb590a63cc19cb7e40a298511fe. Дерево застосунку 593c7eb31d8de32b0cc14677112a3d8814f166cb, дерево тестів 7400e2646d911404912fe10c1004a7a59a111f93. Усі п’ять персональних SHA є предками. Batch A залишається в lab03/g6-coverage на 09cf86280f13314bfb979a2b6f8b3071cca3799c.
+
+У єдиному конфлікті test_internships.py збережено повний G5-модуль і точний декорований блок test_calendar_leap_day_create_and_patch. Автоматично об’єднаний test_moderation.py містить test_send_for_review_after_deadline_succeeds поряд із незмінними HUM-01 і HUM-02. Побайтна та AST-звірки підтвердили збереження успадкованих декларацій і погоджених доповнень. Персональні докази збігаються з вихідними Git blobs. [Звіт Гліба](evidence/team/hlib-lr3-hum05.md)
+
+| Перевірка | Результат | Час інструмента | Зовнішній час | Exit |
+|---|---|---:|---:|---:|
+| Збір | 338 унікальних node IDs | 2.09 с | 3.461 с | 0 |
+| Targeted HUM-01–05 | 7 passed, 1 warning | 5.73 с | 6.811 с | 0 |
+| Повна регресія | 338 passed, 0 failed/errors/skipped, 1 warning | 170.89 с | 179.713 с | 0 |
+| Ruff E4,E7,E9,F,I | All checks passed! | — | 0.301 с | 0 |
+
+Повний collection зберіг відносний порядок усіх 335 успадкованих ID та додав рівно три HUM-05: leap-day-accepted, non-leap-day-rejected і test_send_for_review_after_deadline_succeeds. Batch A відсутній у дельті. Середовище .venv-lr3: Python 3.14.5, SQLite 3.50.4, pytest 9.2.0, pytest-cov 7.1.0, coverage 7.18.0, Bandit 1.9.4, Ruff 0.17.6 та всі 39 locked dependencies. pip check PASS. Персональні прогони Гліба використовували Python 3.14.10, SQLite 3.54.1 і pytest 9.2.0. [Збір](../reports/lr3/integration/g5-all-collect.log) · [Цільовий прогін](../reports/lr3/integration/g5-all-targeted.log) · [Регресія](../reports/lr3/integration/g5-all-regression.log) · [Ruff](../reports/lr3/integration/g5-all-ruff.log) · [Середовище](../reports/lr3/integration/g5-all-environment.json) · [SHA-256](../reports/lr3/integration/g5-all-sha256.txt)
+
+HUM-05 покриває календарну частину AC-07.7/TR-0050. Для places/stack залишається P05. Видимість expired Published підтверджено успадкованими тестами. Особисте приймання реалізованого коду Глібом — PENDING.
+
+Давид → HUM-03: RECORDED. Микола → HUM-01: зміст прийнято, походження формулювань уточнюється. Олександр → HUM-04 і Марко → HUM-05: PENDING. Гліб → HUM-02: письмовий матеріал опубліковано, AI CONTENT REVIEW ACCEPTED, особисте підтвердження PENDING. Незалежне командне рев’ю Миколою очікується після інтеграції п’яти внесків. G5/G6 OPEN, T1 NOT FROZEN.
