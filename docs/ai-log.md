@@ -733,3 +733,7 @@ The coordinator accepted all six Batch B functions. Codex reconciled 22 original
 ### LR3-FAST-01 — P11 / TR-0147
 
 Codex added the isolated display-case and list-order scenarios under D-77 using the existing tmp_path fixture and aligned clocks. Targeted pytest: 2 passed, 1 warning in 3.19 s, exit 0. Evidence in reports/lr3/ac-completion/p11/. Production unchanged.
+
+## LR3-INT-09-R9 · Контрольована інтеграція HUM-05
+
+Після приймання аудиту R8 координатор погодив локальний merge. Codex зберіг погоджені оракули, вирішив один конфлікт у test_internships.py, перевірив текст і AST та створив один merge-коміт cb0046db6f17daa05e30805300c7d31eeb153666. Collection 338, targeted 7/7 PASS, регресія 338/338 PASS (170.89 с, 1 warning), Ruff PASS. Усі exit codes 0. SHA-256 нових доказів 11/11. Batch A відокремлено. Особисте приймання Глібом та командне рев’ю очікуються. G5/G6 OPEN, T1 NOT FROZEN. [Звіт](lr3-team-integration.md)
