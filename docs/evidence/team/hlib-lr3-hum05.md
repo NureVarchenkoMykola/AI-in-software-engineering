@@ -86,3 +86,10 @@ python -m pytest -q tests/api/test_internships.py tests/api/test_moderation.py t
 - Користувач окремо доручив створити commit із цими тестами та звітом і опублікувати `lab03/hlib-tests` на GitHub. PR не створювався; результат публікації фіксується в чаті після виконання.
 - Глібу слід особисто переглянути код і результати та пояснити різницю Send Internship / Submit Application.
 - Особисте пояснення HUM-02 Миколи після публікації його внеску: **PENDING**, не виконане агентом і не заявлене як виконане.
+
+
+## Повторна перевірка після узгодження PR #5
+
+2026-12-11: до `lab03/hlib-tests` інтегровано `lab03/integration` на commit `1b597fbe18697f2c35bbac66324077cccd68d178`. Конфлікт у кінці `tests/api/test_moderation.py` усунуто збереженням обох незалежних додавань: `test_send_for_review_after_deadline_succeeds` (HUM-05) і `test_allowed_actions_follow_internship_lifecycle` (HUM-01). AST-порівняння підтвердило незмінність усіх функцій обох батьківських версій; маркерів конфлікту немає.
+
+Повторено наведену вище команду семи пов'язаних API-модулів: **PASS — 88 passed, 1 warning in 43.43s**, exit 0. Додатковий case — інтегрований HUM-01. Попередження те саме StarletteDeprecationWarning. `git diff --cached --check` пройдено. Production code та fixtures не змінено; Bandit/Ruff і повний suite не запускалися. PR #5 залишається призначеним для людського рев'ю, не автоматичного merge.

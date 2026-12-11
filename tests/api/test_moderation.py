@@ -384,3 +384,64 @@ def test_send_for_review_after_deadline_succeeds(review_app):
     queue = client.get(MODERATION, headers=moderator)
     assert queue.status_code == 200
     assert [item["internship_id"] for item in queue.json()] == [identifier]
+
+
+def test_allowed_actions_follow_internship_lifecycle(review_app):
+    client, _, company, moderator, _, _ = review_app
+    identifier = create(client, company, {})
+    owner_url = f"{COMPANY}/{identifier}"
+    review_url = f"{MODERATION}/{identifier}"
+
+    def check_owner(checkpoint, status, expected_actions):
+        response = client.get(owner_url, headers=company)
+        assert response.status_code == 200, checkpoint
+        body = response.json()
+        assert body["status"] == status, checkpoint
+        assert body["internship_id"] == identifier, checkpoint
+        actions = body.get("allowed_actions")
+        assert isinstance(actions, list), checkpoint
+        assert all(isinstance(action, str) for action in actions), checkpoint
+        assert len(actions) == len(set(actions)), checkpoint
+        assert set(actions) == expected_actions, f"{checkpoint}: {actions!r}"
+
+    check_owner("incomplete draft", "Draft", {"edit", "applications"})
+
+    assert client.patch(owner_url, headers=company, json=FULL).status_code == 200
+    check_owner("complete draft", "Draft", {"edit", "send_for_review", "applications"})
+
+    assert company_command(client, company, identifier, expected="Draft").status_code == 200
+    check_owner("first review", "Pending Review", {"applications"})
+    first_review = client.get(review_url, headers=moderator)
+    assert first_review.status_code == 200
+    first_view = first_review.json()
+    assert first_view["internship_id"] == identifier
+    first_revision = first_view["review_revision"]
+    assert type(first_revision) is int and first_revision == 1
+    assert "allowed_actions" not in first_view
+    forbidden = client.get(owner_url, headers=moderator)
+    assert forbidden.status_code == 403
+    assert forbidden.json()["code"] == "ROLE_FORBIDDEN"
+
+    rejected = moderate(
+        client, moderator, identifier, first_revision, "reject", comment="Add more places"
+    )
+    assert rejected.status_code == 200
+    check_owner("rejected without corrections", "Rejected", {"edit", "applications"})
+
+    assert client.patch(owner_url, headers=company, json={"places": 3}).status_code == 200
+    check_owner("rejected with corrections", "Rejected", {"edit", "send_for_review", "applications"})
+
+    assert company_command(client, company, identifier, expected="Rejected").status_code == 200
+    check_owner("second review", "Pending Review", {"applications"})
+    second_review = client.get(review_url, headers=moderator)
+    assert second_review.status_code == 200
+    second_revision = second_review.json()["review_revision"]
+    assert type(second_revision) is int and second_revision == first_revision + 1
+
+    assert moderate(client, moderator, identifier, second_revision).status_code == 200
+    check_owner("published", "Published", {"close", "applications"})
+
+    assert company_command(
+        client, company, identifier, action="close", expected="Published"
+    ).status_code == 200
+    check_owner("closed", "Closed", {"applications"})
