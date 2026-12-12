@@ -2,7 +2,7 @@
 
 LR3-FAST-02-FINAL · Student Internship Manager · 2026-12-12
 
-Execute only after human approval of the T1 freeze. G5/G6 remain OPEN and T1 is NOT FROZEN at publication. The matrix is NOT MEASURED. Do not merge mutation or fix branches into any application branch. Keep each experiment independent. [Approved experiment plan](lr3-experiment-plan.md) · [Candidate evidence](../reports/lr3/t1-candidate/run-metadata.json)
+The coordinator approved the T1 freeze in LR3-FAST-04. G5 and G6 are CLOSED — ACCEPTED. Use the commit referenced by annotated tag lab03-t1-frozen as the approved T1 SHA. Mutation experiments are authorized. The matrix is NOT MEASURED. Do not merge mutation or fix branches into any application branch. Keep each experiment independent. [Approved experiment plan](lr3-experiment-plan.md) · [Candidate evidence](../reports/lr3/t1-candidate/run-metadata.json)
 
 | Reference | SHA |
 | --- | --- |
