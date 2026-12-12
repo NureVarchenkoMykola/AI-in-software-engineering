@@ -1,0 +1,9 @@
+{
+  "report_hashes": "PASS",
+  "snippet_matches_exact_r0": "PASS",
+  "literal_column_list_and_scoped_references": "PASS",
+  "parameter_binding_in_memory_sqlite": "PASS",
+  "positive_controls_and_no_database_change": "PASS",
+  "assert_removed_in_optimized_compilation": "PASS"
+}
+Historical findings: 3; errors: 0. No application source changed or imported.

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "BND-01",
+    "source": "Bandit 1.9.4",
+    "code_sha": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "rule": "B608",
+    "location": "app/data/applications.py:54",
+    "severity": "MEDIUM",
+    "confidence": "MEDIUM",
+    "claim": "Possible SQL injection through string-based query construction in list_candidate_profiles",
+    "scanner_observation": "CONFIRMED: SQL f-string exists",
+    "status": "REFUTED",
+    "verification_method": "Exact R0 AST and repository-wide symbol references; positive lookup and parameter-binding controls in isolated in-memory SQLite",
+    "evidence": "r0-review.md#bnd-01; review_r0.py; r0-review-metadata.json; analysis.stdout.log; bandit-r0.json",
+    "explanation": "Only _CANDIDATE_FIELDS is interpolated; it is one fixed literal. internship_id remains a bound ? parameter. Query text is identical for ordinary and SQL-like input; SQL-like input returns no rows.",
+    "decision": "No code change or suppression. Scoped technical decision; human acceptance pending."
+  },
+  {
+    "id": "BND-02",
+    "source": "Bandit 1.9.4",
+    "code_sha": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "rule": "B608",
+    "location": "app/data/applications.py:65",
+    "severity": "MEDIUM",
+    "confidence": "MEDIUM",
+    "claim": "Possible SQL injection through string-based query construction in find_candidate",
+    "scanner_observation": "CONFIRMED: SQL f-string exists",
+    "status": "REFUTED",
+    "verification_method": "Exact R0 AST; constant column-list provenance; parameter tuple inspection and isolated SQLite controls for reference and internship scope",
+    "evidence": "r0-review.md#bnd-02; review_r0.py; r0-review-metadata.json; analysis.stdout.log; bandit-r0.json",
+    "explanation": "Both internship_id and reference are bound parameters. Quote/OR input remains literal data and returns None, with unchanged SQL text. A foreign internship/reference pair also returns None.",
+    "decision": "No code change or suppression. Scoped technical decision; human acceptance pending."
+  },
+  {
+    "id": "BND-03",
+    "source": "Bandit 1.9.4",
+    "code_sha": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "rule": "B101",
+    "location": "app/services/auth.py:151",
+    "severity": "LOW",
+    "confidence": "HIGH",
+    "claim": "Removing assert under optimized execution might remove a required signup security guard",
+    "scanner_observation": "CONFIRMED: assert exists; optimization removes its bytecode",
+    "status": "NOT VERIFIED",
+    "verification_method": "Static trace from discriminated API request to SignupService.signup, NOT NULL company schema, transaction rollback review; compile-only optimize=0/1 comparison",
+    "evidence": "r0-review.md#bnd-03; review_r0.py; r0-review-metadata.json; analysis.stdout.log; bandit-r0.json",
+    "explanation": "API requires validated non-null company_name before service call; SQLite company.name is NOT NULL; assert is not the sole public input guard. Full supported-runtime HTTP behavior under -O and direct service misuse were not exercised. No bypass or persisted invalid account demonstrated.",
+    "decision": "Keep defect NOT VERIFIED. Future separately authorized optimized-runtime check; do not fix or suppress now."
+  }
+]
