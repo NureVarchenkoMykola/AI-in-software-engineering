@@ -40,7 +40,15 @@ class ProfileService:
                 student_id, now = self._student_session(connection, digest)
                 current = load_profile(connection, student_id)
                 result = replace(current, **changes)
-                if not result.full_name or not result.academic_group:
+                incomplete = not result.full_name or not result.academic_group
+                initial_phone_only = (
+                    changes.keys() == {"phone_number"}
+                    and current.full_name is None
+                    and current.academic_group is None
+                    and current.phone_number is None
+                    and result.phone_number is not None
+                )
+                if incomplete and not initial_phone_only:
                     raise ProfileIncomplete
                 if result == current:
                     return current
@@ -52,6 +60,8 @@ class ProfileService:
                 except Error:
                     outcome_unknown = not connection.in_transaction
                     raise
+            if incomplete:
+                raise ProfileIncomplete
         except Error as error:
             if commit_started and (outcome_unknown or getattr(error, "__notes__", ())):
                 raise CommitOutcomeUnknown from error
