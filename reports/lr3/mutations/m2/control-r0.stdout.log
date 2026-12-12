@@ -1,0 +1,17 @@
+{
+  "mode": "r0",
+  "health_http": 200,
+  "patch_http": 422,
+  "patch_code": "PROFILE_INCOMPLETE",
+  "api_phone_before": null,
+  "api_phone_after": null,
+  "sqlite_phone_before": null,
+  "sqlite_phone_after": null,
+  "updated_at_before": "2026-12-04T00:00:00.000000Z",
+  "updated_at_after": "2026-12-04T00:00:00.000000Z",
+  "controlled_write_time": "2026-12-04T00:00:01.000000Z",
+  "api_equal": true,
+  "sqlite_row_equal": true,
+  "sqlite_changed_fields": [],
+  "journal_mode": "delete"
+}

@@ -1,0 +1,201 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/work/hum03/.venv-lr3/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/work/lr3-m2/mutation-t1
+configfile: pyproject.toml
+plugins: cov-7.1.0, anyio-4.16.0
+collecting ... collected 3 items
+
+tests/api/test_profile.py::test_initial_profile_patch_omission_and_clear PASSED [ 33%]
+tests/api/test_profile.py::test_rejected_phone_only_patch_preserves_initial_profile FAILED [ 66%]
+tests/api/test_applications.py::test_rejected_profile_patch_does_not_prevent_application_draft_creation FAILED [100%]
+
+=================================== FAILURES ===================================
+___________ test_rejected_phone_only_patch_preserves_initial_profile ___________
+
+profile_app = (<starlette.testclient.TestClient object at 0x7f0b2c4a0910>, PosixPath('/tmp/pytest-of-agent/pytest-9/test_rejected_ph...), [datetime.datetime(2026, 12, 4, 0, 0, 1, tzinfo=datetime.timezone.utc)], <app.clock.Clock object at 0x7f0b2d90dbd0>)
+
+    def test_rejected_phone_only_patch_preserves_initial_profile(profile_app):
+        client, path, wall, _ = profile_app
+        headers = register(client)
+    
+        before = client.get(PROFILE, headers=headers)
+        assert before.status_code == 200
+        initial_profile = before.json()
+        assert initial_profile["full_name"] is None
+        assert initial_profile["academic_group"] is None
+        assert initial_profile["phone_number"] is None
+    
+        profile_rows = "SELECT * FROM student_profile ORDER BY student_id"
+        with read_transaction(path) as connection:
+            before_rows = [dict(row) for row in connection.execute(profile_rows)]
+        assert len(before_rows) == 1
+    
+        wall[0] += timedelta(seconds=1)
+        rejected = client.patch(
+            PROFILE,
+            headers=headers,
+            json={"phone_number": "+380501234567"},
+        )
+    
+        assert rejected.status_code == 422
+        assert rejected.json()["code"] == "PROFILE_INCOMPLETE"
+    
+        after = client.get(PROFILE, headers=headers)
+        assert after.status_code == 200
+>       assert after.json() == initial_profile
+E       AssertionError: assert {'full_name': None, 'academic_group': None, 'contact_email': None, 'phone_number': '+380501234567', 'skills': [], 'interests': []} == {'full_name': None, 'academic_group': None, 'contact_email': None, 'phone_number': None, 'skills': [], 'interests': []}
+E         
+E         Common items:
+E         {'academic_group': None,
+E          'contact_email': None,
+E          'full_name': None,
+E          'interests': [],
+E          'skills': []}
+E         Differing items:
+E         {'phone_number': '+380501234567'} != {'phone_number': None}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E               'full_name': None,
+E               'academic_group': None,
+E               'contact_email': None,
+E         -     'phone_number': None,
+E         +     'phone_number': '+380501234567',
+E               'skills': [],
+E               'interests': [],
+E           }
+
+tests/api/test_profile.py:217: AssertionError
+___ test_rejected_profile_patch_does_not_prevent_application_draft_creation ____
+
+application_app = (<starlette.testclient.TestClient object at 0x7f0b2c31ec10>, PosixPath('/tmp/pytest-of-agent/pytest-9/test_rejected_pr...eV2KZcE3HQ_gDEcraA2Okw0nK7fg_RBXU0'}, [datetime.datetime(2026, 6, 30, 21, 0, 0, 999999, tzinfo=datetime.timezone.utc)])
+
+    def test_rejected_profile_patch_does_not_prevent_application_draft_creation(
+        application_app,
+    ):
+        client, path, company, student, wall = application_app
+        identifier = internship(
+            client, path, company, deadline="2026-07-02"
+        )
+        profile_url = "/api/v1/students/me/profile"
+        profile_query = "SELECT * FROM student_profile ORDER BY student_id"
+    
+        # Arrange: capture the initial incomplete profile and student identity.
+        initial = client.get(profile_url, headers=student)
+        assert initial.status_code == 200
+    
+        initial_profile = initial.json()
+        assert initial_profile == {
+            "full_name": None,
+            "academic_group": None,
+            "contact_email": None,
+            "phone_number": None,
+            "skills": [],
+            "interests": [],
+        }
+    
+        with read_transaction(path) as connection:
+            account = connection.execute(
+                "SELECT id FROM user_account WHERE email = ? AND role = ?",
+                ("student@example.org", "Student"),
+            ).fetchone()
+            assert account is not None
+            student_id = account["id"]
+    
+            before_profile = [
+                dict(row) for row in connection.execute(profile_query)
+            ]
+    
+        assert len(before_profile) == 1
+        assert before_profile[0]["student_id"] == student_id
+        assert stored(path) == ([], [])
+    
+        # Act 1: reject a valid phone-only PATCH on an incomplete profile.
+        wall[0] += timedelta(seconds=1)
+    
+        rejected = client.patch(
+            profile_url,
+            headers=student,
+            json={"phone_number": "+380501234567"},
+        )
+    
+        assert rejected.status_code == 422
+        assert rejected.json()["code"] == "PROFILE_INCOMPLETE"
+    
+        after_rejection = client.get(profile_url, headers=student)
+        assert after_rejection.status_code == 200
+>       assert after_rejection.json() == initial_profile
+E       AssertionError: assert {'full_name': None, 'academic_group': None, 'contact_email': None, 'phone_number': '+380501234567', 'skills': [], 'interests': []} == {'full_name': None, 'academic_group': None, 'contact_email': None, 'phone_number': None, 'skills': [], 'interests': []}
+E         
+E         Common items:
+E         {'academic_group': None,
+E          'contact_email': None,
+E          'full_name': None,
+E          'interests': [],
+E          'skills': []}
+E         Differing items:
+E         {'phone_number': '+380501234567'} != {'phone_number': None}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E               'full_name': None,
+E               'academic_group': None,
+E               'contact_email': None,
+E         -     'phone_number': None,
+E         +     'phone_number': '+380501234567',
+E               'skills': [],
+E               'interests': [],
+E           }
+
+tests/api/test_applications.py:337: AssertionError
+=============================== warnings summary ===============================
+../../hum03/.venv-lr3/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /workspace/work/hum03/.venv-lr3/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/api/test_profile.py::test_rejected_phone_only_patch_preserves_initial_profile - AssertionError: assert {'full_name': None, 'academic_group': None, 'contact_email': None, 'phone_number': '+380501234567', 'skills': [], 'interests': []} == {'full_name': None, 'academic_group': None, 'contact_email': None, 'phone_number': None, 'skills': [], 'interests': []}
+  
+  Common items:
+  {'academic_group': None,
+   'contact_email': None,
+   'full_name': None,
+   'interests': [],
+   'skills': []}
+  Differing items:
+  {'phone_number': '+380501234567'} != {'phone_number': None}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+        'full_name': None,
+        'academic_group': None,
+        'contact_email': None,
+  -     'phone_number': None,
+  +     'phone_number': '+380501234567',
+        'skills': [],
+        'interests': [],
+    }
+FAILED tests/api/test_applications.py::test_rejected_profile_patch_does_not_prevent_application_draft_creation - AssertionError: assert {'full_name': None, 'academic_group': None, 'contact_email': None, 'phone_number': '+380501234567', 'skills': [], 'interests': []} == {'full_name': None, 'academic_group': None, 'contact_email': None, 'phone_number': None, 'skills': [], 'interests': []}
+  
+  Common items:
+  {'academic_group': None,
+   'contact_email': None,
+   'full_name': None,
+   'interests': [],
+   'skills': []}
+  Differing items:
+  {'phone_number': '+380501234567'} != {'phone_number': None}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+        'full_name': None,
+        'academic_group': None,
+        'contact_email': None,
+  -     'phone_number': None,
+  +     'phone_number': '+380501234567',
+        'skills': [],
+        'interests': [],
+    }
+==================== 2 failed, 1 passed, 1 warning in 1.96s ====================

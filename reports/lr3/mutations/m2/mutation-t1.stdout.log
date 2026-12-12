@@ -1,0 +1,124 @@
+.........................................................F.............. [ 20%]
+........................................................................ [ 40%]
+........................................................................ [ 61%]
+........................................................................ [ 81%]
+................F.................................................       [100%]
+=================================== FAILURES ===================================
+___ test_rejected_profile_patch_does_not_prevent_application_draft_creation ____
+
+application_app = (<starlette.testclient.TestClient object at 0x7ff5e2ee4d10>, PosixPath('/tmp/pytest-of-agent/pytest-7/test_rejected_pr...6b50nB6nqidR-BJl3JDd5Ewq5q_OOQ8OQI'}, [datetime.datetime(2026, 6, 30, 21, 0, 0, 999999, tzinfo=datetime.timezone.utc)])
+
+    def test_rejected_profile_patch_does_not_prevent_application_draft_creation(
+        application_app,
+    ):
+        client, path, company, student, wall = application_app
+        identifier = internship(
+            client, path, company, deadline="2026-07-02"
+        )
+        profile_url = "/api/v1/students/me/profile"
+        profile_query = "SELECT * FROM student_profile ORDER BY student_id"
+    
+        # Arrange: capture the initial incomplete profile and student identity.
+        initial = client.get(profile_url, headers=student)
+        assert initial.status_code == 200
+    
+        initial_profile = initial.json()
+        assert initial_profile == {
+            "full_name": None,
+            "academic_group": None,
+            "contact_email": None,
+            "phone_number": None,
+            "skills": [],
+            "interests": [],
+        }
+    
+        with read_transaction(path) as connection:
+            account = connection.execute(
+                "SELECT id FROM user_account WHERE email = ? AND role = ?",
+                ("student@example.org", "Student"),
+            ).fetchone()
+            assert account is not None
+            student_id = account["id"]
+    
+            before_profile = [
+                dict(row) for row in connection.execute(profile_query)
+            ]
+    
+        assert len(before_profile) == 1
+        assert before_profile[0]["student_id"] == student_id
+        assert stored(path) == ([], [])
+    
+        # Act 1: reject a valid phone-only PATCH on an incomplete profile.
+        wall[0] += timedelta(seconds=1)
+    
+        rejected = client.patch(
+            profile_url,
+            headers=student,
+            json={"phone_number": "+380501234567"},
+        )
+    
+        assert rejected.status_code == 422
+        assert rejected.json()["code"] == "PROFILE_INCOMPLETE"
+    
+        after_rejection = client.get(profile_url, headers=student)
+        assert after_rejection.status_code == 200
+>       assert after_rejection.json() == initial_profile
+E       AssertionError: assert {'full_name':...1234567', ...} == {'full_name':...r': None, ...}
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing items:
+E         {'phone_number': '+380501234567'} != {'phone_number': None}
+E         Use -v to get more diff
+
+tests/api/test_applications.py:337: AssertionError
+___________ test_rejected_phone_only_patch_preserves_initial_profile ___________
+
+profile_app = (<starlette.testclient.TestClient object at 0x7ff5d189c490>, PosixPath('/tmp/pytest-of-agent/pytest-7/test_rejected_ph...), [datetime.datetime(2026, 12, 4, 0, 0, 1, tzinfo=datetime.timezone.utc)], <app.clock.Clock object at 0x7ff5d2faa990>)
+
+    def test_rejected_phone_only_patch_preserves_initial_profile(profile_app):
+        client, path, wall, _ = profile_app
+        headers = register(client)
+    
+        before = client.get(PROFILE, headers=headers)
+        assert before.status_code == 200
+        initial_profile = before.json()
+        assert initial_profile["full_name"] is None
+        assert initial_profile["academic_group"] is None
+        assert initial_profile["phone_number"] is None
+    
+        profile_rows = "SELECT * FROM student_profile ORDER BY student_id"
+        with read_transaction(path) as connection:
+            before_rows = [dict(row) for row in connection.execute(profile_rows)]
+        assert len(before_rows) == 1
+    
+        wall[0] += timedelta(seconds=1)
+        rejected = client.patch(
+            PROFILE,
+            headers=headers,
+            json={"phone_number": "+380501234567"},
+        )
+    
+        assert rejected.status_code == 422
+        assert rejected.json()["code"] == "PROFILE_INCOMPLETE"
+    
+        after = client.get(PROFILE, headers=headers)
+        assert after.status_code == 200
+>       assert after.json() == initial_profile
+E       AssertionError: assert {'full_name':...1234567', ...} == {'full_name':...r': None, ...}
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing items:
+E         {'phone_number': '+380501234567'} != {'phone_number': None}
+E         Use -v to get more diff
+
+tests/api/test_profile.py:217: AssertionError
+=============================== warnings summary ===============================
+../../hum03/.venv-lr3/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /workspace/work/hum03/.venv-lr3/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/api/test_applications.py::test_rejected_profile_patch_does_not_prevent_application_draft_creation
+FAILED tests/api/test_profile.py::test_rejected_phone_only_patch_preserves_initial_profile
+2 failed, 352 passed, 1 warning in 142.25s (0:02:22)

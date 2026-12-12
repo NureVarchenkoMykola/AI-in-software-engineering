@@ -1,0 +1,19 @@
+{
+  "label": "mutation-collect",
+  "command": [
+    "/workspace/work/hum03/.venv-lr3/bin/python",
+    "-m",
+    "pytest",
+    "--collect-only",
+    "-q"
+  ],
+  "cwd": "/workspace/work/lr3-m2/mutation",
+  "profile_module_import": "/workspace/work/lr3-m2/mutation/app/services/profile.py",
+  "started_utc": "2026-12-12T19:56:20.845195+00:00",
+  "wall_seconds": 2.555,
+  "exit_code": 0,
+  "app_source": "e78ad111efa7b0da25943999c96e7a61795c6244",
+  "app_tree": "20ebfbd91bcc05b4c295092cea8b325dff7de89f",
+  "tests_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+  "tests_tree": "c7d728937eb8cb06abe3ffb03a7c692b6775c654"
+}
