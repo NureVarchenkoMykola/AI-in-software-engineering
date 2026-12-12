@@ -1,0 +1,74 @@
+{
+  "analysis_date": "2026-12-12",
+  "kind": "historical-report review; no Bandit rerun",
+  "r0_sha": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+  "r0_app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+  "documentation_sha": "5e8e18ac1d816c4aa94f0266d405e2dbdb0bed9f",
+  "historical_input_sha256": {
+    "bandit-r0.json": "7eca09294246baaffe26b94136030b3c936b3918223eb91d1d3e961e5d2b1fcd",
+    "bandit-r0.log": "1038e1a05b94f0962e4ef0e2604f392e2f7236b487d7b8d435694129e68b04bf",
+    "baseline-metadata.txt": "2df7a06ea3031c7ba867bc08761ca5fbaea1b522d2fac9e7a0c3afe39159527a",
+    "baseline-sha256.txt": "825ebbad91706e38f98c02087ffc18b1743dc1ccb00e884a65d06b729db9741d"
+  },
+  "instruction_sha256": "bad52ab3a4e430b70d88d345634fe2966caebebbb200e795ffc6a2ed0aec42d7",
+  "source_blob_ids": {
+    "app/data/applications.py": "ff130442c2f1a44e58df92c8a6d2ec8acc5b88fc",
+    "app/services/auth.py": "1133c5b02d0876c036c9e4f16f360bc78bc63ea4",
+    "app/api/auth.py": "566bf1e49c19aa39d32599d7bb4671c09629f6b5",
+    "app/data/accounts.py": "eb3b8ca0654d0c1cf3dca3495635c33d90241d93",
+    "app/data/db.py": "a13a43933ac17ebc20a2f23670979378cc68aa93",
+    "app/data/uow.py": "4970d1657e953457a868d42c849dcdf7d0b0849f"
+  },
+  "analysis_runtime": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "sqlite": "3.51.0",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "annotation_mode": "postponed for extracted lookups only"
+  },
+  "historical_scan": {
+    "bandit": "1.9.4",
+    "python": "3.14.5",
+    "sqlite": "3.50.4",
+    "exit_code": 1,
+    "generated_at": "2026-12-09T11:50:41Z",
+    "scan_errors": [],
+    "totals": {
+      "CONFIDENCE.HIGH": 1,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 1,
+      "SEVERITY.MEDIUM": 2,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 3240,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "controls": {
+    "report_hashes": "PASS",
+    "snippet_matches_exact_r0": "PASS",
+    "literal_column_list_and_scoped_references": "PASS",
+    "parameter_binding_in_memory_sqlite": "PASS",
+    "positive_controls_and_no_database_change": "PASS",
+    "assert_removed_in_optimized_compilation": "PASS"
+  },
+  "not_run": [
+    "Bandit",
+    "Ruff",
+    "pytest",
+    "HTTP signup",
+    "full app under -O",
+    "mutation qualification",
+    "M3 comparison",
+    "M3-fixed comparison"
+  ],
+  "analysis_command": "python3 -B review_r0.py",
+  "analysis_exit_code": 0,
+  "preparation_limitations": [
+    "Existing Python 3.14 virtualenv cannot initialize: base stdlib missing; no repair attempted.",
+    "Host Python 3.9 requires postponed annotations for extracted union annotations; no query body changes."
+  ]
+}

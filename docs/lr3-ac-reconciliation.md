@@ -12,10 +12,10 @@ E = SUFFICIENT EXISTING EVIDENCE; I = SUFFICIENT AFTER INTEGRATION; N = PENDING 
 | TR-0018 AC-03.2 | isolated exact direction | AI-03 + catalogue AND/reset | E |
 | TR-0025 AC-04.3 | Create precedence | P02 + deadline/state and reapply oracles | E |
 | TR-0038 AC-06.4 | terminal DELETE absence | P03 + terminal Withdraw guard | E |
-| TR-0042 AC-06.8 | persisted history/API split | test_details_project_connected_persisted_history_without_writes | N |
+| TR-0042 AC-06.8 | persisted history/API split | test_details_project_connected_persisted_history_without_writes | E |
 | TR-0047 AC-07.4 | same ID in catalogue after Approve | P04 | E |
 | TR-0048 AC-07.5 | same ID absent after Reject | P04 | E |
-| TR-0050 AC-07.7 | strict values and incomplete Send | P05 + HUM-03 + calendar/Send HUM-05 | I |
+| TR-0050 AC-07.7 | strict values and incomplete Send | P05 + HUM-03 + calendar/Send HUM-05 | E |
 | TR-0052 AC-07.9 | Closed workflow | close preservation, Submit order, Resume/Save, Withdraw and candidate commands | E |
 | TR-0053 AC-07.10 | actions by state | HUM-01 + company ownership | E |
 | TR-0056 AC-07.13 | optional/500/501 and owner projection | reject boundary, invalid commands and state projection | E |
@@ -31,10 +31,10 @@ E = SUFFICIENT EXISTING EVIDENCE; I = SUFFICIENT AFTER INTEGRATION; N = PENDING 
 
 TR-0269 has sufficient evidence: the inherited stale Reject case, HUM-02 stale Approve with snapshot and P10 safe envelope. AI-02 independently checks U+0027 round-trip. The published G5 evidence is pinned to 2e8d38c69455145dbaf601292fbe316cc3e880f1.
 
-## Proposed normative clarifications
+## Normative clarifications agreed by the team
 
-- TR-0042: SQLite history stores previous/new status, time and role. API-11 HistoryEvent exposes exactly new_status, changed_at and initiator_role. The existing combined SQLite/API test verifies both surfaces. The wording remains pending human agreement.
-- TR-0057: Moderator calls API-15/API-17 and receives 403. Valid Moderator Approve/Reject through API-21 returns 200. This action-cell clarification remains pending human agreement. The runtime evidence for both outcomes already exists.
+- TR-0042: SQLite history stores previous/new status, time and role. API-11 HistoryEvent exposes exactly new_status, changed_at and initiator_role. The existing combined SQLite/API test verifies both surfaces. The team agreed to the persisted/API split on 12 December 2026, as reported by the coordinator.
+- TR-0057: Moderator calls API-15/API-17 and receives 403. Valid Moderator Approve/Reject through API-21 returns 200. The team agreed to this action-cell clarification on 12 December 2026, as reported by the coordinator. The runtime evidence for both outcomes already exists.
 
 ## P11 execution
 
@@ -54,4 +54,4 @@ Tested merge commit: 3604d81dc7f8592c5eed0980060f048c119c9f20. App tree: 593c7eb
 
 The coverage run exited 0 in 174.34s wall time. All execution exit codes, exact commands and logs are in the [run evidence](../reports/lr3/t1-candidate/run-metadata.json); the [raw coverage JSON](../reports/lr3/coverage-t1-candidate.json) is bound to the execution metadata by SHA-256. Ruff E4,E7,E9,F,I passed. Runtime comparisons use the standard uninstrumented pytest runs; the observed times include host load. All five HUM contributions and P01–P11 are present. The isolated TR-0147 oracle and the HUM-05 calendar evidence are now available in the candidate.
 
-Updated technical disposition: 21 surfaces with sufficient candidate evidence and TR-0042 pending normative wording. The actor wording clarification for TR-0057 remains proposed; runtime evidence is sufficient. G5 human acceptance and remaining personal cross-explanations/confirmations are pending. G5/G6 OPEN, final T1 NOT FROZEN. Mutation score NOT MEASURED.
+Updated technical disposition: 22/22 original PARTIAL surfaces have sufficient technical evidence within the implemented API scope. TR-0042 and TR-0057 are AGREED by the team as reported by coordinator David Tavdgiridze. UI coverage is separate. G5 human acceptance and remaining personal cross-explanations/confirmations are pending. G5/G6 OPEN, final T1 NOT FROZEN. Mutation score NOT MEASURED.

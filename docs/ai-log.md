@@ -746,3 +746,9 @@ Codex integrated the pinned G5 SHA and kept both test additions and AI-log entri
 ### LR3-FAST-02-FINAL — Mutation execution instructions
 
 Published the M1–M3 execution protocol and independent security handoff in [lr3-mutation-execution.md](lr3-mutation-execution.md). It records local interpreter and SQLite differences, equivalent baseline reuse, separate app/tests source SHAs and import-origin verification, unchanged fail → fix → pass oracles, and distinct evidence destinations. G5/G6 remain OPEN and T1 is NOT FROZEN. Mutation results remain NOT MEASURED.
+
+### LR3-FAST-03 — Team acceptance integration
+
+Codex fetched and verified PR #6 (820b435), PR #7 (8747ef6), and Mykola's review and personal confirmation (031f904, 390b1f2). Integrated their original commits and recorded Marko's message verbatim as relayed by the coordinator. Mykola's independent integration review was ACCEPTED WITH NOTED LIMITATIONS, with his own HUM-02 classified as self-review. Historical R0 analysis: BND-01/02 REFUTED in scope, BND-03 NOT VERIFIED. No new scan or regression run.
+
+On 12.12.2026 the coordinator reported agreement of all team members on TR-0042/TR-0057. Two CSV rows were clarified and 22/22 implemented API surfaces have sufficient technical evidence. Hlib's two personal confirmations remain PENDING. G5/G6/G9 OPEN, T1 NOT FROZEN.

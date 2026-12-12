@@ -1,4 +1,4 @@
-e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985  docs/evidence/team/oleksandr-lr3-hum03.md
+843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738  docs/evidence/team/oleksandr-lr3-hum03.md
 898287fff1df2cb12bfefec813cb5bc4763063700e5116e6fae184e240b4d4cd  docs/evidence/team/oleksandr-lr3-hum03/SHA256SUMS
 ac7431b5d95b2ab00feb55b54998cc4224a0ead9d51dfb981a8c98ee6636bc84  docs/evidence/team/oleksandr-lr3-hum03/environment.log
 097d3531d154d84466db0203597852f47c42b8c3a21471187e8fe377c85f28e3  docs/evidence/team/oleksandr-lr3-hum03/exit-codes.txt
@@ -10,7 +10,7 @@ d20dc48f776e1da62f11a4858c7db75250fcbaced7b3c0721dba38048969550a  reports/lr3/.g
 dc924fcb9fd38c251e9c9dae1f442b54e09abd800b1af58508ea75beee61c564  reports/lr3/team/oleksandr/collection-comparison.log
 a2ceeb1e5b2d363819edde9ed7e1be35714a7f238b39484d41995d2555ea561c  reports/lr3/team/oleksandr/environment.log
 24fd2424e501c23dba692fcbfb83b13d621c087483c33dff951f85849ffc4af1  reports/lr3/team/oleksandr/git-verification.log
-93d3ff30e0b49119a2192d552731eb865b10f91b9eb8912d1542f1b336a5ac46  reports/lr3/team/oleksandr/inventory.tsv
+7974586c3d10bae5777b30b6175ef46e11db20aab4193fa5e849d27441eb8c1a  reports/lr3/team/oleksandr/inventory.tsv
 c07de7c4434649ff0a3258e26596aef9a13d08de51beb2de2f3940cbfc015998  reports/lr3/team/oleksandr/pip-check-command.txt
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  reports/lr3/team/oleksandr/pip-check.exit
 35bb3d1e4d1d0091788acae77c6d707f1dfb81d2384e34fd54a205f9497ce313  reports/lr3/team/oleksandr/pip-check.log
