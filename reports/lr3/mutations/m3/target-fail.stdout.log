@@ -1,0 +1,33 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_draft_title_preserves_ascii_apostrophe_in_response_and_storage _____
+
+management = (<starlette.testclient.TestClient object at 0x000001EC8AD93B60>, WindowsPath('C:/Users/drmak/AppData/Local/Temp/pytest..._draft_title_preserves_asc0/management.sqlite3'), [datetime.datetime(2026, 12, 4, 0, 0, tzinfo=datetime.timezone.utc)])
+
+    def test_draft_title_preserves_ascii_apostrophe_in_response_and_storage(management):
+        client, path, _ = management
+        headers = register(client)
+        title = "O\u0027Brien Internship"
+    
+        created = client.post(URL, headers=headers, json=FULL | {"title": title})
+        assert created.status_code == 201
+        draft = created.json()
+        assert draft["status"] == "Draft"
+>       assert draft["title"] == title
+E       assert 'O’Brien Internship' == "O'Brien Internship"
+E         
+E         - O'Brien Internship
+E         ?  ^
+E         + O’Brien Internship
+E         ?  ^
+
+tests\api\test_internships.py:220: AssertionError
+============================== warnings summary ===============================
+..\..\AppData\Local\Temp\sim-marko-lr3-hum04\venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\drmak\AppData\Local\Temp\sim-marko-lr3-hum04\venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/api/test_internships.py::test_draft_title_preserves_ascii_apostrophe_in_response_and_storage
+1 failed, 1 warning in 0.91s
