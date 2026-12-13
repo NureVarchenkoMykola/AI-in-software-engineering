@@ -122,7 +122,7 @@ T1 складається з 328 T0, 3 AI, 7 HUM, 6 Batch A, 8 Batch B і 2 P11.
 | Мутація | Mutant SHA / app tree | Qualification | T0, результат / exit / с | T1, результат / exit / с | Оракул і докази |
 | --- | --- | --- | --- | --- | --- |
 | M1 · stale Reject | PENDING | PENDING | NOT MEASURED | NOT MEASURED | PENDING |
-| M2 · rejected PATCH | PENDING | PENDING | NOT MEASURED | NOT MEASURED | PENDING |
+| M2 · rejected PATCH | `e78ad111efa7b0da25943999c96e7a61795c6244` / `20ebfbd91bcc05b4c295092cea8b325dff7de89f` | PASS на R0 і M2 | SURVIVED · 328/328 PASS · exit `0` · 127,30 с | KILLED · 352 PASS, 2 FAIL · exit `1` · 142,25 с | AI‑01 і HUM‑04 виявили частковий запис після `422`. [Матриця й метадані](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/blob/e710c0f549b8300d624cb062a31110bde66837ab/reports/lr3/mutations/m2/matrix.json) |
 | M3 · U+0027 → U+2019 | PENDING | PENDING | NOT MEASURED | NOT MEASURED | PENDING |
 
 Гіпотези з плану — M1 KILLED обома наборами, M2 і M3 SURVIVED на T0 та KILLED на T1. Фактичний mutation score для обох наборів — **NOT MEASURED**. Після кваліфікації зазначити окремо чисельник KILLED і фактичний знаменник валідних клітинок для кожного набору.
@@ -139,12 +139,16 @@ Skill internship-slice v1 — 4fd42d5054321bf78ad4a139c9b3d6457a3c3706. План
 
 ## 19. Аналіз M2
 
-Контроль зіставить HTTP 422 PROFILE_INCOMPLETE із GET та повним SQLite snapshot, включно з телефоном і updated_at. Перевірка помилки HTTP сама по собі не виявляє часткового запису. Чинний протокол вимагає qualification та дві валідні клітинки, окремий fix опційний.
+Кваліфікаційні контролі R0 і M2 завершилися з exit `0`. В обох випадках PATCH повернув `422 PROFILE_INCOMPLETE`. GET і повний знімок SQLite дали змогу перевірити, чи відмова змінила профіль. [Код контролю](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/blob/e710c0f549b8300d624cb062a31110bde66837ab/reports/lr3/mutations/m2/control.py)
 
 | Ревізія | PATCH status/code | GET до/після | SQLite до/після | Доказ |
 | --- | --- | --- | --- | --- |
-| R0 | PENDING | PENDING | PENDING | PENDING |
-| M2 | PENDING | PENDING | PENDING | PENDING |
+| R0 | `422 PROFILE_INCOMPLETE` | Телефон `null → null` | Повний рядок збігся зі знімком до PATCH | [Лог R0](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/blob/e710c0f549b8300d624cb062a31110bde66837ab/reports/lr3/mutations/m2/control-r0.stdout.log) |
+| M2 | `422 PROFILE_INCOMPLETE` | Телефон `null → +380501234567` | Змінилися лише `phone_number` і `updated_at`. Час змінився з `00:00:00Z` на `00:00:01Z` за керованим годинником | [Лог M2](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/blob/e710c0f549b8300d624cb062a31110bde66837ab/reports/lr3/mutations/m2/control-mutation.stdout.log) |
+
+Базові прогони на R0 дали 328/328 PASS для T0 і 354/354 PASS для T1. На M2 перевірки AI‑01 і HUM‑04 впали на звірці профілю після відмови. Повторний цільовий прогін відтворив обидва падіння. Для відновлення атомарної межі перевірка повноти результуючого профілю має відхиляти PATCH до запису й `commit`. [Повний звіт M2](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/blob/e710c0f549b8300d624cb062a31110bde66837ab/reports/lr3/mutations/m2/README.md) · [Цільовий прогін](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/blob/e710c0f549b8300d624cb062a31110bde66837ab/reports/lr3/mutations/m2/target-mutation.stdout.log)
+
+Технічне рев’ю прийнято за повідомленням координатора. Незалежне приймання Марком очікується. [PR #8 з доказами](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/pull/8)
 
 ## 20. Виправлення M3
 
