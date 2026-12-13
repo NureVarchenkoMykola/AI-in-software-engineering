@@ -713,6 +713,56 @@ HEAD e87d7e6caa1b39f4751fd9d3307f2324110cd5fe збігається з локал
 
 11.12.2026 зафіксовано шість переданих відповідей Давида після ознайомлення з кодом Олександра та попереднього AI-розбору. Git blob тесту збігся з інтегрованою версією. AI прийняв зміст і окремо уточнив межі знімків SQLite, незмінного ID та валідації для Send. CROSS-EXPLANATION RECORDED, AI CONTENT REVIEW ACCEPTED. G5 OPEN. [Доказ](evidence/team/david-lr3-hum03-cross-explanation.md)
 
+
+## LR3-INT-10-R2-R2 · Приймання Batch A
+
+Координатор прийняв P01, P02, P04, P09 і P10. AI допоміг із нормативним аналізом, реалізацією та focused oracle review. У звіті уточнено межу опівночі Europe/Kyiv для P02 і синтетичний Closed для P09. За наявними доказами 6/6 targeted PASS, 341 унікальний ID, 335 успадкованих ID і 6/6 SHA-256. Повну регресію 341 випадку не виконували. Незалежного людського рев’ю та погодження викладачем цим записом не встановлено. [Звіт Batch A](lr3-ac-completion-batch-a.md)
+
+
+### LR3-INT-10-R3 — Acceptance Coverage Completion Batch B
+
+- Codex manually applied internship-slice v1 and added six test functions for P03, P05–P08. The coordinator's review of this patch is pending.
+- Starting HEAD `09cf86280f13314bfb979a2b6f8b3071cca3799c`. Verified Python 3.14.5, SQLite 3.50.4 and all 39 locked packages.
+- Targeted collection 8 cases. Targeted execution 8 passed, 1 warning in 5.83 s. Full collection 349 unique cases with all 341 inherited IDs and relative order preserved. Exit 0 for each command.
+- Evidence: `reports/lr3/ac-completion/batch-b/`. Full regression NOT RUN. Forecast after combining G5, Batch A and Batch B: 352. G5 and G6 OPEN. T1 NOT FROZEN.
+
+### LR3-INT-10-R4 / LR3-FAST-01 — Batch B review
+
+The coordinator accepted all six Batch B functions. Codex reconciled 22 original PARTIAL surfaces and corrected the P07 link to DT-07 / TR-0245. TR-0042 and TR-0057 clarifications remain proposed. Saved evidence confirms 8 targeted passes and 349 collected cases. G5/G6 remain OPEN and T1 is not frozen.
+
+### LR3-FAST-01 — P11 / TR-0147
+
+Codex added the isolated display-case and list-order scenarios under D-77 using the existing tmp_path fixture and aligned clocks. Targeted pytest: 2 passed, 1 warning in 3.19 s, exit 0. Evidence in reports/lr3/ac-completion/p11/. Production unchanged.
+
 ## LR3-INT-09-R9 · Контрольована інтеграція HUM-05
 
 Після приймання аудиту R8 координатор погодив локальний merge. Codex зберіг погоджені оракули, вирішив один конфлікт у test_internships.py, перевірив текст і AST та створив один merge-коміт cb0046db6f17daa05e30805300c7d31eeb153666. Collection 338, targeted 7/7 PASS, регресія 338/338 PASS (170.89 с, 1 warning), Ruff PASS. Усі exit codes 0. SHA-256 нових доказів 11/11. Batch A відокремлено. Особисте приймання Глібом та командне рев’ю очікуються. G5/G6 OPEN, T1 NOT FROZEN. [Звіт](lr3-team-integration.md)
+
+### LR3-FAST-01 — Integrated T1 candidate
+
+Codex integrated the pinned G5 SHA and kept both test additions and AI-log entries. Text and AST of inherited declarations match both parents. Candidate 3604d81dc7f8592c5eed0980060f048c119c9f20, app tree 593c7eb31d8de32b0cc14677112a3d8814f166cb, tests tree 468be5ca1035c9b2e80e5bcedcf259b35ffc42fd. Exact union 354 collected; 354 passed, 1 warning in 191.78s (0:03:11); coverage and Ruff PASS. Evidence saved under reports/lr3/t1-candidate/ and reports/lr3/coverage-t1-candidate.json. Human acceptance of G5 and final T1 freeze remain pending.
+
+
+### LR3-FAST-02-FINAL — Mutation execution instructions
+
+Published the M1–M3 execution protocol and independent security handoff in [lr3-mutation-execution.md](lr3-mutation-execution.md). It records local interpreter and SQLite differences, equivalent baseline reuse, separate app/tests source SHAs and import-origin verification, unchanged fail → fix → pass oracles, and distinct evidence destinations. G5/G6 remain OPEN and T1 is NOT FROZEN. Mutation results remain NOT MEASURED.
+
+### LR3-FAST-03 — Team acceptance integration
+
+Codex fetched and verified PR #6 (820b435), PR #7 (8747ef6), and Mykola's review and personal confirmation (031f904, 390b1f2). Integrated their original commits and recorded Marko's message verbatim as relayed by the coordinator. Mykola's independent integration review was ACCEPTED WITH NOTED LIMITATIONS, with his own HUM-02 classified as self-review. Historical R0 analysis: BND-01/02 REFUTED in scope, BND-03 NOT VERIFIED. No new scan or regression run.
+
+On 12.12.2026 the coordinator reported agreement of all team members on TR-0042/TR-0057. Two CSV rows were clarified and 22/22 implemented API surfaces have sufficient technical evidence. Hlib's two personal confirmations remain PENDING. G5/G6/G9 OPEN, T1 NOT FROZEN.
+
+
+### LR3-FAST-03 — Final human acceptance
+
+Coordinator David Tavdgiridze reported Hlib's personal acceptance of HUM-05 and confirmation of his HUM-02 cross-explanation. No verbatim statement from Hlib was supplied. All five personal contributions and cross-explanations are accepted. Comprehensive review is complete. TR-0042 and TR-0057 remain AGREED. G5 CLOSED — ACCEPTED. G6 OPEN and T1 NOT FROZEN pending explicit coordinator approval for LR3-FAST-04.
+
+
+### LR3-FAST-04 — Official T1 freeze
+
+Coordinator David Tavdgiridze explicitly approved the official T1 freeze. G5 and G6 CLOSED — ACCEPTED. Recorded PASS for 22 accepted API/INTEGRATION traceability rows with references to their evidence. UI statuses are unchanged. Candidate 7cb5eb9289637046586158ed69a57b905c5fe316 retains the verified app and tests trees and documented 354/354 regression and Ruff PASS. Reused the execution evidence. Annotated tag lab03-t1-frozen identifies the frozen revision. Mutation experiments are authorized. Mutation score remains NOT MEASURED.
+
+### LR3-FAST-06 — Final evidence integration
+
+Integrated PRs #8, #10, #9, #11 and #12 with original histories. Verified manifests and source identities, reused regression evidence and preserved raw bytes. T0 mutation score 1/3, T1 3/3. The coordinator accepted M1/M2/M3, Bandit and Ruff within documented limitations. G7–G9 CLOSED. G10 OPEN pending independent written acceptance of the integrated SHA.

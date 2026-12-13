@@ -1,0 +1,86 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\david\Projects\AI-in-software-engineering
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collected 354 items
+
+tests\api\test_a01_review_regressions.py .........                       [  2%]
+tests\api\test_application_resume.py .....                               [  3%]
+tests\api\test_application_save.py .....                                 [  5%]
+tests\api\test_application_status.py .............                       [  9%]
+tests\api\test_application_withdraw.py .............                     [ 12%]
+tests\api\test_applications.py ..............                            [ 16%]
+tests\api\test_auth.py ......................................            [ 27%]
+tests\api\test_candidate_status.py .......................               [ 33%]
+tests\api\test_candidates.py ..........                                  [ 36%]
+tests\api\test_catalogue.py ........                                     [ 38%]
+tests\api\test_final_guards.py ...                                       [ 39%]
+tests\api\test_final_recovery.py .................................       [ 49%]
+tests\api\test_health.py .........                                       [ 51%]
+tests\api\test_http_errors.py ..............                             [ 55%]
+tests\api\test_internships.py ....................................       [ 65%]
+tests\api\test_moderation.py ...................                         [ 71%]
+tests\api\test_notifications.py ........                                 [ 73%]
+tests\api\test_own_applications.py ...............                       [ 77%]
+tests\api\test_profile.py ...............................                [ 86%]
+tests\api\test_rbac.py .....                                             [ 87%]
+tests\concurrency\test_application_races.py ...                          [ 88%]
+tests\concurrency\test_final_races.py ...                                [ 89%]
+tests\concurrency\test_same_key_lww.py ..                                [ 90%]
+tests\repository\test_application_tx.py ..                               [ 90%]
+tests\repository\test_application_withdraw_tx.py .                       [ 90%]
+tests\repository\test_backup_restore.py ..                               [ 91%]
+tests\repository\test_db_init.py .....                                   [ 92%]
+tests\repository\test_history.py .                                       [ 93%]
+tests\repository\test_notification_persistence.py .                      [ 93%]
+tests\repository\test_runtime_preflight.py ..                            [ 94%]
+tests\repository\test_uow.py ........                                    [ 96%]
+tests\unit\test_catalogue_predicates.py ........                         [ 98%]
+tests\unit\test_cli.py ...                                               [ 99%]
+tests\unit\test_cli_maintenance.py ..                                    [100%]
+
+============================== warnings summary ===============================
+.venv-lr3\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\david\Projects\AI-in-software-engineering\.venv-lr3\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.5-final-0 _______________
+
+Name                            Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------
+app\api\applications.py           200      9     44      7    93%   109, 147, 153, 163, 190, 237, 267, 289, 357
+app\api\auth.py                   110      6     28      6    91%   96, 149, 175, 178, 198, 201
+app\api\dependencies.py            19      0      4      0   100%
+app\api\errors.py                  36      0      2      0   100%
+app\api\http.py                    24      0      4      0   100%
+app\api\internships.py            319     21     86     17    91%   244, 279, 281, 305, 318, 326, 328, 340, 358, 366, 368, 371-372, 378, 415, 486, 497, 503, 517, 520, 522
+app\api\notifications.py           56      0     10      0   100%
+app\api\profile.py                101      3     28      3    95%   107, 126, 128
+app\cli.py                         69      5     14      3    90%   71, 87, 89-90, 104
+app\clock.py                       19      0      2      0   100%
+app\config.py                      16      2      4      2    80%   15, 22
+app\data\accounts.py               26      0      0      0   100%
+app\data\applications.py           21      0      0      0   100%
+app\data\backup.py                 46      2     12      2    93%   23, 26
+app\data\db.py                     29      3      8      4    81%   211, 223, 225, 240->242
+app\data\history.py                11      0      0      0   100%
+app\data\internships.py            45      0      2      0   100%
+app\data\notifications.py           9      0      0      0   100%
+app\data\profiles.py               12      0      2      0   100%
+app\data\uow.py                    49      3      8      2    91%   21, 63-64
+app\domain.py                      38      2     14      2    92%   43, 55
+app\main.py                        79      0     12      0   100%
+app\security.py                    32      1      2      1    94%   33
+app\services\applications.py      211     27     82     20    83%   98, 105, 116, 119, 153, 186, 191, 211, 221, 232, 246, 249, 258, 262, 272, 277, 287, 290, 294, 302, 309-318
+app\services\auth.py              185      4     32      4    96%   169, 207, 223, 235
+app\services\internships.py       191      9     60      9    93%   82, 131, 159, 172, 175, 232, 250, 261, 299
+app\services\notifications.py      41      3     14      3    89%   34, 61, 71
+app\services\profile.py            48      1      8      1    96%   26
+---------------------------------------------------------------------------
+TOTAL                            2042    101    482     86    92%
+Coverage JSON written to file reports/lr3/coverage-t1-candidate.json
+================= 354 passed, 1 warning in 167.10s (0:02:47) ==================

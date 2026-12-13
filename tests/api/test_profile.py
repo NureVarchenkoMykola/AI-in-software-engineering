@@ -219,3 +219,22 @@ def test_rejected_phone_only_patch_preserves_initial_profile(profile_app):
     with read_transaction(path) as connection:
         after_rows = [dict(row) for row in connection.execute(profile_rows)]
     assert after_rows == before_rows
+
+
+def test_profile_lists_keep_first_seen_values_and_order(profile_app):
+    client, _, _, _ = profile_app
+    headers = register(client)
+    values = {
+        "skills": [" SQLite ", "Straße", "sqlite", " Python ", "STRASSE"],
+        "interests": [" Testing ", "Backend", "testing", " APIs ", "BACKEND"],
+    }
+    expected = FULL | {
+        "skills": ["SQLite", "Straße", "Python"],
+        "interests": ["Testing", "Backend", "APIs"],
+    }
+    updated = client.patch(PROFILE, headers=headers, json=FULL | values)
+    assert updated.status_code == 200
+    assert updated.json() == expected
+    reread = client.get(PROFILE, headers=headers)
+    assert reread.status_code == 200
+    assert reread.json() == expected

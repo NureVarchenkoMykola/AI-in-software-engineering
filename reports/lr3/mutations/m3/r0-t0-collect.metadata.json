@@ -1,0 +1,19 @@
+﻿{
+    "label":  "r0-t0-collect",
+    "executable":  "C:\\Users\\drmak\\AppData\\Local\\Temp\\sim-marko-lr3-hum04\\venv\\Scripts\\python.exe",
+    "arguments":  [
+                      "-m",
+                      "pytest",
+                      "--collect-only",
+                      "-q"
+                  ],
+    "cwd":  "C:\\Users\\drmak\\sim-lr3-m3\\r0",
+    "app_import":  "C:\\Users\\drmak\\sim-lr3-m3\\r0\\app\\main.py",
+    "started_utc":  "2026-12-13T15:31:56.3260540+00:00",
+    "seconds":  2.0283067999999997,
+    "exit_code":  0,
+    "app_source":  "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "app_tree":  "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+    "tests_source":  "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "tests_tree":  "c7d728937eb8cb06abe3ffb03a7c692b6775c654"
+}

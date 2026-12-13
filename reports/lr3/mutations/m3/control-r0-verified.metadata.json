@@ -1,0 +1,17 @@
+﻿{
+    "label":  "control-r0-verified",
+    "executable":  "C:\\Users\\drmak\\AppData\\Local\\Temp\\sim-marko-lr3-hum04\\venv\\Scripts\\python.exe",
+    "arguments":  [
+                      "\"C:\\Users\\drmak\\sim-lr3-m3\\control.py\"",
+                      "r0"
+                  ],
+    "cwd":  "C:\\Users\\drmak\\sim-lr3-m3\\r0",
+    "app_import":  "C:\\Users\\drmak\\sim-lr3-m3\\r0\\app\\main.py",
+    "started_utc":  "2026-12-13T15:30:24.3344343+00:00",
+    "seconds":  2.0205577999999997,
+    "exit_code":  0,
+    "app_source":  "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "app_tree":  "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+    "tests_source":  "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "tests_tree":  "c7d728937eb8cb06abe3ffb03a7c692b6775c654"
+}

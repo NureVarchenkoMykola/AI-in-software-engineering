@@ -1,0 +1,22 @@
+diff --git a/app/data/internships.py b/app/data/internships.py
+index 70592c8..cff53e4 100644
+--- a/app/data/internships.py
++++ b/app/data/internships.py
+@@ -71,16 +71,13 @@ def _parameters(editable: InternshipFields) -> tuple[object, ...]:
+ def insert_draft(
+     connection: Connection, company_id: int, editable: InternshipFields, timestamp: str
+ ) -> Internship:
+-    title, *remaining = _parameters(editable)
+-    if isinstance(title, str):
+-        title = title.replace("\u0027", "\u2019")
+     row = connection.execute(
+         """INSERT INTO internship
+            (company_id, title, direction, technology_stack, description, responsibilities,
+             requirements, places, location, work_format, duration, mentor_contact, deadline,
+             created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *""",
+-        (company_id, title, *remaining, timestamp, timestamp),
++        (company_id, *_parameters(editable), timestamp, timestamp),
+     ).fetchone()
+     return _from_row(row)
+ 

@@ -1,0 +1,152 @@
+{
+  "scan_scope": "app/",
+  "bandit_version": "1.9.4",
+  "reports": [
+    {
+      "case": "r0",
+      "source_sha": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+      "findings": 3,
+      "errors": 0,
+      "severity_h_m_l": "0/2/1",
+      "confidence_h_m_l": "1/2/0",
+      "loc": 3240,
+      "exit_code": 1,
+      "seconds": 1.209
+    },
+    {
+      "case": "m3",
+      "source_sha": "4731481284e323f5205e251ccfc81af618f7c5b2",
+      "findings": 3,
+      "errors": 0,
+      "severity_h_m_l": "0/2/1",
+      "confidence_h_m_l": "1/2/0",
+      "loc": 3243,
+      "exit_code": 1,
+      "seconds": 0.508
+    },
+    {
+      "case": "m3-fixed",
+      "source_sha": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+      "findings": 3,
+      "errors": 0,
+      "severity_h_m_l": "0/2/1",
+      "confidence_h_m_l": "1/2/0",
+      "loc": 3240,
+      "exit_code": 1,
+      "seconds": 0.52
+    }
+  ],
+  "normalized_findings": {
+    "r0": [
+      {
+        "rule": "B608",
+        "name": "hardcoded_sql_expressions",
+        "location": "app/data/applications.py",
+        "line": 54,
+        "severity": "MEDIUM",
+        "confidence": "MEDIUM",
+        "claim": "Possible SQL injection vector through string-based query construction.",
+        "cwe": 89
+      },
+      {
+        "rule": "B608",
+        "name": "hardcoded_sql_expressions",
+        "location": "app/data/applications.py",
+        "line": 65,
+        "severity": "MEDIUM",
+        "confidence": "MEDIUM",
+        "claim": "Possible SQL injection vector through string-based query construction.",
+        "cwe": 89
+      },
+      {
+        "rule": "B101",
+        "name": "assert_used",
+        "location": "app/services/auth.py",
+        "line": 151,
+        "severity": "LOW",
+        "confidence": "HIGH",
+        "claim": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+        "cwe": 703
+      }
+    ],
+    "m3": [
+      {
+        "rule": "B608",
+        "name": "hardcoded_sql_expressions",
+        "location": "app/data/applications.py",
+        "line": 54,
+        "severity": "MEDIUM",
+        "confidence": "MEDIUM",
+        "claim": "Possible SQL injection vector through string-based query construction.",
+        "cwe": 89
+      },
+      {
+        "rule": "B608",
+        "name": "hardcoded_sql_expressions",
+        "location": "app/data/applications.py",
+        "line": 65,
+        "severity": "MEDIUM",
+        "confidence": "MEDIUM",
+        "claim": "Possible SQL injection vector through string-based query construction.",
+        "cwe": 89
+      },
+      {
+        "rule": "B101",
+        "name": "assert_used",
+        "location": "app/services/auth.py",
+        "line": 151,
+        "severity": "LOW",
+        "confidence": "HIGH",
+        "claim": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+        "cwe": 703
+      }
+    ],
+    "m3-fixed": [
+      {
+        "rule": "B608",
+        "name": "hardcoded_sql_expressions",
+        "location": "app/data/applications.py",
+        "line": 54,
+        "severity": "MEDIUM",
+        "confidence": "MEDIUM",
+        "claim": "Possible SQL injection vector through string-based query construction.",
+        "cwe": 89
+      },
+      {
+        "rule": "B608",
+        "name": "hardcoded_sql_expressions",
+        "location": "app/data/applications.py",
+        "line": 65,
+        "severity": "MEDIUM",
+        "confidence": "MEDIUM",
+        "claim": "Possible SQL injection vector through string-based query construction.",
+        "cwe": 89
+      },
+      {
+        "rule": "B101",
+        "name": "assert_used",
+        "location": "app/services/auth.py",
+        "line": 151,
+        "severity": "LOW",
+        "confidence": "HIGH",
+        "claim": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+        "cwe": 703
+      }
+    ]
+  },
+  "delta_vs_r0": {
+    "r0": {
+      "added": 0,
+      "removed": 0
+    },
+    "m3": {
+      "added": 0,
+      "removed": 0
+    },
+    "m3-fixed": {
+      "added": 0,
+      "removed": 0
+    }
+  },
+  "interpretation": "Zero finding delta does not imply absence of the qualified behavioral M3 defect."
+}

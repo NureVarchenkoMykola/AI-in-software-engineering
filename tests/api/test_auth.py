@@ -339,3 +339,39 @@ def test_login_session_insert_failure_and_concurrent_logout(signup_app) -> None:
         assert sorted([first.result(timeout=10).status_code, second.result(timeout=10).status_code]) == [
             204, 401
         ]
+
+
+@pytest.mark.parametrize(("role", "resource"), [
+    ("Company Representative", "/api/v1/companies/me/internships"),
+    ("Moderator", "/api/v1/moderation/internships"),
+])
+def test_login_returns_trusted_session_for_each_product_role(signup_app, role, resource):
+    client, path = signup_app
+    if role == "Company Representative":
+        email = COMPANY["email"]
+        assert client.post(SIGNUP, json=COMPANY).status_code == 201
+    else:
+        email = "moderator@example.org"
+        staff = auth.SignupService(path, Clock())
+        staff.bootstrap("admin@example.org", PASSWORD)
+        staff.provision_staff("admin@example.org", PASSWORD, email, PASSWORD, role)
+
+    response = client.post(LOGIN, json={"email": email, "password": PASSWORD})
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    session = response.json()
+    assert set(session) == {"token", "expires_at", "role"}
+    assert session["role"] == role
+    token = session["token"]
+    assert isinstance(token, str) and token
+    with read_transaction(path) as connection:
+        row = connection.execute(
+            "SELECT created_at, expires_at FROM session WHERE token_hash = ?",
+            (sha256(token.encode("ascii")).digest(),),
+        ).fetchone()
+    assert row is not None
+    assert session["expires_at"] == row["expires_at"]
+    assert datetime.fromisoformat(session["expires_at"]) - datetime.fromisoformat(
+        row["created_at"]
+    ) == timedelta(hours=24)
+    assert client.get(resource, headers={"Authorization": f"Bearer {token}"}).status_code == 200

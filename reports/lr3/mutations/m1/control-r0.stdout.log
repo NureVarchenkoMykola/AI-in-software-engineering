@@ -1,0 +1,11 @@
+Control mode: r0
+stale-reject: HTTP 409; expected=409; status=Pending Review; revision=2; history=4->4; snapshot_equal=True
+Full row and history unchanged: PASS
+stale-reject: PASS
+unknown-revision: HTTP 404; expected=404; status=Pending Review; revision=2; history=4->4; snapshot_equal=True
+Full row and history unchanged: PASS
+unknown-revision: PASS
+stale-approve: HTTP 409; expected=409; status=Pending Review; revision=2; history=4->4; snapshot_equal=True
+Full row and history unchanged: PASS
+stale-approve: PASS
+ALL CONTROLS PASSED

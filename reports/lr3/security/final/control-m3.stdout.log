@@ -1,0 +1,24 @@
+Control mode: mutation
+Startup: HTTP 200
+Company signup: HTTP 201
+Input: 'Backend Internship'
+POST: 201 'Backend Internship'
+GET: 200 'Backend Internship'
+SQLite: 'Backend Internship'
+ID: 1
+Status: Draft
+Expected: 'Backend Internship'
+CASE PASS
+Input: "O'Brien Internship"
+POST: 201 'O\u2019Brien Internship'
+GET: 200 'O\u2019Brien Internship'
+SQLite: 'O\u2019Brien Internship'
+ID: 2
+Status: Draft
+Expected: 'O\u2019Brien Internship'
+Input codepoint: U+0027
+POST codepoint: U+2019
+GET codepoint: U+2019
+SQLite codepoint: U+2019
+CASE PASS
+QUALIFICATION PASS

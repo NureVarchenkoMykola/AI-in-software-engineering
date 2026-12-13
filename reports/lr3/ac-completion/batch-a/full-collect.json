@@ -1,0 +1,33 @@
+{
+  "command": [
+    "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--collect-only",
+    "-q"
+  ],
+  "started_utc": "2026-12-10T23:23:17.618381+00:00",
+  "interpreter": "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+  "python": "3.14.5",
+  "sqlite": "3.50.4",
+  "pytest": "9.2.0",
+  "locked_packages": 39,
+  "starting_head": "d49e9615346cf9f54586883d7f3027cf360a7fe5",
+  "test_sha256": {
+    "tests/api/test_applications.py": "f7fe2ea534076ce889cbe502d9db5dcf175f5d26a08d3c618c2c050125e02031",
+    "tests/api/test_auth.py": "87fce33bd042af8e5e5c525ccd97cee10bbe262be1c30d6f20886beddb948e57",
+    "tests/api/test_http_errors.py": "9ea7cb709e8536ffc3b7848d89adb402f7c114e3ea62db685556f23c30c9c63c",
+    "tests/api/test_moderation.py": "83ff639119128aea08265d14404d7d994220714b8273919bd340aa39687af4f8"
+  },
+  "wall_seconds": 1.4794170999994094,
+  "pytest_seconds": 0.74,
+  "exit_code": 0,
+  "collected": 341,
+  "summary": "341 tests collected in 0.74s",
+  "tests collected": 341,
+  "passed": 0,
+  "failed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "warnings": 0
+}

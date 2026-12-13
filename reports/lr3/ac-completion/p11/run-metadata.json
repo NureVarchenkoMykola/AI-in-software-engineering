@@ -1,0 +1,34 @@
+{
+  "head": "138efadb43f521d295173450cde63efc8ab3ee92",
+  "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+  "tests_tree": "569d640db766331337d786d7f261b65ee557a43f",
+  "python": "3.14.5",
+  "sqlite": "3.50.4",
+  "interpreter": "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+  "locked_packages": 39,
+  "lock_sha256": "c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d",
+  "runs": [
+    {
+      "name": "targeted",
+      "command": [
+        "C:\\Users\\david\\Projects\\AI-in-software-engineering\\.venv-lr3\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/api/test_moderation.py::test_rejected_internship_stack_case_or_order_allows_resubmission[display-case]",
+        "tests/api/test_moderation.py::test_rejected_internship_stack_case_or_order_allows_resubmission[list-order]"
+      ],
+      "utc_started": "2026-12-11T22:51:32.426519+00:00",
+      "seconds": 5.351629099997808,
+      "exit_code": 0,
+      "summary": "2 passed, 1 warning in 3.19s"
+    }
+  ],
+  "test_module_sha256": {
+    "tests/api/test_moderation.py": "7fc7e35636683ca74176dc86c540209da0c2050bfe0363413645cb91c226a127"
+  },
+  "node_ids": [
+    "tests/api/test_moderation.py::test_rejected_internship_stack_case_or_order_allows_resubmission[display-case]",
+    "tests/api/test_moderation.py::test_rejected_internship_stack_case_or_order_allows_resubmission[list-order]"
+  ]
+}

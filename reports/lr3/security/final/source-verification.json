@@ -1,0 +1,32 @@
+{
+  "refs": {
+    "R0": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "M3": "4731481284e323f5205e251ccfc81af618f7c5b2",
+    "M3-fixed": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+    "Frozen T1": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+    "Evidence": "2440b5f8a9dee635b68aa8801ad1691effbc75c0",
+    "Documentation base": "a5d58a99bafd7336a8b00a632c2d8c4803e8111a"
+  },
+  "tag": "lab03-t1-frozen",
+  "tag_object": "1c9ad60d6c755d5dcdd09ec92b32d36b633f5b9a",
+  "tag_target": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+  "app_trees": {
+    "R0": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+    "M3": "44c70a8b0516b115d99a0b55510018099e6aa002",
+    "M3-fixed": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+    "Frozen T1": "593c7eb31d8de32b0cc14677112a3d8814f166cb"
+  },
+  "tests_trees": {
+    "R0": "c7d728937eb8cb06abe3ffb03a7c692b6775c654",
+    "M3": "c7d728937eb8cb06abe3ffb03a7c692b6775c654",
+    "M3-fixed": "c7d728937eb8cb06abe3ffb03a7c692b6775c654",
+    "Frozen T1": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd"
+  },
+  "finding_source_blobs": {
+    "app/data/applications.py": "ff130442c2f1a44e58df92c8a6d2ec8acc5b88fc",
+    "app/services/auth.py": "1133c5b02d0876c036c9e4f16f360bc78bc63ea4"
+  },
+  "finding_source_identity": "Same source blobs across R0/M3/M3-fixed",
+  "instruction_sha256": "f19aa1c9978bcde16be4e8c3d1741b5725d144bad55b0178c26dbccf0ac0babb",
+  "coordinator_authorization": "User supplied official G5/G6 acceptance and explicit independent review/security handoff on 2026-12-13."
+}

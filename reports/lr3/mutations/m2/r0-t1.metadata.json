@@ -1,0 +1,18 @@
+{
+  "label": "r0-t1",
+  "command": [
+    "/workspace/work/hum03/.venv-lr3/bin/python",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "cwd": "/workspace/work/lr3-m2/r0-t1",
+  "profile_module_import": "/workspace/work/lr3-m2/r0-t1/app/services/profile.py",
+  "started_utc": "2026-12-12T19:58:38.769823+00:00",
+  "wall_seconds": 152.55,
+  "exit_code": 0,
+  "app_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+  "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+  "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+  "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd"
+}

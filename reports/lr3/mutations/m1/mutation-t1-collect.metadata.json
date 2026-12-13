@@ -1,0 +1,19 @@
+﻿{
+    "label":  "mutation-t1-collect",
+    "executable":  "D:\\лекції\\4 курс\\шиупи\\выгрузНаГит\\.venv-lr3\\Scripts\\python.exe",
+    "arguments":  [
+                      "-m",
+                      "pytest",
+                      "--collect-only",
+                      "-q"
+                  ],
+    "cwd":  "D:\\лекції\\4 курс\\шиупи\\sim-lr3-m1\\mutation-t1",
+    "app_import":  "D:\\лекції\\4 курс\\шиупи\\sim-lr3-m1\\mutation-t1\\app\\main.py",
+    "started_utc":  "2026-12-13T14:31:15.2602920+00:00",
+    "seconds":  2.063654,
+    "exit_code":  0,
+    "app_source":  "c88a45ea61cd86efd72e0c2bf2ffdd9d28d024aa",
+    "app_tree":  "d25d4dce71dafe1d3d3e60602291b9d77bbfaa2a",
+    "tests_source":  "cdc855d527b829d3e01126769b393fabdd6f7daa",
+    "tests_tree":  "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd"
+}

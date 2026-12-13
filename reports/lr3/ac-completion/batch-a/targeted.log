@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\david\Projects\AI-in-software-engineering\.venv-lr3\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\david\Projects\AI-in-software-engineering
+configfile: pyproject.toml
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 6 items
+
+tests/api/test_applications.py::test_expired_internship_takes_precedence_over_accepted_application PASSED [ 16%]
+tests/api/test_auth.py::test_login_returns_trusted_session_for_each_product_role[Company Representative-/api/v1/companies/me/internships] PASSED [ 33%]
+tests/api/test_auth.py::test_login_returns_trusted_session_for_each_product_role[Moderator-/api/v1/moderation/internships] PASSED [ 50%]
+tests/api/test_http_errors.py::test_patch_combined_failures_follow_staged_priority PASSED [ 66%]
+tests/api/test_moderation.py::test_catalogue_visibility_follows_moderation_decisions PASSED [ 83%]
+tests/api/test_moderation.py::test_stale_approve_error_does_not_disclose_private_state PASSED [100%]
+
+============================== warnings summary ===============================
+.venv-lr3\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\david\Projects\AI-in-software-engineering\.venv-lr3\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 6 passed, 1 warning in 4.92s =========================
