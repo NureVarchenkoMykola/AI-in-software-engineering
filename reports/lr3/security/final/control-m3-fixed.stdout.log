@@ -1,0 +1,24 @@
+Control mode: r0
+Startup: HTTP 200
+Company signup: HTTP 201
+Input: 'Backend Internship'
+POST: 201 'Backend Internship'
+GET: 200 'Backend Internship'
+SQLite: 'Backend Internship'
+ID: 1
+Status: Draft
+Expected: 'Backend Internship'
+CASE PASS
+Input: "O'Brien Internship"
+POST: 201 "O'Brien Internship"
+GET: 200 "O'Brien Internship"
+SQLite: "O'Brien Internship"
+ID: 2
+Status: Draft
+Expected: "O'Brien Internship"
+Input codepoint: U+0027
+POST codepoint: U+0027
+GET codepoint: U+0027
+SQLite codepoint: U+0027
+CASE PASS
+QUALIFICATION PASS

@@ -1,0 +1,91 @@
+{
+  "local_verification": [
+    {
+      "run": "r0-t0",
+      "result": "328 passed, 2 warnings in 127.60s (0:02:07)",
+      "exit": 0
+    },
+    {
+      "run": "r0-t1",
+      "result": "354 passed, 2 warnings in 142.93s (0:02:22)",
+      "exit": 0
+    },
+    {
+      "run": "control-r0",
+      "result": "QUALIFICATION PASS",
+      "exit": 0
+    },
+    {
+      "run": "control-m3",
+      "result": "QUALIFICATION PASS",
+      "exit": 0
+    },
+    {
+      "run": "control-m3-fixed",
+      "result": "QUALIFICATION PASS",
+      "exit": 0
+    },
+    {
+      "run": "ruff-frozen-t1",
+      "result": "All checks passed!",
+      "exit": 0
+    },
+    {
+      "run": "ruff-m3-fixed-t1",
+      "result": "All checks passed!",
+      "exit": 0
+    }
+  ],
+  "collection_equivalence": "Exact node IDs match Marko: 328 T0 and 354 T1",
+  "author_review": "RECOMMEND ACCEPTED WITH DOCUMENTED LIMITATIONS",
+  "human_acceptance": "PENDING",
+  "comparative_scans": [
+    {
+      "case": "r0",
+      "source_sha": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+      "findings": 3,
+      "errors": 0,
+      "severity_h_m_l": "0/2/1",
+      "confidence_h_m_l": "1/2/0",
+      "loc": 3240,
+      "exit_code": 1,
+      "seconds": 1.209
+    },
+    {
+      "case": "m3",
+      "source_sha": "4731481284e323f5205e251ccfc81af618f7c5b2",
+      "findings": 3,
+      "errors": 0,
+      "severity_h_m_l": "0/2/1",
+      "confidence_h_m_l": "1/2/0",
+      "loc": 3243,
+      "exit_code": 1,
+      "seconds": 0.508
+    },
+    {
+      "case": "m3-fixed",
+      "source_sha": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+      "findings": 3,
+      "errors": 0,
+      "severity_h_m_l": "0/2/1",
+      "confidence_h_m_l": "1/2/0",
+      "loc": 3240,
+      "exit_code": 1,
+      "seconds": 0.52
+    }
+  ],
+  "deltas": {
+    "r0": {
+      "added": 0,
+      "removed": 0
+    },
+    "m3": {
+      "added": 0,
+      "removed": 0
+    },
+    "m3-fixed": {
+      "added": 0,
+      "removed": 0
+    }
+  }
+}

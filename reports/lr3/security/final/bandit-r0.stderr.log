@@ -1,0 +1,5 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: /Users/cheburash/Documents/Codex/2026-12-11/xnj-x20/work/security-final-20261213/evidence/bandit-r0.json

@@ -1,0 +1,797 @@
+{
+  "evidence_sha": "2440b5f8a9dee635b68aa8801ad1691effbc75c0",
+  "source_pr": "https://github.com/NureVarchenkoMykola/AI-in-software-engineering/pull/11",
+  "reviewed_code": {
+    "r0": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "m3": "4731481284e323f5205e251ccfc81af618f7c5b2",
+    "fixed": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+    "frozen_t1": "cdc855d527b829d3e01126769b393fabdd6f7daa"
+  },
+  "checks": {
+    "ancestry": "PASS",
+    "scope": "PASS: app/data/internships.py only",
+    "fixed_equals_r0_app": "PASS",
+    "tests_unchanged": "PASS",
+    "manifest": "PASS",
+    "manifest_entries": 99,
+    "identical_collections": "PASS: 328 T0, 354 T1",
+    "repeated_target_and_full_fixed": "PASS: cycles 2 and 3"
+  },
+  "file_hashes": [
+    {
+      "path": "reports/lr3/mutations/m3/collection-comparison.txt",
+      "sha256": "1e945c02ea8611b02b95de6ad5e75d5b58c4028b51d708449d5e4ae1e9a2705f",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control.py",
+      "sha256": "6c9f095e44a0496a24e5d6c94ad5ea0a1f4eda0ade420155048e58be951adc18",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-fixed.metadata.json",
+      "sha256": "003d856e7c6a9bc09fe93a8297f883753cacd0f9f673dbfdd88be9c468c06ff2",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-fixed.stderr.log",
+      "sha256": "bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-fixed.stdout.log",
+      "sha256": "f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-mutation.metadata.json",
+      "sha256": "fe7f422d82087e6f1af6cc64b99eaf302ca2d78dc01363fc5ddc23dfdf09d858",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-mutation.stderr.log",
+      "sha256": "bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-mutation.stdout.log",
+      "sha256": "fda2e13eaf5df1b5fc64a9d07e1948dd8e0df6553e0d2efcbb0b5b3ef869a7c8",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-mutation-verified.metadata.json",
+      "sha256": "bb7ff5fcec56ffea8867672e5da8e5e108ee73064ac1a92071e88278e39d99b5",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-mutation-verified.stderr.log",
+      "sha256": "bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-mutation-verified.stdout.log",
+      "sha256": "fda2e13eaf5df1b5fc64a9d07e1948dd8e0df6553e0d2efcbb0b5b3ef869a7c8",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-r0.metadata.json",
+      "sha256": "82ad235134cbf8161a496856ebced87dfcab38d5b94b2b6c9bc054e1a7a2244b",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-r0.stderr.log",
+      "sha256": "bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-r0.stdout.log",
+      "sha256": "f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-r0-verified.metadata.json",
+      "sha256": "d9cf87ace84f69b11934ccf73816c80654aa60ca58759c5a0f763f367e305bbc",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-r0-verified.stderr.log",
+      "sha256": "bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/control-r0-verified.stdout.log",
+      "sha256": "f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/coordinator-decision.txt",
+      "sha256": "110046928edd4fd556ef222f3019b1b01592069efc9159f554f62efae0b12aa1",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/environment.log",
+      "sha256": "90d222043522fe9f4bdafa7207174b9425ff55dab697e6300bb39038b3361557",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/fixed-rbac-check-1.metadata.json",
+      "sha256": "5405a3a4e50576d59ba496f6678d5ab38e8618597879dcb9c1627e9375aa0bb1",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/fixed-rbac-check-1.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/fixed-rbac-check-1.stdout.log",
+      "sha256": "2f3d8284189c34e7da88521e2ea95b5507b6daf82c3647690bc872382e925f42",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/fixed-rbac-check-2.metadata.json",
+      "sha256": "f74195376be28d87e9b85ad3be5576036d0eb976fceb6602f6f799e976108486",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/fixed-rbac-check-2.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/fixed-rbac-check-2.stdout.log",
+      "sha256": "9081569e08fa5f52690e149a813031a7c01ee8ba2f98cb9a89e5dbb471e0cbc2",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/fixed-rbac-check-3.metadata.json",
+      "sha256": "3c0bf282d599115123df6cffd3217c92f2b17ee6fbdfcf9848a8d4c99344676e",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/fixed-rbac-check-3.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/fixed-rbac-check-3.stdout.log",
+      "sha256": "323c56d426d24164e7a4c21ed03e224bf070321295baf71f9cafd1e1bda91b60",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/full-fixed-1.metadata.json",
+      "sha256": "ca68e093cc9880e6df6e6ad858ef98c7133250d883daf7adccae4548da0ff159",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/full-fixed-1.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/full-fixed-1.stdout.log",
+      "sha256": "8be3043c546bffd371d21670c07c46db3ad8c1557ca16098aedee0966f890233",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/full-fixed-2.metadata.json",
+      "sha256": "561eed4ab78fef25584ff22dbf507f4b9fcead9d136b41e619ee8a19dcc60962",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/full-fixed-2.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/full-fixed-2.stdout.log",
+      "sha256": "904cb2b365e48ee76cca704a6da0199247fb2ca0f8674eb534026068a8821138",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/full-fixed-3.metadata.json",
+      "sha256": "cb41ab9193860950e5ea392f59ef8099e0ae5b92dafebce73aa677edb41e0986",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/full-fixed-3.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/full-fixed-3.stdout.log",
+      "sha256": "65d7bf8c2bb389dc2af340e3718e8f2657c06e944a9b12dba54a1877791a5329",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/m3.patch",
+      "sha256": "3aa6718b36e297f354d012229b2958d6b6129327040af0a6e8246d655782e245",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/m3-fixed.patch",
+      "sha256": "e55f19ada7a0229fe4f719a70f2d00b309a379efe27d9a69fd31e76965e07fe7",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/mutation-t0.metadata.json",
+      "sha256": "3b7c641d9b04d015c545d0c4f5f009dafbe0299a20bf51680cfb27e6335df494",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/mutation-t0.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/mutation-t0.stdout.log",
+      "sha256": "d0163b8a01315bdd9b1e572308e5920496ecdb5c8d6c3156eb791e428a508f45",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/mutation-t0-collect.metadata.json",
+      "sha256": "e232ff3ea1706a9b2091caf4cf9f985c76e0c576f61e43eaeec3867a20f25565",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/mutation-t0-collect.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/mutation-t0-collect.stdout.log",
+      "sha256": "63645eb5575cd0299ec47cf33cdfd36170fdd6fcfbda7260ee9d7eb9212b8539",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/mutation-t1.metadata.json",
+      "sha256": "54f6b4455cd121220e19851086b9497dcaca7b39635fe41819b9083094d0e72d",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/mutation-t1.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/mutation-t1.stdout.log",
+      "sha256": "a98ac297c0e45789ccb4bb644d6bc578b741efb3d059737efd1d246149a7c56c",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/mutation-t1-collect.metadata.json",
+      "sha256": "1959668d887fecdf954454d29f4e5fb30267d1298e8cceff6ab29c8651b321c0",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/mutation-t1-collect.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/mutation-t1-collect.stdout.log",
+      "sha256": "4f732183e1ec2336e1a0fc4e736aca484fd825be5d94286fd61d27161bac76b3",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t0.metadata.json",
+      "sha256": "71f2738f540f689fa8c46f2081a47e02898146817c6f039e23e09a1061472165",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t0.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t0.stdout.log",
+      "sha256": "a84a979d17a019c53cbf0ac572c3d5a36322ecadf2e4c859570ff5ad654e5a0f",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t0-collect.metadata.json",
+      "sha256": "4c73f8e3816905bae99341f065590d08c89ff0c931340ded67e625d76f3d0809",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t0-collect.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t0-collect.stdout.log",
+      "sha256": "3d079b7a824b61e8bf14802025b18ec8088bddc8670e3659c4e154b07ce2b4f3",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1.metadata.json",
+      "sha256": "de4b4f51097fbd67bc11e91e3c6345231ca3dcd795510d6a9a3fe661b2661a9b",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1.stdout.log",
+      "sha256": "184b0bbb07950b5bb2b1c77f26a22a40e35e62044bfdb2ffa38098d38185de37",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-collect.metadata.json",
+      "sha256": "1385ebfced9855c954d7165a22402395bad54c252241d3046ca4f6b2b347fb7a",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-collect.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-collect.stdout.log",
+      "sha256": "2c846afd79dc293bbdfd58f28e7f39154f0c7684f692c0fe4671c992c950105f",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-race-check-1.metadata.json",
+      "sha256": "e6e38bf03a9d804282f4e2781e4e357a00e5e298ec7ac2fac143bfe74bf825fe",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-race-check-1.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-race-check-1.stdout.log",
+      "sha256": "71ab0c3ac58c98450a813e93e729f2ddd8efd6c89631b16d1b6c5cfc47eebebb",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-race-check-2.metadata.json",
+      "sha256": "cf3b573d9f718d589607e771afb98d9b650990ed43fce4c445acce35e8dce640",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-race-check-2.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-race-check-2.stdout.log",
+      "sha256": "941b07b4c0da805eae97efc0655cddbd0acaf9d33a219858a74b4e115569fd45",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-race-check-3.metadata.json",
+      "sha256": "41b46baad401123a762a6e0725d130ae7c6ee2079d222611c5a15b42a25cad34",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-race-check-3.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-race-check-3.stdout.log",
+      "sha256": "941b07b4c0da805eae97efc0655cddbd0acaf9d33a219858a74b4e115569fd45",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-retry-1.metadata.json",
+      "sha256": "439da871e0198ea9f6f6ff4555e33a2986a208cc405a392b1e6b3ce98a1c31b6",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-retry-1.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/r0-t1-retry-1.stdout.log",
+      "sha256": "9c5cc97e9b1fef55594a13919c09a55ee382218c1eb4a1f2afb1372e8ac912fc",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/requirements-lr3-lock.txt",
+      "sha256": "c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/ruff-fixed.metadata.json",
+      "sha256": "32320ff7d60c2e2a79a1e9b1a6221c9617302cb285412fd79f70028481e22177",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/ruff-fixed.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/ruff-fixed.stdout.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/Run-Evidence.ps1",
+      "sha256": "8842fe09523d50a5ff7deadb5528f0f3af2787b84b65b5a8e3dc0284b7709a97",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/Run-Evidence-lock-only.ps1",
+      "sha256": "afb91a28fcca9c9d693519ed38d414328bfd51185d8c3c1bd9a0df9f734e4425",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/Run-Evidence-original.ps1",
+      "sha256": "078189177d756884936d0a59fff842be902379a046118bbd86902f2e396a01bb",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/runner-adaptation.txt",
+      "sha256": "67eb2352d747fa560bbbe65adac4b1c9615510e9480658938c9a12709739d9bc",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/summary.md",
+      "sha256": "81debd73cb9c8c927410ebca936e171dfa97292c3f0b8182f56cab7a58df8496",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-fail.metadata.json",
+      "sha256": "6cd63ca3b0560dc78aed44a50d4a59f31709e7e4701285840c9276536a25b53f",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-fail.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-fail.stdout.log",
+      "sha256": "db8b22365e3c48fd697f70cba4d248f183ca6a5f4e434b32fe8c0c56d8c59f34",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-fixed-1.metadata.json",
+      "sha256": "17de8a5bfea4900033bcb31715c17a7a52c96c1a3014fe6eb5b52e87fe937593",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-fixed-1.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-fixed-1.stdout.log",
+      "sha256": "81d2c38d0cb6b8ead3fc117fc2fbd1a5c0cc9d4d2acd2d25702f9fa48f4a57a6",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-fixed-2.metadata.json",
+      "sha256": "3d1df875662c6ce715fcfc326edfdeeb1d3c69320c4fb5eba6fd0ef2dd477e58",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-fixed-2.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-fixed-2.stdout.log",
+      "sha256": "9c0445a72ac8cd606681eca0c84199f2406c37a2ae0d567d66122d031016f693",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-fixed-3.metadata.json",
+      "sha256": "5e4b830970dbe8ac80bf2b8a87264c0e12f2b7a63158e89c8ba7e19de2f6cea2",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-fixed-3.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-fixed-3.stdout.log",
+      "sha256": "bd115be3f3a95186ae588d3f35a155b5270a64132a688eb43a901a830aa07858",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-r0.metadata.json",
+      "sha256": "35986c45a67070e0ce297a787ed6db1bfc1515f6af47e1ba24361700db18f515",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-r0.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "path": "reports/lr3/mutations/m3/target-r0.stdout.log",
+      "sha256": "7eb0b2d94cf1b3d9588255d4b073b55bdea6fe77c342c84d071d004336019bd4",
+      "verified": true
+    }
+  ],
+  "runs": [
+    {
+      "label": "control-r0-verified",
+      "exit_code": 0,
+      "seconds": 2.0205577999999997,
+      "app_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+      "tests_tree": "c7d728937eb8cb06abe3ffb03a7c692b6775c654",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\r0\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "QUALIFICATION PASS"
+      ]
+    },
+    {
+      "label": "control-mutation-verified",
+      "exit_code": 0,
+      "seconds": 1.0120064,
+      "app_source": "4731481284e323f5205e251ccfc81af618f7c5b2",
+      "app_tree": "44c70a8b0516b115d99a0b55510018099e6aa002",
+      "tests_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+      "tests_tree": "c7d728937eb8cb06abe3ffb03a7c692b6775c654",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\mutation\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "QUALIFICATION PASS"
+      ]
+    },
+    {
+      "label": "control-fixed",
+      "exit_code": 0,
+      "seconds": 2.0214689,
+      "app_source": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+      "tests_tree": "c7d728937eb8cb06abe3ffb03a7c692b6775c654",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\fixed\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "QUALIFICATION PASS"
+      ]
+    },
+    {
+      "label": "r0-t0",
+      "exit_code": 0,
+      "seconds": 132.0729218,
+      "app_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+      "tests_tree": "c7d728937eb8cb06abe3ffb03a7c692b6775c654",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\r0\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "328 passed, 1 warning in 124.54s (0:02:04)"
+      ]
+    },
+    {
+      "label": "r0-t1",
+      "exit_code": 1,
+      "seconds": 132.2541822,
+      "app_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+      "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\r0-t1\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "FAILED tests/concurrency/test_final_races.py::test_ct05_effects_in_both_history_tables[submit-first]",
+        "1 failed, 353 passed, 1 warning in 125.32s (0:02:05)"
+      ]
+    },
+    {
+      "label": "r0-t1-retry-1",
+      "exit_code": 0,
+      "seconds": 140.1373214,
+      "app_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+      "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\r0-t1\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "354 passed, 1 warning in 133.57s (0:02:13)"
+      ]
+    },
+    {
+      "label": "mutation-t0",
+      "exit_code": 0,
+      "seconds": 120.0349746,
+      "app_source": "4731481284e323f5205e251ccfc81af618f7c5b2",
+      "app_tree": "44c70a8b0516b115d99a0b55510018099e6aa002",
+      "tests_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+      "tests_tree": "c7d728937eb8cb06abe3ffb03a7c692b6775c654",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\mutation\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "328 passed, 1 warning in 113.81s (0:01:53)"
+      ]
+    },
+    {
+      "label": "mutation-t1",
+      "exit_code": 1,
+      "seconds": 133.01702799999998,
+      "app_source": "4731481284e323f5205e251ccfc81af618f7c5b2",
+      "app_tree": "44c70a8b0516b115d99a0b55510018099e6aa002",
+      "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+      "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\mutation-t1\\app\\main.py",
+      "text_decoding": "Windows-1252 fallback for English summaries",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "FAILED tests/api/test_internships.py::test_draft_title_preserves_ascii_apostrophe_in_response_and_storage",
+        "1 failed, 353 passed, 1 warning in 126.08s (0:02:06)"
+      ]
+    },
+    {
+      "label": "target-r0",
+      "exit_code": 0,
+      "seconds": 2.036727,
+      "app_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+      "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\r0-t1\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "1 passed, 1 warning in 0.83s"
+      ]
+    },
+    {
+      "label": "target-fail",
+      "exit_code": 1,
+      "seconds": 2.0340325,
+      "app_source": "4731481284e323f5205e251ccfc81af618f7c5b2",
+      "app_tree": "44c70a8b0516b115d99a0b55510018099e6aa002",
+      "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+      "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\mutation-t1\\app\\main.py",
+      "text_decoding": "Windows-1252 fallback for English summaries",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "FAILED tests/api/test_internships.py::test_draft_title_preserves_ascii_apostrophe_in_response_and_storage",
+        "1 failed, 1 warning in 0.91s"
+      ]
+    },
+    {
+      "label": "target-fixed-1",
+      "exit_code": 0,
+      "seconds": 2.0125904,
+      "app_source": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+      "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\fixed-t1\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "1 passed, 1 warning in 0.94s"
+      ]
+    },
+    {
+      "label": "target-fixed-2",
+      "exit_code": 0,
+      "seconds": 2.015462,
+      "app_source": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+      "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\fixed-t1\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "1 passed, 1 warning in 0.65s"
+      ]
+    },
+    {
+      "label": "target-fixed-3",
+      "exit_code": 0,
+      "seconds": 2.0136088,
+      "app_source": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+      "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\fixed-t1\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "1 passed, 1 warning in 0.67s"
+      ]
+    },
+    {
+      "label": "full-fixed-1",
+      "exit_code": 1,
+      "seconds": 122.95163029999999,
+      "app_source": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+      "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\fixed-t1\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "FAILED tests/api/test_rbac.py::test_rbac_authenticates_all_product_roles_and_denies_wrong_roles[Moderator-403]",
+        "1 failed, 353 passed, 1 warning in 117.16s (0:01:57)"
+      ]
+    },
+    {
+      "label": "full-fixed-2",
+      "exit_code": 0,
+      "seconds": 122.8274605,
+      "app_source": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+      "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\fixed-t1\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "354 passed, 1 warning in 116.87s (0:01:56)"
+      ]
+    },
+    {
+      "label": "full-fixed-3",
+      "exit_code": 0,
+      "seconds": 124.11128599999999,
+      "app_source": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+      "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\fixed-t1\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "============================== warnings summary ===============================",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "354 passed, 1 warning in 117.82s (0:01:57)"
+      ]
+    },
+    {
+      "label": "ruff-fixed",
+      "exit_code": 0,
+      "seconds": 1.0112364999999999,
+      "app_source": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+      "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+      "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+      "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+      "app_import": "C:\\Users\\drmak\\sim-lr3-m3\\fixed-t1\\app\\main.py",
+      "text_decoding": "UTF-8/BOM",
+      "summary": [
+        "All checks passed!"
+      ]
+    }
+  ],
+  "limitations": [
+    "Initial control-r0/control-mutation have invalid import-origin checks; use verified replacements.",
+    "Initial R0/T1 has one non-target history submit-first failure, then full retry passes.",
+    "First full-fixed has one non-target Moderator-403 failure; later two full runs pass.",
+    "Root causes of non-target failures are not established; no clean-first-run claim.",
+    "Remote environment and timing are attributed to author; local reviewer runtime differs.",
+    "Technical recommendation is not personal human acceptance by Hlib."
+  ],
+  "technical_recommendation": "RECOMMEND ACCEPTED WITH DOCUMENTED LIMITATIONS",
+  "human_reviewer": "Tymbota Hlib; personal acceptance PENDING"
+}

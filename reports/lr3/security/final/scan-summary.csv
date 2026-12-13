@@ -1,0 +1,4 @@
+case,source_sha,findings,errors,severity_h_m_l,confidence_h_m_l,loc,exit_code,seconds
+r0,26bb87039ccc0529627d6f0fb502fd52b35c148c,3,0,0/2/1,1/2/0,3240,1,1.209
+m3,4731481284e323f5205e251ccfc81af618f7c5b2,3,0,0/2/1,1/2/0,3243,1,0.508
+m3-fixed,ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2,3,0,0/2/1,1/2/0,3240,1,0.52
