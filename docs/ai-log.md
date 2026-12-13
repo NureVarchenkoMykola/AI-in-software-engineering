@@ -762,3 +762,7 @@ Coordinator David Tavdgiridze reported Hlib's personal acceptance of HUM-05 and 
 ### LR3-FAST-04 — Official T1 freeze
 
 Coordinator David Tavdgiridze explicitly approved the official T1 freeze. G5 and G6 CLOSED — ACCEPTED. Recorded PASS for 22 accepted API/INTEGRATION traceability rows with references to their evidence. UI statuses are unchanged. Candidate 7cb5eb9289637046586158ed69a57b905c5fe316 retains the verified app and tests trees and documented 354/354 regression and Ruff PASS. Reused the execution evidence. Annotated tag lab03-t1-frozen identifies the frozen revision. Mutation experiments are authorized. Mutation score remains NOT MEASURED.
+
+### LR3-FAST-06 — Final evidence integration
+
+Integrated PRs #8, #10, #9, #11 and #12 with original histories. Verified manifests and source identities, reused regression evidence and preserved raw bytes. T0 mutation score 1/3, T1 3/3. The coordinator accepted M1/M2/M3, Bandit and Ruff within documented limitations. G7–G9 CLOSED. G10 OPEN pending independent written acceptance of the integrated SHA.

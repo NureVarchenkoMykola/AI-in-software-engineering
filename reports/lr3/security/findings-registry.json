@@ -14,7 +14,7 @@
     "verification_method": "Constant column-list provenance and bound input checks from R0 review; exact finding-source blobs identical across all three versions; fresh scan comparison",
     "evidence": "final/bandit-r0.json; final/bandit-r0.metadata.json; final/source-verification.json; r0-review.md; analysis.stdout.log",
     "decision": "No SQL-injection path demonstrated in these exact functions; do not suppress or change code",
-    "human_acceptance": "PENDING: Hlib and coordinator review"
+    "human_acceptance": "ACCEPTED IN SCOPE: Hlib confirmation relayed by coordinator; coordinator accepted in LR3-FAST-06"
   },
   {
     "id": "BND-02",
@@ -31,7 +31,7 @@
     "verification_method": "Constant column-list provenance and bound input checks from R0 review; exact finding-source blobs identical across all three versions; fresh scan comparison",
     "evidence": "final/bandit-r0.json; final/bandit-r0.metadata.json; final/source-verification.json; r0-review.md; analysis.stdout.log",
     "decision": "No SQL-injection path demonstrated in these exact functions; do not suppress or change code",
-    "human_acceptance": "PENDING: Hlib and coordinator review"
+    "human_acceptance": "ACCEPTED IN SCOPE: Hlib confirmation relayed by coordinator; coordinator accepted in LR3-FAST-06"
   },
   {
     "id": "BND-03",
@@ -48,7 +48,7 @@
     "verification_method": "Assertion is removed under optimization; API validates company_name and DB rejects NULL; no supported-runtime bypass demonstrated",
     "evidence": "final/bandit-r0.json; final/bandit-r0.metadata.json; final/source-verification.json; r0-review.md; analysis.stdout.log",
     "decision": "Keep actual-defect claim NOT VERIFIED; no automatic fix or suppression",
-    "human_acceptance": "PENDING: Hlib and coordinator review"
+    "human_acceptance": "ACCEPTED IN SCOPE: Hlib confirmation relayed by coordinator; coordinator accepted in LR3-FAST-06"
   },
   {
     "id": "BND-01",
@@ -65,7 +65,7 @@
     "verification_method": "Constant column-list provenance and bound input checks from R0 review; exact finding-source blobs identical across all three versions; fresh scan comparison",
     "evidence": "final/bandit-m3.json; final/bandit-m3.metadata.json; final/source-verification.json; r0-review.md; analysis.stdout.log",
     "decision": "No SQL-injection path demonstrated in these exact functions; do not suppress or change code",
-    "human_acceptance": "PENDING: Hlib and coordinator review"
+    "human_acceptance": "ACCEPTED IN SCOPE: Hlib confirmation relayed by coordinator; coordinator accepted in LR3-FAST-06"
   },
   {
     "id": "BND-02",
@@ -82,7 +82,7 @@
     "verification_method": "Constant column-list provenance and bound input checks from R0 review; exact finding-source blobs identical across all three versions; fresh scan comparison",
     "evidence": "final/bandit-m3.json; final/bandit-m3.metadata.json; final/source-verification.json; r0-review.md; analysis.stdout.log",
     "decision": "No SQL-injection path demonstrated in these exact functions; do not suppress or change code",
-    "human_acceptance": "PENDING: Hlib and coordinator review"
+    "human_acceptance": "ACCEPTED IN SCOPE: Hlib confirmation relayed by coordinator; coordinator accepted in LR3-FAST-06"
   },
   {
     "id": "BND-03",
@@ -99,7 +99,7 @@
     "verification_method": "Assertion is removed under optimization; API validates company_name and DB rejects NULL; no supported-runtime bypass demonstrated",
     "evidence": "final/bandit-m3.json; final/bandit-m3.metadata.json; final/source-verification.json; r0-review.md; analysis.stdout.log",
     "decision": "Keep actual-defect claim NOT VERIFIED; no automatic fix or suppression",
-    "human_acceptance": "PENDING: Hlib and coordinator review"
+    "human_acceptance": "ACCEPTED IN SCOPE: Hlib confirmation relayed by coordinator; coordinator accepted in LR3-FAST-06"
   },
   {
     "id": "BND-01",
@@ -116,7 +116,7 @@
     "verification_method": "Constant column-list provenance and bound input checks from R0 review; exact finding-source blobs identical across all three versions; fresh scan comparison",
     "evidence": "final/bandit-m3-fixed.json; final/bandit-m3-fixed.metadata.json; final/source-verification.json; r0-review.md; analysis.stdout.log",
     "decision": "No SQL-injection path demonstrated in these exact functions; do not suppress or change code",
-    "human_acceptance": "PENDING: Hlib and coordinator review"
+    "human_acceptance": "ACCEPTED IN SCOPE: Hlib confirmation relayed by coordinator; coordinator accepted in LR3-FAST-06"
   },
   {
     "id": "BND-02",
@@ -133,7 +133,7 @@
     "verification_method": "Constant column-list provenance and bound input checks from R0 review; exact finding-source blobs identical across all three versions; fresh scan comparison",
     "evidence": "final/bandit-m3-fixed.json; final/bandit-m3-fixed.metadata.json; final/source-verification.json; r0-review.md; analysis.stdout.log",
     "decision": "No SQL-injection path demonstrated in these exact functions; do not suppress or change code",
-    "human_acceptance": "PENDING: Hlib and coordinator review"
+    "human_acceptance": "ACCEPTED IN SCOPE: Hlib confirmation relayed by coordinator; coordinator accepted in LR3-FAST-06"
   },
   {
     "id": "BND-03",
@@ -150,6 +150,6 @@
     "verification_method": "Assertion is removed under optimization; API validates company_name and DB rejects NULL; no supported-runtime bypass demonstrated",
     "evidence": "final/bandit-m3-fixed.json; final/bandit-m3-fixed.metadata.json; final/source-verification.json; r0-review.md; analysis.stdout.log",
     "decision": "Keep actual-defect claim NOT VERIFIED; no automatic fix or suppression",
-    "human_acceptance": "PENDING: Hlib and coordinator review"
+    "human_acceptance": "ACCEPTED IN SCOPE: Hlib confirmation relayed by coordinator; coordinator accepted in LR3-FAST-06"
   }
 ]

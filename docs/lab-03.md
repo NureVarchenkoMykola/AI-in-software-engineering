@@ -1,7 +1,7 @@
 # Лабораторна робота №3. Student Internship Manager
 
 Координатор — Тавдгірідзе Давид.
-Стан звіту — **FINAL REPORT DRAFT READY — AWAITING MUTATION EVIDENCE**. G1–G6 CLOSED, G7–G10 OPEN.
+Стан звіту — **FINAL REPORT READY — AWAITING INDEPENDENT G10 ACCEPTANCE**. G1–G9 CLOSED, G10 OPEN.
 
 ## 1. Мета лабораторної роботи
 
@@ -109,7 +109,7 @@ T1 складається з 328 T0, 3 AI, 7 HUM, 6 Batch A, 8 Batch B і 2 P11.
 | Branch coverage | 392/482 · 81.32780082987551% | 392/482 · 81.32780082987551% | 0 в. п. |
 | Стандартний pytest, с | 341,03 | 191,78 | −149,25 |
 | Зовнішня тривалість, с | 357,04 | 198,82 | −158,22 |
-| Mutation score | NOT MEASURED | NOT MEASURED | — |
+| Mutation score | 1/3 · 33,33% | 3/3 · 100% | +66,67 в. п. |
 
 Тривалість — фактичні виміри окремих запусків. Причину різниці не встановлено. Покриття рядків і гілок залишилося однаковим, а нові оракули розширили перевірені нормативні сценарії. [T1 coverage JSON](../reports/lr3/coverage-t1-candidate.json) · [Порівняння із provenance](lr3-ac-reconciliation.md)
 
@@ -119,23 +119,25 @@ T1 складається з 328 T0, 3 AI, 7 HUM, 6 Batch A, 8 Batch B і 2 P11.
 
 ## 17. Матриця результатів M1–M3
 
-| Мутація | Mutant SHA / app tree | Qualification | T0, результат / exit / с | T1, результат / exit / с | Оракул і докази |
-| --- | --- | --- | --- | --- | --- |
-| M1 · stale Reject | PENDING | PENDING | NOT MEASURED | NOT MEASURED | PENDING |
-| M2 · rejected PATCH | `e78ad111efa7b0da25943999c96e7a61795c6244` / `20ebfbd91bcc05b4c295092cea8b325dff7de89f` | PASS на R0 і M2 | SURVIVED · 328/328 PASS · exit `0` · 127,30 с | KILLED · 352 PASS, 2 FAIL · exit `1` · 142,25 с | AI‑01 і HUM‑04 виявили частковий запис після `422`. [Матриця й метадані](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/blob/e710c0f549b8300d624cb062a31110bde66837ab/reports/lr3/mutations/m2/matrix.json) |
-| M3 · U+0027 → U+2019 | PENDING | PENDING | NOT MEASURED | NOT MEASURED | PENDING |
+| Мутація | T0 · результат, exit і pytest time | T1 · результат, exit і pytest time | Оракул |
+| --- | --- | --- | --- |
+| M1 | KILLED · 327 PASS, 1 FAIL · 1 · 103,93 с | KILLED · 353 PASS, 1 FAIL · 1 · 116,39 с | Успадкований test_send_queue_rejection_and_resubmission в обох наборах |
+| M2 | SURVIVED · 328 PASS · 0 · 127,30 с | KILLED · 352 PASS, 2 FAIL · 1 · 142,25 с | AI-01 і HUM-04, частковий запис після 422 |
+| M3 | SURVIVED · 328 PASS · 0 · 113,81 с | KILLED · 353 PASS, 1 FAIL · 1 · 126,08 с | AI-02, U+0027 перетворено на U+2019 |
 
-Гіпотези з плану — M1 KILLED обома наборами, M2 і M3 SURVIVED на T0 та KILLED на T1. Фактичний mutation score для обох наборів — **NOT MEASURED**. Після кваліфікації зазначити окремо чисельник KILLED і фактичний знаменник валідних клітинок для кожного набору.
+Пакети підтверджують qualification усіх трьох мутацій. T0 — **1/3 = 33,33%**, T1 — **3/3 = 100%**, різниця **+66,67 відсоткового пункту**. Знаменник — три кваліфіковані мутації. Тривалості наведено для відповідних прогонів, між хостами вони не є контрольованим порівнянням.
+
+| Мутація | Source SHA | Fixed SHA | Evidence SHA | Рецензент |
+| --- | --- | --- | --- | --- |
+| M1 | c88a45ea61cd86efd72e0c2bf2ffdd9d28d024aa | 2c8e3d6f87e09aa6a439d82e58212b04e66e454a | 543dde9160910c6a7517342f4139a883e2d94ef2 | Олександр · ACCEPTED |
+| M2 | e78ad111efa7b0da25943999c96e7a61795c6244 | Не вимагався | e710c0f549b8300d624cb062a31110bde66837ab | Марко · ACCEPTED |
+| M3 | 4731481284e323f5205e251ccfc81af618f7c5b2 | ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2 | 2440b5f8a9dee635b68aa8801ad1691effbc75c0 | Гліб · ACCEPTED WITH DOCUMENTED LIMITATIONS |
+
+[М1: звіт](../reports/lr3/mutations/m1/m1-report.md) · [М2: матриця](../reports/lr3/mutations/m2/matrix.json) · [М3: звіт](../reports/lr3/mutations/m3/summary.md)
 
 ## 18. Skill v1 та виправлення M1
 
-Skill internship-slice v1 — 4fd42d5054321bf78ad4a139c9b3d6457a3c3706. План передбачає ручне застосування M05/SIM-S03, вузький allowlist сервісу, safety review, відновлення revision guard та незалежне рев’ю fixed SHA. Статус виконання — **PENDING**. [Skill](../.agents/skills/internship-slice/SKILL.md) · [Процедура](lr3-mutation-execution.md)
-
-| M1 доказ | SHA / фактичний результат | Артефакт |
-| --- | --- | --- |
-| R0 target PASS → mutant target FAIL | PENDING | PENDING |
-| Fixed diff, Skill і незалежне рішення | PENDING | PENDING |
-| Fixed target та full T1, перший і повторний прогін | PENDING | PENDING |
+Микола вручну застосував Skill v1 (4fd42d5054321bf78ad4a139c9b3d6457a3c3706), M05/SIM-S03, обмежив diff файлом сервісу й відновив revision guard. Target на R0 пройшов, на M1 упав на HTTP 200 замість 409, після fix двічі пройшов. Повні fixed T1 дали 354/354 за 112,48 і 119,64 с, Ruff PASS. Fixed app tree збігається з R0. Незалежний рецензент Олександр прийняв результат, маніфест 63/63. [Доказ](../reports/lr3/mutations/m1/m1-report.md) · [Приймання PR №9](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/pull/9#pullrequestreview-6321952595)
 
 ## 19. Аналіз M2
 
@@ -152,50 +154,34 @@ Skill internship-slice v1 — 4fd42d5054321bf78ad4a139c9b3d6457a3c3706. План
 
 ## 20. Виправлення M3
 
-Перевірити звичайний title і апостроф у POST, GET та SQLite. Виправлення відновлює точний текст у зв’язаному SQL-параметрі. Передати M3 і M3-fixed SHA відповідальному за Bandit. Статус — **PENDING**.
+На M3 звичайна назва збереглася, а апостроф U+0027 перетворився на U+2019 у POST/GET/SQLite. AI-02 виявив цільову зміну. Fix відновив незмінний title у bind-параметрі, SQL залишився параметризованим. Цільовий тест пройшов у двох послідовних успішних циклах після fix (2 і 3), повні T1 дали 354/354 за 116,87 і 117,82 с. Ruff PASS. Fixed app tree відповідає R0. Гліб прийняв M3 з документованими обмеженнями, маніфест 99/99.
 
-| M3 доказ | SHA / фактичний результат | Артефакт |
-| --- | --- | --- |
-| R0 target PASS → mutant target FAIL | PENDING | PENDING |
-| Fixed diff та незалежне рішення | PENDING | PENDING |
-| Fixed target та full T1, перший і повторний прогін | PENDING | PENDING |
+**Обмеження:** первинні R0/T1 та full-fixed-1 мали нецільові падіння. Першопричини не встановлено. Їх виключено з mutation kills, доказів їх виправлення немає. Логи первинних прогонів збережено. [Доказ M3](../reports/lr3/mutations/m3/summary.md) · [Незалежне рев’ю](../reports/lr3/security/final/m3-independent-review.md) · [Особисте приймання](../reports/lr3/security/final/personal-confirmation.md)
 
 ## 21. Порівняльний Bandit
 
-Нові R0/M3/M3-fixed скани порівнюють в одному кваліфікованому середовищі за сталих версії, scope app/ і правил. Нульова дельта допустима. Історичний R0 наведено в розділі 8. Порівняльна серія — **NOT MEASURED**.
+| Ревізія | Findings | HIGH/MEDIUM/LOW | Scan errors | Exit |
+| --- | ---: | --- | ---: | ---: |
+| R0 | 3 | 0/2/1 | 0 | 1 |
+| M3 | 3 | 0/2/1 | 0 | 1 |
+| M3-fixed | 3 | 0/2/1 | 0 | 1 |
 
-| Ревізія | SHA | Findings / severity / confidence | Scan errors / exit / с | JSON і лог |
-| --- | --- | --- | --- | --- |
-| R0 · новий скан | 26bb87039ccc0529627d6f0fb502fd52b35c148c | NOT MEASURED | PENDING | PENDING |
-| M3 | PENDING | NOT MEASURED | PENDING | PENDING |
-| M3-fixed | PENDING | NOT MEASURED | PENDING | PENDING |
+Дельта findings — 0. Exit 1 означає, що сканер зареєстрував findings, а JSON підтверджує відсутність помилок сканування. Нульова дельта узгоджується з поведінковою природою M3 та збереженням SQL binding. [Точні SHA і тривалості](../reports/lr3/security/final/scan-summary.csv) · [Звіт і метадані](../reports/lr3/security/final/final-summary.md)
 
 ## 22. Фінальний Ruff
 
-Для перевіреного кандидата Ruff E4,E7,E9,F,I — PASS, exit 0. Frozen app/tests trees збігаються з перевіреними. Фінальний післяекспериментальний прогін — **PENDING**. [Лог Ruff кандидата](../reports/lr3/t1-candidate/ruff.log)
-
-| Ревізія | SHA джерел | Результат / exit / с | Лог |
-| --- | --- | --- | --- |
-| Frozen T1 · фінальна перевірка | PENDING | PENDING | PENDING |
-| M3-fixed × frozen tests | PENDING | PENDING | PENDING |
+Frozen T1 на R0 app і Frozen T1 з M3-fixed app — **PASS**, exit 0 в обох прогонах з E4,E7,E9,F,I. [Frozen T1](../reports/lr3/security/final/ruff-frozen-t1.metadata.json) · [M3-fixed](../reports/lr3/security/final/ruff-m3-fixed-t1.metadata.json)
 
 ## 23. Реєстр AI findings
 
-Післяекспериментальний реєстр AI-тверджень — **PENDING**. Первинні AI-тести та їх приймання зафіксовано окремо в розділах 9–10. Використовувати статуси CONFIRMED, REFUTED, NOT VERIFIED та розділяти джерела AI і Bandit. Якщо обчислюється precision, застосовувати TP/(TP+FP) для кожного джерела окремо, за нульового знаменника — N/A.
+AI-твердження про тестові оракули документуються окремо від сканів Bandit. Спостереження AI-01 підтверджено частковим записом на M2, AI-02 — перетворенням символу на M3, AI-03 — уже прийнятим ізольованим тестом exact normalized direction на R0. Ці результати не утворюють вибірку для оцінювання precision. [Рев’ю AI-оракулів](lr3-ai-test-review.md)
 
-| ID | Джерело | SHA коду | Твердження | Статус | Метод, доказ і рішення |
-| --- | --- | --- | --- | --- | --- |
-| BND-01 | Bandit | R0 | B608, applications.py:54 | REFUTED у перевіреній області | Стала проєкція, bind internship_id |
-| BND-02 | Bandit | R0 | B608, applications.py:65 | REFUTED у перевіреній області | Стала проєкція, bind internship_id і reference |
-| BND-03 | Bandit | R0 | B101, auth.py:151 | NOT VERIFIED | Assert та попередня валідація розглянуті, реальний дефект не встановлено |
-| PENDING | AI | PENDING | PENDING | PENDING | PENDING |
-
-[Повний наявний security registry](../reports/lr3/security/findings-registry.csv)
+BND-01/02 — REFUTED щодо двох перевірених SQL-запитів зі сталою проєкцією та зв’язаними параметрами. BND-03 — NOT VERIFIED як реальний дефект. Гліб особисто прийняв класифікацію в задокументованій області, координатор передав підтвердження й прийняв результати в тих самих межах. [Актуальний реєстр](../reports/lr3/security/findings-registry.csv) · [Підтвердження](evidence/team/hlib-lr3-findings-acceptance.md)
 
 ## 24. Обмеження експерименту
 
-Оцінка обмежена трьома погодженими мутаціями і реалізованою API-частиною. Покриття не поширюється на графічний UI. Різні локальні середовища учасників документуються, а порівнювані прогони одного експерименту проводяться в однаковому середовищі. Фінальне приймання, порівняльний Bandit, mutation score і причинний висновок про тривалість ще відсутні. Формальне погодження викладачем не підтверджене в наявних матеріалах. [Межі та методика](lr3-experiment-plan.md)
+Результати стосуються трьох мутацій і реалізованої API-частини. UI має окреме трасування. Причини різниці виміряних тривалостей та первинних нецільових падінь M3 не встановлено. BND-03 залишається NOT VERIFIED. Для відтворення на Windows використано адаптований runner M1 з перевіркою app.main.__file__ та нормалізованого lock. Обидві версії runner збережено в пакеті M1. Історичні raw logs із CRLF, пробілами pytest та іншими форматними особливостями збережено побайтно. Формальне погодження викладачем і повна звірка з оригіналом методичних рекомендацій не підтверджені. [Адаптований план](lr3-experiment-plan.md)
 
 ## 25. Висновки
 
-T1 зафіксовано на спільному R0. Набір збільшився на 26 пройдених випадків і зберіг вихідні line/branch coverage. Людське рев’ю, взаємні пояснення та нормативна звірка дали підставу закрити G1–G6. Для остаточного звіту потрібні кваліфікація мутацій, повна матриця, виправлення M1/M3, порівняльні security-докази та незалежне приймання. **G7–G10 OPEN.**
+T1 виявив усі три кваліфіковані мутації, T0 — одну. Здатність виявляти ці дефекти покращилась на 66,67 відсоткового пункту за незмінних line і branch coverage. Виконання fail → fix → pass підтверджено для M1 та M3. Фінальні Bandit і Ruff задокументовано. G1–G9 CLOSED. G10 OPEN до письмового незалежного приймання зведеного комплекту на точному SHA. [Контрольні етапи](lr3-team-plan.md)
