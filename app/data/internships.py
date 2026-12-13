@@ -71,13 +71,16 @@ def _parameters(editable: InternshipFields) -> tuple[object, ...]:
 def insert_draft(
     connection: Connection, company_id: int, editable: InternshipFields, timestamp: str
 ) -> Internship:
+    title, *remaining = _parameters(editable)
+    if isinstance(title, str):
+        title = title.replace("\u0027", "\u2019")
     row = connection.execute(
         """INSERT INTO internship
            (company_id, title, direction, technology_stack, description, responsibilities,
             requirements, places, location, work_format, duration, mentor_contact, deadline,
             created_at, updated_at)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *""",
-        (company_id, *_parameters(editable), timestamp, timestamp),
+        (company_id, title, *remaining, timestamp, timestamp),
     ).fetchone()
     return _from_row(row)
 
