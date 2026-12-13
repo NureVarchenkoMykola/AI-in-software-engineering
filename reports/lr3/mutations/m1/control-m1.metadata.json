@@ -1,0 +1,17 @@
+﻿{
+    "label":  "control-m1",
+    "executable":  "D:\\лекції\\4 курс\\шиупи\\выгрузНаГит\\.venv-lr3\\Scripts\\python.exe",
+    "arguments":  [
+                      "\"D:\\лекції\\4 курс\\шиупи\\sim-lr3-m1\\control.py\"",
+                      "m1"
+                  ],
+    "cwd":  "D:\\лекції\\4 курс\\шиупи\\sim-lr3-m1\\mutation",
+    "app_import":  "D:\\лекції\\4 курс\\шиупи\\sim-lr3-m1\\mutation\\app\\main.py",
+    "started_utc":  "2026-12-13T14:15:43.3124485+00:00",
+    "seconds":  3.0437053,
+    "exit_code":  0,
+    "app_source":  "c88a45ea61cd86efd72e0c2bf2ffdd9d28d024aa",
+    "app_tree":  "d25d4dce71dafe1d3d3e60602291b9d77bbfaa2a",
+    "tests_source":  "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "tests_tree":  "c7d728937eb8cb06abe3ffb03a7c692b6775c654"
+}

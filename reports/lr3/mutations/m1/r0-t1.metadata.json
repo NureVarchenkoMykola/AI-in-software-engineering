@@ -1,0 +1,18 @@
+﻿{
+    "label":  "r0-t1",
+    "executable":  "D:\\лекції\\4 курс\\шиупи\\выгрузНаГит\\.venv-lr3\\Scripts\\python.exe",
+    "arguments":  [
+                      "-m",
+                      "pytest",
+                      "-q"
+                  ],
+    "cwd":  "D:\\лекції\\4 курс\\шиупи\\sim-lr3-m1\\r0-t1",
+    "app_import":  "D:\\лекції\\4 курс\\шиупи\\sim-lr3-m1\\r0-t1\\app\\main.py",
+    "started_utc":  "2026-12-13T14:21:15.8878962+00:00",
+    "seconds":  124.9167064,
+    "exit_code":  0,
+    "app_source":  "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "app_tree":  "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+    "tests_source":  "cdc855d527b829d3e01126769b393fabdd6f7daa",
+    "tests_tree":  "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd"
+}

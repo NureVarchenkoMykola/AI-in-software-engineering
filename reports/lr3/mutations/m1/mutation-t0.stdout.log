@@ -1,0 +1,61 @@
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 65%]
+F....................................................................... [ 87%]
+........................................                                 [100%]
+================================== FAILURES ===================================
+_________________ test_send_queue_rejection_and_resubmission __________________
+
+review_app = (<starlette.testclient.TestClient object at 0x00000291036F2CF0>, WindowsPath('C:/Users/humster/AppData/Local/Temp/pyte...h.SignupService object at 0x00000291036D6900>, [datetime.datetime(2026, 12, 4, 0, 0, 2, tzinfo=datetime.timezone.utc)])
+
+    def test_send_queue_rejection_and_resubmission(review_app):
+        client, path, company, moderator, _, wall = review_app
+        identifier = create(client, company, FULL)
+        assert client.get(MODERATION, headers=moderator).json() == []
+        assert client.get(f"{MODERATION}/{identifier}", headers=moderator).status_code == 404
+        wall[0] += timedelta(seconds=1)
+        send = company_command(client, company, identifier)
+        assert send.status_code == 200
+        assert send.json()["status"] == "Pending Review"
+        assert "review_revision" not in send.json()
+        view = {"internship_id": identifier, "company_name": "Example Company",
+                "status": "Pending Review", "review_revision": 1, **FULL}
+        assert client.get(MODERATION, headers=moderator).json() == [view]
+        assert client.get(f"{MODERATION}/{identifier}", headers=moderator).json() == view
+        assert client.get(MODERATION, headers=company).status_code == 403
+        assert client.get(MODERATION).status_code == 401
+        assert company_command(client, moderator, identifier).status_code == 403
+        wall[0] += timedelta(seconds=1)
+        result = moderate(client, moderator, identifier, 1, "reject", comment="  More detail  ")
+        assert result.status_code == 200
+        assert result.json() == {"internship_id": identifier, "action": "reject", "resulting_status": "Rejected"}
+        rejected = persisted(path, identifier)
+        assert rejected[0]["last_rejection_comment"] == "More detail"
+        assert json.loads(rejected[0]["last_rejected_snapshot"]) == FULL
+        assert rejected[0]["review_revision"] == 1
+        assert client.get(MODERATION, headers=moderator).json() == []
+        assert company_command(client, company, identifier, expected="Rejected").json()["code"] == "NO_CORRECTIONS"
+        assert persisted(path, identifier) == rejected
+        for fields in ({"title": " Changed "}, {"title": FULL["title"]}):
+            assert client.patch(f"{COMPANY}/{identifier}", headers=company, json=fields).status_code == 200
+        assert company_command(client, company, identifier, expected="Rejected").json()["code"] == "NO_CORRECTIONS"
+        assert client.patch(f"{COMPANY}/{identifier}", headers=company, json={"places": 3}).status_code == 200
+        assert company_command(client, company, identifier, expected="Rejected").status_code == 200
+        pending = persisted(path, identifier)
+        assert pending[0]["review_revision"] == 2
+        assert pending[0]["last_rejected_snapshot"] == rejected[0]["last_rejected_snapshot"]
+        stale = moderate(client, moderator, identifier, 1, "reject", comment="Must never replace")
+>       assert stale.status_code == 409
+E       assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\api\test_moderation.py:129: AssertionError
+============================== warnings summary ===============================
+..\..\выгрузНаГит\.venv-lr3\Lib\site-packages\fastapi\testclient.py:1
+  D:\лекції\4 курс\шиупи\выгрузНаГит\.venv-lr3\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/api/test_moderation.py::test_send_queue_rejection_and_resubmission
+1 failed, 327 passed, 1 warning in 103.93s (0:01:43)
