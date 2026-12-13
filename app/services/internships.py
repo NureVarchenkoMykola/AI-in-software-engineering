@@ -289,7 +289,9 @@ class InternshipService:
             cycles = self._checked_cycle_count(connection, current)
             if revision > cycles:
                 raise InternshipNotFound
-            if current.status != "Pending Review" or revision != current.review_revision:
+            if current.status != "Pending Review" or (
+                action != "reject" and revision != current.review_revision
+            ):
                 raise StaleReview
             target = "Published" if action == "approve" else "Rejected"
             timestamp = format_utc(now)
