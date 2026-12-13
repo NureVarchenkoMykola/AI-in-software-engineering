@@ -38,7 +38,7 @@
   ],
   "collection_equivalence": "Exact node IDs match Marko: 328 T0 and 354 T1",
   "author_review": "RECOMMEND ACCEPTED WITH DOCUMENTED LIMITATIONS",
-  "human_acceptance": "PENDING",
+  "human_acceptance": "HLIB: ACCEPTED WITH DOCUMENTED LIMITATIONS (M3), 2026-12-13; coordinator review PENDING",
   "comparative_scans": [
     {
       "case": "r0",
@@ -87,5 +87,6 @@
       "added": 0,
       "removed": 0
     }
-  }
+  },
+  "personal_confirmation": "personal-confirmation.md"
 }

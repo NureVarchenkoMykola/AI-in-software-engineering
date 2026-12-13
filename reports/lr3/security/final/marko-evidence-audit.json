@@ -793,5 +793,6 @@
     "Technical recommendation is not personal human acceptance by Hlib."
   ],
   "technical_recommendation": "RECOMMEND ACCEPTED WITH DOCUMENTED LIMITATIONS",
-  "human_reviewer": "Tymbota Hlib; personal acceptance PENDING"
+  "human_reviewer": "Tymbota Hlib; personal acceptance WITH DOCUMENTED LIMITATIONS confirmed 2026-12-13",
+  "personal_confirmation": "personal-confirmation.md"
 }
