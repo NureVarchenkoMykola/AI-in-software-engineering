@@ -1,0 +1,16 @@
+﻿Suite: t0
+Baseline count: 328
+Baseline unique: 328
+Mutation count: 328
+Mutation unique: 328
+Node ID differences: 0
+Collection identity: PASS
+
+Suite: t1
+Baseline count: 354
+Baseline unique: 354
+Mutation count: 354
+Mutation unique: 354
+Node ID differences: 0
+Collection identity: PASS
+
