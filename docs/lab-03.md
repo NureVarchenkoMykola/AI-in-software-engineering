@@ -148,7 +148,7 @@ Skill internship-slice v1 — 4fd42d5054321bf78ad4a139c9b3d6457a3c3706. План
 
 Базові прогони на R0 дали 328/328 PASS для T0 і 354/354 PASS для T1. На M2 перевірки AI‑01 і HUM‑04 впали на звірці профілю після відмови. Повторний цільовий прогін відтворив обидва падіння. Для відновлення атомарної межі перевірка повноти результуючого профілю має відхиляти PATCH до запису й `commit`. [Повний звіт M2](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/blob/e710c0f549b8300d624cb062a31110bde66837ab/reports/lr3/mutations/m2/README.md) · [Цільовий прогін](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/blob/e710c0f549b8300d624cb062a31110bde66837ab/reports/lr3/mutations/m2/target-mutation.stdout.log)
 
-Технічне рев’ю прийнято за повідомленням координатора. Незалежне приймання Марком очікується. [PR #8 з доказами](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/pull/8)
+Технічне рев’ю прийнято координатором. Остаточне незалежне приймання M2 — **ACCEPTED**. Максименко Марко прийняв технічні результати й публікацію доказів та погодив збереження оригінальних логів і маніфесту SHA-256. [Остаточне рішення Марка в PR #8](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/pull/8#pullrequestreview-6322367870)
 
 ## 20. Виправлення M3
 
