@@ -1,0 +1,19 @@
+﻿{
+    "label":  "fixed-rbac-check-3",
+    "executable":  "C:\\Users\\drmak\\AppData\\Local\\Temp\\sim-marko-lr3-hum04\\venv\\Scripts\\python.exe",
+    "arguments":  [
+                      "-m",
+                      "pytest",
+                      "-q",
+                      "tests/api/test_rbac.py::test_rbac_authenticates_all_product_roles_and_denies_wrong_roles[Moderator-403]"
+                  ],
+    "cwd":  "C:\\Users\\drmak\\sim-lr3-m3\\fixed-t1",
+    "app_import":  "C:\\Users\\drmak\\sim-lr3-m3\\fixed-t1\\app\\main.py",
+    "started_utc":  "2026-12-13T16:14:54.7336768+00:00",
+    "seconds":  2.0164513,
+    "exit_code":  0,
+    "app_source":  "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+    "app_tree":  "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+    "tests_source":  "cdc855d527b829d3e01126769b393fabdd6f7daa",
+    "tests_tree":  "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd"
+}

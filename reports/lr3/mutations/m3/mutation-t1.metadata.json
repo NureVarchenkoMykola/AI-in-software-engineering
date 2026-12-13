@@ -1,0 +1,18 @@
+﻿{
+    "label":  "mutation-t1",
+    "executable":  "C:\\Users\\drmak\\AppData\\Local\\Temp\\sim-marko-lr3-hum04\\venv\\Scripts\\python.exe",
+    "arguments":  [
+                      "-m",
+                      "pytest",
+                      "-q"
+                  ],
+    "cwd":  "C:\\Users\\drmak\\sim-lr3-m3\\mutation-t1",
+    "app_import":  "C:\\Users\\drmak\\sim-lr3-m3\\mutation-t1\\app\\main.py",
+    "started_utc":  "2026-12-13T15:59:25.9877658+00:00",
+    "seconds":  133.01702799999998,
+    "exit_code":  1,
+    "app_source":  "4731481284e323f5205e251ccfc81af618f7c5b2",
+    "app_tree":  "44c70a8b0516b115d99a0b55510018099e6aa002",
+    "tests_source":  "cdc855d527b829d3e01126769b393fabdd6f7daa",
+    "tests_tree":  "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd"
+}

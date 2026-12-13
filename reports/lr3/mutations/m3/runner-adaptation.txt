@@ -1,0 +1,12 @@
+﻿Frozen T1: cdc855d527b829d3e01126769b393fabdd6f7daa
+R0: 26bb87039ccc0529627d6f0fb502fd52b35c148c
+Runner adaptation: lock path only
+Original working copy SHA256: 8251f0eeeb522d1bbd3f25a4087ddb3727b290ae9763cbff0ab3671f413e9294
+Canonical lock SHA256: c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d
+PowerShell execution policy: RemoteSigned, Process scope
+Second runner adaptation: namespace package import verification.
+app.__file__ returns None; app/__init__.py is absent.
+Verify app.main.__file__ against app/main.py instead.
+Resolve-Path errors are now terminating.
+Initial control attempts are invalid for qualification.
+Application code and test suites unchanged.

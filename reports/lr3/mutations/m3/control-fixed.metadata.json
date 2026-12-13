@@ -1,0 +1,17 @@
+﻿{
+    "label":  "control-fixed",
+    "executable":  "C:\\Users\\drmak\\AppData\\Local\\Temp\\sim-marko-lr3-hum04\\venv\\Scripts\\python.exe",
+    "arguments":  [
+                      "\"C:\\Users\\drmak\\sim-lr3-m3\\control.py\"",
+                      "r0"
+                  ],
+    "cwd":  "C:\\Users\\drmak\\sim-lr3-m3\\fixed",
+    "app_import":  "C:\\Users\\drmak\\sim-lr3-m3\\fixed\\app\\main.py",
+    "started_utc":  "2026-12-13T16:06:35.4948184+00:00",
+    "seconds":  2.0214689,
+    "exit_code":  0,
+    "app_source":  "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+    "app_tree":  "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+    "tests_source":  "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "tests_tree":  "c7d728937eb8cb06abe3ffb03a7c692b6775c654"
+}
