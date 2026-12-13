@@ -1,0 +1,20 @@
+{
+  "mode": "mutation",
+  "health_http": 200,
+  "patch_http": 422,
+  "patch_code": "PROFILE_INCOMPLETE",
+  "api_phone_before": null,
+  "api_phone_after": "+380501234567",
+  "sqlite_phone_before": null,
+  "sqlite_phone_after": "+380501234567",
+  "updated_at_before": "2026-12-04T00:00:00.000000Z",
+  "updated_at_after": "2026-12-04T00:00:01.000000Z",
+  "controlled_write_time": "2026-12-04T00:00:01.000000Z",
+  "api_equal": false,
+  "sqlite_row_equal": false,
+  "sqlite_changed_fields": [
+    "phone_number",
+    "updated_at"
+  ],
+  "journal_mode": "delete"
+}

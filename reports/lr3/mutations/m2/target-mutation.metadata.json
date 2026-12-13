@@ -1,0 +1,21 @@
+{
+  "label": "target-mutation",
+  "command": [
+    "/workspace/work/hum03/.venv-lr3/bin/python",
+    "-m",
+    "pytest",
+    "-vv",
+    "tests/api/test_profile.py::test_initial_profile_patch_omission_and_clear",
+    "tests/api/test_profile.py::test_rejected_phone_only_patch_preserves_initial_profile",
+    "tests/api/test_applications.py::test_rejected_profile_patch_does_not_prevent_application_draft_creation"
+  ],
+  "cwd": "/workspace/work/lr3-m2/mutation-t1",
+  "profile_module_import": "/workspace/work/lr3-m2/mutation-t1/app/services/profile.py",
+  "started_utc": "2026-12-12T20:06:05.874418+00:00",
+  "wall_seconds": 3.413,
+  "exit_code": 1,
+  "app_source": "e78ad111efa7b0da25943999c96e7a61795c6244",
+  "app_tree": "20ebfbd91bcc05b4c295092cea8b325dff7de89f",
+  "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+  "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd"
+}

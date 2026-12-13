@@ -1,0 +1,113 @@
+[
+  {
+    "label": "r0",
+    "command": [
+      "/workspace/work/hum03/.venv-lr3/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "cwd": "/workspace/work/lr3-m2/r0",
+    "profile_module_import": "/workspace/work/lr3-m2/r0/app/services/profile.py",
+    "started_utc": "2026-12-12T19:56:26.486088+00:00",
+    "wall_seconds": 132.032,
+    "exit_code": 0,
+    "app_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+    "tests_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "tests_tree": "c7d728937eb8cb06abe3ffb03a7c692b6775c654",
+    "passed": 328,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "warning": 1,
+    "pytest_seconds": 122.26,
+    "collected": 328,
+    "summary": "328 passed, 1 warning in 122.26s (0:02:02)",
+    "failed_nodes": []
+  },
+  {
+    "label": "r0-t1",
+    "command": [
+      "/workspace/work/hum03/.venv-lr3/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "cwd": "/workspace/work/lr3-m2/r0-t1",
+    "profile_module_import": "/workspace/work/lr3-m2/r0-t1/app/services/profile.py",
+    "started_utc": "2026-12-12T19:58:38.769823+00:00",
+    "wall_seconds": 152.55,
+    "exit_code": 0,
+    "app_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+    "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+    "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+    "passed": 354,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "warning": 1,
+    "pytest_seconds": 142.2,
+    "collected": 354,
+    "summary": "354 passed, 1 warning in 142.20s (0:02:22)",
+    "failed_nodes": []
+  },
+  {
+    "label": "mutation",
+    "command": [
+      "/workspace/work/hum03/.venv-lr3/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "cwd": "/workspace/work/lr3-m2/mutation",
+    "profile_module_import": "/workspace/work/lr3-m2/mutation/app/services/profile.py",
+    "started_utc": "2026-12-12T20:01:11.627612+00:00",
+    "wall_seconds": 137.535,
+    "exit_code": 0,
+    "app_source": "e78ad111efa7b0da25943999c96e7a61795c6244",
+    "app_tree": "20ebfbd91bcc05b4c295092cea8b325dff7de89f",
+    "tests_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "tests_tree": "c7d728937eb8cb06abe3ffb03a7c692b6775c654",
+    "passed": 328,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "warning": 1,
+    "pytest_seconds": 127.3,
+    "collected": 328,
+    "summary": "328 passed, 1 warning in 127.30s (0:02:07)",
+    "failed_nodes": []
+  },
+  {
+    "label": "mutation-t1",
+    "command": [
+      "/workspace/work/hum03/.venv-lr3/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "cwd": "/workspace/work/lr3-m2/mutation-t1",
+    "profile_module_import": "/workspace/work/lr3-m2/mutation-t1/app/services/profile.py",
+    "started_utc": "2026-12-12T20:03:29.399766+00:00",
+    "wall_seconds": 152.792,
+    "exit_code": 1,
+    "app_source": "e78ad111efa7b0da25943999c96e7a61795c6244",
+    "app_tree": "20ebfbd91bcc05b4c295092cea8b325dff7de89f",
+    "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+    "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+    "passed": 352,
+    "failed": 2,
+    "error": 0,
+    "skipped": 0,
+    "warning": 1,
+    "pytest_seconds": 142.25,
+    "collected": 354,
+    "summary": "2 failed, 352 passed, 1 warning in 142.25s (0:02:22)",
+    "failed_nodes": [
+      "tests/api/test_applications.py::test_rejected_profile_patch_does_not_prevent_application_draft_creation",
+      "tests/api/test_profile.py::test_rejected_phone_only_patch_preserves_initial_profile"
+    ]
+  }
+]

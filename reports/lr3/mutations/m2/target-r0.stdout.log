@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/work/hum03/.venv-lr3/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/work/lr3-m2/r0-t1
+configfile: pyproject.toml
+plugins: cov-7.1.0, anyio-4.16.0
+collecting ... collected 3 items
+
+tests/api/test_profile.py::test_initial_profile_patch_omission_and_clear PASSED [ 33%]
+tests/api/test_profile.py::test_rejected_phone_only_patch_preserves_initial_profile PASSED [ 66%]
+tests/api/test_applications.py::test_rejected_profile_patch_does_not_prevent_application_draft_creation PASSED [100%]
+
+=============================== warnings summary ===============================
+../../hum03/.venv-lr3/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /workspace/work/hum03/.venv-lr3/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 3 passed, 1 warning in 1.95s =========================

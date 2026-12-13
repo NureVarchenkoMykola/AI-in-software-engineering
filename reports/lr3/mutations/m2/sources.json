@@ -1,0 +1,28 @@
+{
+  "t1_tag": "lab03-t1-frozen",
+  "t1_tag_object": "1c9ad60d6c755d5dcdd09ec92b32d36b633f5b9a",
+  "r0": {
+    "commit": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+    "tests_tree": "c7d728937eb8cb06abe3ffb03a7c692b6775c654"
+  },
+  "t1": {
+    "commit": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+    "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+    "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd"
+  },
+  "m2": {
+    "commit": "e78ad111efa7b0da25943999c96e7a61795c6244",
+    "parent": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+    "app_tree": "20ebfbd91bcc05b4c295092cea8b325dff7de89f",
+    "tests_tree": "c7d728937eb8cb06abe3ffb03a7c692b6775c654",
+    "changed_paths": [
+      "app/services/profile.py"
+    ]
+  },
+  "assembly": {
+    "mutation-t1": "frozen T1 worktree with only app restored from M2"
+  },
+  "baseline": "Both suites executed locally on R0 with this experiment environment.",
+  "collection_crosscheck": "Both R0 collection logs match the respective published historical node IDs and order."
+}
