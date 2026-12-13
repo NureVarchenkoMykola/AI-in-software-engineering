@@ -1,0 +1,11 @@
+diff --git a/app/data/internships.py b/app/data/internships.py
+index 70592c8..cff53e4 100644
+--- a/app/data/internships.py
++++ b/app/data/internships.py
+@@ -74,3 +73,0 @@ def insert_draft(
+-    title, *remaining = _parameters(editable)
+-    if isinstance(title, str):
+-        title = title.replace("\u0027", "\u2019")
+@@ -83 +80 @@ def insert_draft(
+-        (company_id, title, *remaining, timestamp, timestamp),
++        (company_id, *_parameters(editable), timestamp, timestamp),

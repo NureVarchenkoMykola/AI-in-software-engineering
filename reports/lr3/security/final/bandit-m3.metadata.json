@@ -1,0 +1,28 @@
+{
+  "label": "bandit-m3",
+  "executable": "/Users/cheburash/Documents/Codex/2026-12-11/xnj-x20/work/security-final-runtime/venv/bin/python",
+  "arguments": [
+    "-B",
+    "-m",
+    "bandit",
+    "-r",
+    "app",
+    "-f",
+    "json",
+    "-o",
+    "/Users/cheburash/Documents/Codex/2026-12-11/xnj-x20/work/security-final-20261213/evidence/bandit-m3.json"
+  ],
+  "cwd": "/Users/cheburash/.codex/worktrees/security-final-m3/AI-in-software-engineering",
+  "app_import": "/Users/cheburash/.codex/worktrees/security-final-m3/AI-in-software-engineering/app/main.py",
+  "started_utc": "2026-12-13T20:28:19.838619+00:00",
+  "seconds": 0.507623000012245,
+  "exit_code": 1,
+  "expected_exit": 1,
+  "app_source": "4731481284e323f5205e251ccfc81af618f7c5b2",
+  "tests_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+  "app_tree": "44c70a8b0516b115d99a0b55510018099e6aa002",
+  "tests_tree": "c7d728937eb8cb06abe3ffb03a7c692b6775c654",
+  "tool_cache_environment": {
+    "RUFF_CACHE_DIR": "/Users/cheburash/Documents/Codex/2026-12-11/xnj-x20/work/security-final-20261213/tool-cache/ruff"
+  }
+}

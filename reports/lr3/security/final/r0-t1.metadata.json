@@ -1,0 +1,23 @@
+{
+  "label": "r0-t1",
+  "executable": "/Users/cheburash/Documents/Codex/2026-12-11/xnj-x20/work/security-final-runtime/venv/bin/python",
+  "arguments": [
+    "-B",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "cwd": "/Users/cheburash/.codex/worktrees/security-final-frozen-t1/AI-in-software-engineering",
+  "app_import": "/Users/cheburash/.codex/worktrees/security-final-frozen-t1/AI-in-software-engineering/app/main.py",
+  "started_utc": "2026-12-13T20:17:14.323525+00:00",
+  "seconds": 148.95669987500878,
+  "exit_code": 0,
+  "expected_exit": 0,
+  "app_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+  "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+  "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+  "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+  "summary_lines": [
+    "354 passed, 2 warnings in 142.93s (0:02:22)"
+  ]
+}
