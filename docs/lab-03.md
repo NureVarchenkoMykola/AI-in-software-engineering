@@ -1,7 +1,7 @@
 # Лабораторна робота №3. Student Internship Manager
 
 Координатор — Тавдгірідзе Давид.
-Стан звіту — **FINAL REPORT READY — AWAITING INDEPENDENT G10 ACCEPTANCE**. G1–G9 CLOSED, G10 OPEN.
+Стан звіту — **LR3 COMPLETED**. G1–G9 CLOSED. G10 CLOSED — ACCEPTED WITH DOCUMENTED LIMITATIONS.
 
 ## 1. Мета лабораторної роботи
 
@@ -184,4 +184,13 @@ BND-01/02 — REFUTED щодо двох перевірених SQL-запиті�
 
 ## 25. Висновки
 
-T1 виявив усі три кваліфіковані мутації, T0 — одну. Здатність виявляти ці дефекти покращилась на 66,67 відсоткового пункту за незмінних line і branch coverage. Виконання fail → fix → pass підтверджено для M1 та M3. Фінальні Bandit і Ruff задокументовано. G1–G9 CLOSED. G10 OPEN до письмового незалежного приймання зведеного комплекту на точному SHA. [Контрольні етапи](lr3-team-plan.md)
+T1 виявив усі три кваліфіковані мутації, T0 — одну. Здатність виявляти ці дефекти покращилась на 66,67 відсоткового пункту за незмінних line і branch coverage. Виконання fail → fix → pass підтверджено для M1 та M3. Фінальні Bandit і Ruff задокументовано. G1–G9 CLOSED. G10 CLOSED — ACCEPTED WITH DOCUMENTED LIMITATIONS. [Контрольні етапи](lr3-team-plan.md)
+
+### Незалежне приймання G10
+
+14.12.2026 Варченко Микола особисто прийняв комплект на reviewed SHA `9377a9224b20b62a5749e91323f3e9760d20e966` із рішенням **ACCEPTED WITH DOCUMENTED LIMITATIONS**. Перевірено 13/13 пунктів: 11 PASS і 2 PASS WITH DOCUMENTED LIMITATION. Координатор Тавдгірідзе Давид прийняв рішення в зазначених межах. Новий пакет доказів на `83d0a783394a61c6fff99fd30b1e22c7bce3f206` звірено за 9/9 SHA-256. Релізний коміт додає приймання й документаційне закриття до перевіреного комплекту. Предметом незалежного рев’ю був саме reviewed SHA.
+
+- **G10-LIM-01 — NOT FULLY VERIFIED.** У 23 історичних і фінальних маніфестах підтверджено 593/595 записів (99,66%): 587 на reviewed SHA і 6 за історичними комітами. Два записи лишаються UNRESOLVED за початковими шляхами. Актуальний HUM-03 та архівна копія зі старим SHA-256 підтверджені. Історичні маніфести збережено.
+- **G10-LIM-02 — DOCUMENTED LIMITATION.** Метадані Ruff Frozen T1 і M3-fixed + T1 мають однакові cwd та app_import. Спільний checkout пояснено ідентичністю app tree. Обидва запуски мають exit 0, дерева збігаються. Незалежна простежуваність запусків за шляхами лишається обмеженою. Первинні метадані збережено.
+
+[Незалежне рев’ю](evidence/team/mykola-lr3-final-review.md) · [Пакет доказів і маніфест](../reports/lr3/team/mykola-final-review/SHA256SUMS) · [PR №13](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/pull/13)

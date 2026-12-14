@@ -23,7 +23,7 @@
 | G7 · Кваліфікація мутацій | **CLOSED — ACCEPTED** | Три незалежні копії та поведінкові докази дефектів. |
 | G8 · Матриця | **CLOSED — ACCEPTED** | Шість виміряних клітинок із node IDs, артефактами та коректною класифікацією відмов. |
 | G9 · Виправлення й аналіз | **CLOSED — ACCEPTED** | M1 і M3 fail → fix → pass, доказ M2, Bandit R0/M3/M3-fixed, реєстр тверджень. |
-| G10 · Незалежне приймання | OPEN | Повторюваний фінальний комплект, письмове рішення на точному SHA, після приймання — фінальний тег. |
+| G10 · Незалежне приймання | **CLOSED — ACCEPTED WITH DOCUMENTED LIMITATIONS** | Повторюваний фінальний комплект, письмове рішення на точному SHA, після приймання — фінальний тег. |
 
 Формальне погодження викладачем не підтверджено. R0 залишається кандидатом до початкових вимірювань.
 
@@ -50,3 +50,7 @@ TR-0042 і TR-0057 — AGREED за повідомленням координат
 ## LR3-FAST-06
 
 G7–G9 CLOSED — ACCEPTED: 3/3 кваліфікацій, повна матриця, виправлення M1/M3, Bandit і Ruff. G10 OPEN до письмового незалежного рішення на точному SHA зведеного комплекту. [Звіт](lab-03.md)
+
+## LR3-FAST-07
+
+G1–G9 CLOSED. G10 CLOSED — ACCEPTED WITH DOCUMENTED LIMITATIONS. Микола прийняв reviewed SHA 9377a9224b20b62a5749e91323f3e9760d20e966 14.12.2026. Координатор прийняв G10 із G10-LIM-01 та G10-LIM-02. 13/13 пунктів перевірено, 11 PASS і 2 PASS WITH DOCUMENTED LIMITATION. Пакет PR №13 звірено за 9/9 SHA-256. [Звіт і межі](lab-03.md#незалежне-приймання-g10) · [Доказ](evidence/team/mykola-lr3-final-review.md) · [Маніфест](../reports/lr3/team/mykola-final-review/SHA256SUMS) · [PR №13](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/pull/13).
