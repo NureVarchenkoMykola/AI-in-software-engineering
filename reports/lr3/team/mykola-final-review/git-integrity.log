@@ -1,0 +1,46 @@
+=== G10 EXACT REVIEW SHA ===
+9377a9224b20b62a5749e91323f3e9760d20e966
+
+=== REVIEW BRANCH ===
+lab03/g10-independent-review
+
+=== REVIEW COMMIT ===
+commit 9377a9224b20b62a5749e91323f3e9760d20e966
+Merge: f79594c 4fe750b
+Author:     Tavdhiridze Davyd <davyd.tavdhiridze@nure.ua>
+AuthorDate: Sun Dec 13 23:11:49 2026 +0100
+Commit:     Tavdhiridze Davyd <davyd.tavdhiridze@nure.ua>
+CommitDate: Sun Dec 13 23:11:49 2026 +0100
+
+    merge(lr3): integrate final report and accepted evidence
+
+=== PROTECTED TREES ===
+app:
+593c7eb31d8de32b0cc14677112a3d8814f166cb
+tests:
+468be5ca1035c9b2e80e5bcedcf259b35ffc42fd
+.agents:
+8e6f0d0d38ba03e17165cd54a2edfe4339fb95cb
+
+=== PR MERGE ANCESTRY ===
+PR 8: 1bf8816731a144b8ed0480734766eef00ea8ba75
+Ancestry exit code: 0
+merge(lr3): integrate evidence PR #8
+PR 9: 23ca65e011afe2bd749015bcff6482293468cfd0
+Ancestry exit code: 0
+merge(lr3): integrate evidence PR #9
+PR 10: cb97487e287c05b8f35923d453294d5ca86e107e
+Ancestry exit code: 0
+merge(lr3): integrate evidence PR #10
+PR 11: b7655bca2744c62e6e99a0b1cf1d5ee291b0d625
+Ancestry exit code: 0
+merge(lr3): integrate evidence PR #11
+PR 12: 9f93877b402976a9eea61ced95ad233eb3260601
+Ancestry exit code: 0
+merge(lr3): integrate evidence PR #12
+
+=== PROTECTED DIFF AGAINST FROZEN T1 ===
+Diff exit code: 0
+
+=== APP DIFF AGAINST R0 ===
+Diff exit code: 0

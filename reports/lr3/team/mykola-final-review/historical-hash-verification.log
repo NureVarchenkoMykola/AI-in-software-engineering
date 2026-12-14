@@ -1,0 +1,148 @@
+=== G10 HISTORICAL HASH VERIFICATION ===
+Reviewed SHA: 9377a9224b20b62a5749e91323f3e9760d20e966
+Method: SHA-256 of historical Git blobs
+No original artifacts modified
+
+=== HISTORICAL COMMIT ANCESTRY ===
+Commit: e835196fbfafb5f1b112b5c30af56283ac058362
+Ancestry exit code: 0
+Commit: 820b435f2b46419d105f2e3d7588ee6f1aa7e752
+Ancestry exit code: 0
+
+=== HISTORICAL BLOB VERIFICATION ===
+
+File: tests/api/test_internships.py
+Historical commit: e835196fbfafb5f1b112b5c30af56283ac058362
+Expected SHA-256:   5b3ce15dbd97f92fdd279fdeddfd87d26eae391ba0bf259b32f446fdda9d617b
+Historical SHA-256: 5b3ce15dbd97f92fdd279fdeddfd87d26eae391ba0bf259b32f446fdda9d617b
+Final SHA-256:      acc451d0786cf0c08d3d7ef5dde9f0f7b69c1d97fb5008a854f5c9477a4e7e18
+Manifest entries: 3
+Result: CONFIRMED
+
+File: docs/evidence/team/oleksandr-lr3-hum03.md
+Historical commit: e835196fbfafb5f1b112b5c30af56283ac058362
+Expected SHA-256:   6fa5d0a6f2e976be185856ae63f843603445cd9489fc0f19fdc2000e6f719890
+Historical SHA-256: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Final SHA-256:      843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+Manifest entries: 2
+Result: UNRESOLVED
+
+File: reports/lr3/security/findings-registry.csv
+Historical commit: 820b435f2b46419d105f2e3d7588ee6f1aa7e752
+Expected SHA-256:   355dff8f29296c59b0f8a72f9c84c77d528328c2d71f2c09fa500cff95a91fa9
+Historical SHA-256: 355dff8f29296c59b0f8a72f9c84c77d528328c2d71f2c09fa500cff95a91fa9
+Final SHA-256:      721098d02f5ae17af51704b25786bddcb01bad14dae991c95b58137a620f75cc
+Manifest entries: 1
+Result: CONFIRMED
+
+File: reports/lr3/security/findings-registry.json
+Historical commit: 820b435f2b46419d105f2e3d7588ee6f1aa7e752
+Expected SHA-256:   164cc0ad5a092ae8189ad566820dc376ec789bdd993cd729b798da0a12cbe2b1
+Historical SHA-256: 164cc0ad5a092ae8189ad566820dc376ec789bdd993cd729b798da0a12cbe2b1
+Final SHA-256:      831e93cf0ae2dabd1951da93f04bd1829b63014fa19698b4d395ebd0c5793662
+Manifest entries: 1
+Result: CONFIRMED
+
+File: reports/lr3/security/r0-review.md
+Historical commit: 820b435f2b46419d105f2e3d7588ee6f1aa7e752
+Expected SHA-256:   3cfed7b6b0722a76aaffbfd8469aad7e8c5856cf26f3fbf145d231868d0d9064
+Historical SHA-256: 3cfed7b6b0722a76aaffbfd8469aad7e8c5856cf26f3fbf145d231868d0d9064
+Final SHA-256:      e9b4f8b917ecd39eff4997d559705c6df78e80f58ddba5659f6e83dc9e42d6b7
+Manifest entries: 1
+Result: CONFIRMED
+
+=== FULL HUM03 REPORT HISTORY ===
+
+Commit: 9377a9224b20b62a5749e91323f3e9760d20e966
+RAW: 843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+Match: False
+LF: 843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+Match: False
+CRLF: bed9013b1d5a8b3231dc9949729bd46d57e1a853b8b7dfb61e5abffc0e3cea03
+Match: False
+
+Commit: 60bbd16bc5f1b61bade8cdc121e8bc3fbe0a7499
+RAW: 843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+Match: False
+LF: 843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+Match: False
+CRLF: bed9013b1d5a8b3231dc9949729bd46d57e1a853b8b7dfb61e5abffc0e3cea03
+Match: False
+
+Commit: 8747ef638f04023a35f6a484a214761352dca5c4
+RAW: 843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+Match: False
+LF: 843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+Match: False
+CRLF: bed9013b1d5a8b3231dc9949729bd46d57e1a853b8b7dfb61e5abffc0e3cea03
+Match: False
+
+Commit: f79594c414d1f1893d63ea6997f61dff803b3046
+RAW: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Match: False
+LF: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Match: False
+CRLF: d581b27efb1b05517c6818040d682641852399647d1c4d58c077d12384d1746b
+Match: False
+
+Commit: cb0046db6f17daa05e30805300c7d31eeb153666
+RAW: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Match: False
+LF: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Match: False
+CRLF: d581b27efb1b05517c6818040d682641852399647d1c4d58c077d12384d1746b
+Match: False
+
+Commit: de63655a80c598a805edc6dfd782ba7f53456261
+RAW: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Match: False
+LF: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Match: False
+CRLF: d581b27efb1b05517c6818040d682641852399647d1c4d58c077d12384d1746b
+Match: False
+
+Commit: 1e6c1460fe4489af060633b053b2faa15b68f95f
+RAW: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Match: False
+LF: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Match: False
+CRLF: d581b27efb1b05517c6818040d682641852399647d1c4d58c077d12384d1746b
+Match: False
+
+Commit: 6291dfb6d669496b49f45387846bd85d9eccba8b
+RAW: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Match: False
+LF: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Match: False
+CRLF: d581b27efb1b05517c6818040d682641852399647d1c4d58c077d12384d1746b
+Match: False
+
+Commit: e835196fbfafb5f1b112b5c30af56283ac058362
+RAW: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Match: False
+LF: e6927c63fadef4711bcdea6767379c37833bddc6b61589ff20d6129e3000b985
+Match: False
+CRLF: d581b27efb1b05517c6818040d682641852399647d1c4d58c077d12384d1746b
+Match: False
+
+History commits found: 9
+Historical blobs checked: 9
+Matching versions: 0
+
+=== CURRENT HUM03 REPORT MANIFEST ===
+Manifest: reports/lr3/team/oleksandr/SHA256SUMS
+Current report SHA-256: 843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+Manifest entry: 843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738  docs/evidence/team/oleksandr-lr3-hum03.md
+Manifest entry: 6fa5d0a6f2e976be185856ae63f843603445cd9489fc0f19fdc2000e6f719890  reports/lr3/team/oleksandr/previous/oleksandr-lr3-hum03.md
+Current report hash confirmed: True
+
+=== FINAL INTEGRITY ACCOUNTING ===
+Manifest entries: 595
+Confirmed at final SHA: 587
+Confirmed historical entries: 6
+Unresolved historical entries: 2
+Total confirmed: 593
+Total unresolved: 2
+Expected findings reproduced: True
+Integrity status: NOT FULLY VERIFIED
+Verification exit code: 0
