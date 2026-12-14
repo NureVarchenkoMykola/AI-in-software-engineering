@@ -1,0 +1,27 @@
+=== G10 COVERAGE AND TRACEABILITY ===
+Reviewed SHA: 9377a9224b20b62a5749e91323f3e9760d20e966
+
+=== COVERAGE T0 ===
+Source: reports/lr3/coverage-t0.json
+Line: 1941/2042 = 95.05%
+Branch: 392/482 = 81.33%
+Expected counts match: True
+
+=== COVERAGE T1 ===
+Source: reports/lr3/coverage-t1-candidate.json
+Line: 1941/2042 = 95.05%
+Branch: 392/482 = 81.33%
+Expected counts match: True
+
+Coverage unchanged: True
+
+=== TRACEABILITY ===
+Source: docs/traceability.csv
+NOT RUN: 163
+PARTIAL: 31
+PASS: 176
+Total: 370
+Expected counts match: True
+
+Overall result: PASS
+Verification exit code: 0

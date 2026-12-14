@@ -1,0 +1,126 @@
+=== G10 MUTATION MATRIX ===
+Reviewed SHA: 9377a9224b20b62a5749e91323f3e9760d20e966
+Method: verification of committed artifacts
+No pytest execution performed
+
+=== M1 x T0 ===
+Metadata: reports/lr3/mutations/m1/mutation-t0.metadata.json
+Log: reports/lr3/mutations/m1/mutation-t0.stdout.log
+App source: c88a45ea61cd86efd72e0c2bf2ffdd9d28d024aa
+App tree: d25d4dce71dafe1d3d3e60602291b9d77bbfaa2a
+Tests source: 26bb87039ccc0529627d6f0fb502fd52b35c148c
+Tests tree: c7d728937eb8cb06abe3ffb03a7c692b6775c654
+Pytest summary: 1 failed, 327 passed, 1 warning in 103.93s (0:01:43)
+Exit code: 1
+Expected counts and exit: (327, 1, 1)
+Actual counts and exit: (327, 1, 1)
+FAILED: tests/api/test_moderation.py::test_send_queue_rejection_and_resubmission
+App source matches: True
+App tree matches: True
+Tests tree matches: True
+Expected failure oracles match: True
+Mutation result: KILLED
+Verification: PASS
+
+=== M1 x T1 ===
+Metadata: reports/lr3/mutations/m1/mutation-t1.metadata.json
+Log: reports/lr3/mutations/m1/mutation-t1.stdout.log
+App source: c88a45ea61cd86efd72e0c2bf2ffdd9d28d024aa
+App tree: d25d4dce71dafe1d3d3e60602291b9d77bbfaa2a
+Tests source: cdc855d527b829d3e01126769b393fabdd6f7daa
+Tests tree: 468be5ca1035c9b2e80e5bcedcf259b35ffc42fd
+Pytest summary: 1 failed, 353 passed, 1 warning in 116.39s (0:01:56)
+Exit code: 1
+Expected counts and exit: (353, 1, 1)
+Actual counts and exit: (353, 1, 1)
+FAILED: tests/api/test_moderation.py::test_send_queue_rejection_and_resubmission
+App source matches: True
+App tree matches: True
+Tests tree matches: True
+Expected failure oracles match: True
+Mutation result: KILLED
+Verification: PASS
+
+=== M2 x T0 ===
+Metadata: reports/lr3/mutations/m2/mutation.metadata.json
+Log: reports/lr3/mutations/m2/mutation.stdout.log
+App source: e78ad111efa7b0da25943999c96e7a61795c6244
+App tree: 20ebfbd91bcc05b4c295092cea8b325dff7de89f
+Tests source: 26bb87039ccc0529627d6f0fb502fd52b35c148c
+Tests tree: c7d728937eb8cb06abe3ffb03a7c692b6775c654
+Pytest summary: 328 passed, 1 warning in 127.30s (0:02:07)
+Exit code: 0
+Expected counts and exit: (328, 0, 0)
+Actual counts and exit: (328, 0, 0)
+App source matches: True
+App tree matches: True
+Tests tree matches: True
+Expected failure oracles match: True
+Mutation result: SURVIVED
+Verification: PASS
+
+=== M2 x T1 ===
+Metadata: reports/lr3/mutations/m2/mutation-t1.metadata.json
+Log: reports/lr3/mutations/m2/mutation-t1.stdout.log
+App source: e78ad111efa7b0da25943999c96e7a61795c6244
+App tree: 20ebfbd91bcc05b4c295092cea8b325dff7de89f
+Tests source: cdc855d527b829d3e01126769b393fabdd6f7daa
+Tests tree: 468be5ca1035c9b2e80e5bcedcf259b35ffc42fd
+Pytest summary: 2 failed, 352 passed, 1 warning in 142.25s (0:02:22)
+Exit code: 1
+Expected counts and exit: (352, 2, 1)
+Actual counts and exit: (352, 2, 1)
+FAILED: tests/api/test_applications.py::test_rejected_profile_patch_does_not_prevent_application_draft_creation
+FAILED: tests/api/test_profile.py::test_rejected_phone_only_patch_preserves_initial_profile
+App source matches: True
+App tree matches: True
+Tests tree matches: True
+Expected failure oracles match: True
+Mutation result: KILLED
+Verification: PASS
+
+=== M3 x T0 ===
+Metadata: reports/lr3/mutations/m3/mutation-t0.metadata.json
+Log: reports/lr3/mutations/m3/mutation-t0.stdout.log
+App source: 4731481284e323f5205e251ccfc81af618f7c5b2
+App tree: 44c70a8b0516b115d99a0b55510018099e6aa002
+Tests source: 26bb87039ccc0529627d6f0fb502fd52b35c148c
+Tests tree: c7d728937eb8cb06abe3ffb03a7c692b6775c654
+Pytest summary: 328 passed, 1 warning in 113.81s (0:01:53)
+Exit code: 0
+Expected counts and exit: (328, 0, 0)
+Actual counts and exit: (328, 0, 0)
+App source matches: True
+App tree matches: True
+Tests tree matches: True
+Expected failure oracles match: True
+Mutation result: SURVIVED
+Verification: PASS
+Decoding fallback: latin-1 (byte-preserving)
+
+=== M3 x T1 ===
+Metadata: reports/lr3/mutations/m3/mutation-t1.metadata.json
+Log: reports/lr3/mutations/m3/mutation-t1.stdout.log
+App source: 4731481284e323f5205e251ccfc81af618f7c5b2
+App tree: 44c70a8b0516b115d99a0b55510018099e6aa002
+Tests source: cdc855d527b829d3e01126769b393fabdd6f7daa
+Tests tree: 468be5ca1035c9b2e80e5bcedcf259b35ffc42fd
+Pytest summary: 1 failed, 353 passed, 1 warning in 126.08s (0:02:06)
+Exit code: 1
+Expected counts and exit: (353, 1, 1)
+Actual counts and exit: (353, 1, 1)
+FAILED: tests/api/test_internships.py::test_draft_title_preserves_ascii_apostrophe_in_response_and_storage
+App source matches: True
+App tree matches: True
+Tests tree matches: True
+Expected failure oracles match: True
+Mutation result: KILLED
+Verification: PASS
+
+=== MUTATION SCORE ===
+T0: 1/3 = 33.33%
+T1: 3/3 = 100.00%
+Delta: +66.67 percentage points
+
+Overall verification: PASS
+Verification exit code: 0

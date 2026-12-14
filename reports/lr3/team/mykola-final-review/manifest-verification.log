@@ -1,0 +1,1941 @@
+=== G10 MANIFEST VERIFICATION ===
+Reviewed SHA: 9377a9224b20b62a5749e91323f3e9760d20e966
+Method: SHA-256 of raw committed Git blobs
+No source files modified
+Manifests: 23
+
+=== docs/evidence/team/oleksandr-lr3-hum03/SHA256SUMS ===
+Base directory: docs/evidence/team/oleksandr-lr3-hum03
+MISMATCH: tests/api/test_internships.py
+  Expected: 5b3ce15dbd97f92fdd279fdeddfd87d26eae391ba0bf259b32f446fdda9d617b
+  Actual:   acc451d0786cf0c08d3d7ef5dde9f0f7b69c1d97fb5008a854f5c9477a4e7e18
+PASS: requirements-lr3-lock.txt
+  Expected: c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d
+  Actual:   c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d
+MISMATCH: docs/evidence/team/oleksandr-lr3-hum03.md
+  Expected: 6fa5d0a6f2e976be185856ae63f843603445cd9489fc0f19fdc2000e6f719890
+  Actual:   843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+PASS: docs/evidence/team/oleksandr-lr3-hum03/environment.log
+  Expected: ac7431b5d95b2ab00feb55b54998cc4224a0ead9d51dfb981a8c98ee6636bc84
+  Actual:   ac7431b5d95b2ab00feb55b54998cc4224a0ead9d51dfb981a8c98ee6636bc84
+PASS: docs/evidence/team/oleksandr-lr3-hum03/exit-codes.txt
+  Expected: 097d3531d154d84466db0203597852f47c42b8c3a21471187e8fe377c85f28e3
+  Actual:   097d3531d154d84466db0203597852f47c42b8c3a21471187e8fe377c85f28e3
+PASS: docs/evidence/team/oleksandr-lr3-hum03/pytest-target.log
+  Expected: 7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+  Actual:   7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+PASS: docs/evidence/team/oleksandr-lr3-hum03/pytest-target-repeat.log
+  Expected: 7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+  Actual:   7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+PASS: docs/evidence/team/oleksandr-lr3-hum03/pytest-module.log
+  Expected: 61ab428c71a57d2adce470e736f5f1e5d7b168887f324909d349770169a255cc
+  Actual:   61ab428c71a57d2adce470e736f5f1e5d7b168887f324909d349770169a255cc
+SUMMARY: {'PASS': 6, 'MISMATCH': 2, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/ac-completion/batch-a/SHA256SUMS ===
+Base directory: reports/lr3/ac-completion/batch-a
+PASS: reports/lr3/ac-completion/batch-a/full-collect.json
+  Expected: f36d866ce3fd3fd3c4c509642331da3ca7646538492ab855d512a257764ad798
+  Actual:   f36d866ce3fd3fd3c4c509642331da3ca7646538492ab855d512a257764ad798
+PASS: reports/lr3/ac-completion/batch-a/full-collect.log
+  Expected: 261f97f573781a4431c5d5c2e34c9dfa8d3a9689776e6180c157e54c838dbec2
+  Actual:   261f97f573781a4431c5d5c2e34c9dfa8d3a9689776e6180c157e54c838dbec2
+PASS: reports/lr3/ac-completion/batch-a/targeted.json
+  Expected: 153c31f65a8bdc59688304b956a492d1e2c6c7ef1e48888c1dac43ff6238bb03
+  Actual:   153c31f65a8bdc59688304b956a492d1e2c6c7ef1e48888c1dac43ff6238bb03
+PASS: reports/lr3/ac-completion/batch-a/targeted.log
+  Expected: c09419168f4315a141a53cf44ab7ab92eed31e947acba719698fb2b3fe523a66
+  Actual:   c09419168f4315a141a53cf44ab7ab92eed31e947acba719698fb2b3fe523a66
+PASS: reports/lr3/ac-completion/batch-a/targeted-collect.json
+  Expected: b3433faf6829562591c6ed5783bc12d8a03cc39c95a90a8e28d1fdc3a3ac2439
+  Actual:   b3433faf6829562591c6ed5783bc12d8a03cc39c95a90a8e28d1fdc3a3ac2439
+PASS: reports/lr3/ac-completion/batch-a/targeted-collect.log
+  Expected: 6984f1533140ea4f01bb9d64ef1cd08d57dd58d7e826a271fa893bf848cd3229
+  Actual:   6984f1533140ea4f01bb9d64ef1cd08d57dd58d7e826a271fa893bf848cd3229
+SUMMARY: {'PASS': 6, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/ac-completion/batch-b/SHA256SUMS ===
+Base directory: reports/lr3/ac-completion/batch-b
+PASS: reports/lr3/ac-completion/batch-b/full-collect.log
+  Expected: 5de1606c9031f40ee938a2971357935ab6b827125a2cd543c393b2b1e1ab2097
+  Actual:   5de1606c9031f40ee938a2971357935ab6b827125a2cd543c393b2b1e1ab2097
+PASS: reports/lr3/ac-completion/batch-b/run-metadata.json
+  Expected: d3e65fbe2a8561f802b55f89f6635670bc9443153552b31ac4d97a8bb391771a
+  Actual:   d3e65fbe2a8561f802b55f89f6635670bc9443153552b31ac4d97a8bb391771a
+PASS: reports/lr3/ac-completion/batch-b/targeted.log
+  Expected: e24ba645c9540517ede59427fde09b6b3c740c26cbb8b13db7f0ae671964f691
+  Actual:   e24ba645c9540517ede59427fde09b6b3c740c26cbb8b13db7f0ae671964f691
+PASS: reports/lr3/ac-completion/batch-b/targeted-collect.log
+  Expected: 10b476cb87f8f63c22cee88ef56195c2f7456c89fedc05ca4f64c7cf5a4d2011
+  Actual:   10b476cb87f8f63c22cee88ef56195c2f7456c89fedc05ca4f64c7cf5a4d2011
+SUMMARY: {'PASS': 4, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/ac-completion/p11/SHA256SUMS ===
+Base directory: reports/lr3/ac-completion/p11
+PASS: reports/lr3/ac-completion/p11/run-metadata.json
+  Expected: e0b3c00cf555e9a57c9c7f6e745a83ca574d94d6304bffe9e8a505545e067909
+  Actual:   e0b3c00cf555e9a57c9c7f6e745a83ca574d94d6304bffe9e8a505545e067909
+PASS: reports/lr3/ac-completion/p11/targeted.log
+  Expected: a825bedb8ab81c5bf950989545a551bb82c6fccd45183490d836b8a32b66c573
+  Actual:   a825bedb8ab81c5bf950989545a551bb82c6fccd45183490d836b8a32b66c573
+SUMMARY: {'PASS': 2, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/ai-execution-sha256.txt ===
+Base directory: reports/lr3
+PASS: reports/lr3/pytest-ai-collect.log
+  Expected: 7f10a0b193b66f6a3641525eea2ce469629ced647678e2e46a19d33a13cb5d10
+  Actual:   7f10a0b193b66f6a3641525eea2ce469629ced647678e2e46a19d33a13cb5d10
+PASS: reports/lr3/pytest-ai-targeted.log
+  Expected: 36a0cd1a1018c03949699ffa2903bb092c2865abd75c88c194d3a448b1882fbc
+  Actual:   36a0cd1a1018c03949699ffa2903bb092c2865abd75c88c194d3a448b1882fbc
+PASS: reports/lr3/pytest-t0-plus-ai-collect.log
+  Expected: 8ee887bcda22658a4e7321f3f90286d511853e5cb16f2963a7914e80bda7c487
+  Actual:   8ee887bcda22658a4e7321f3f90286d511853e5cb16f2963a7914e80bda7c487
+PASS: reports/lr3/pytest-t0-plus-ai.log
+  Expected: 551047140487ba7bef15524b839c168cd022a9ce35838fd4034ee72e8119e78c
+  Actual:   551047140487ba7bef15524b839c168cd022a9ce35838fd4034ee72e8119e78c
+SUMMARY: {'PASS': 4, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/baseline-sha256.txt ===
+Base directory: reports/lr3
+PASS: reports/lr3/baseline-metadata.txt
+  Expected: 2df7a06ea3031c7ba867bc08761ca5fbaea1b522d2fac9e7a0c3afe39159527a
+  Actual:   2df7a06ea3031c7ba867bc08761ca5fbaea1b522d2fac9e7a0c3afe39159527a
+PASS: reports/lr3/pytest-t0-collect.log
+  Expected: 578270c298c1417c441ee75a7e129eb1743d24bd230bd1ad7cfe029644d545ca
+  Actual:   578270c298c1417c441ee75a7e129eb1743d24bd230bd1ad7cfe029644d545ca
+PASS: reports/lr3/pytest-t0.log
+  Expected: 19a7b1367c310de37cca34caba641950eab214e8a29c4b2b60bfac76cbc8eb5e
+  Actual:   19a7b1367c310de37cca34caba641950eab214e8a29c4b2b60bfac76cbc8eb5e
+PASS: reports/lr3/pytest-t0-attempt-01-invalid.log
+  Expected: cd1d966b090c31ac22ac26e9e8475194defc01214ea81714e30e90e68120e3b8
+  Actual:   cd1d966b090c31ac22ac26e9e8475194defc01214ea81714e30e90e68120e3b8
+PASS: reports/lr3/pytest-t0-diagnostic-summary.txt
+  Expected: 225dbecd0895937ea676b88f8f78fe6adc6ca2b5a2350b8399eaaade51cc7ce4
+  Actual:   225dbecd0895937ea676b88f8f78fe6adc6ca2b5a2350b8399eaaade51cc7ce4
+PASS: reports/lr3/coverage-t0.log
+  Expected: 4ae72547e59fd72b18a74963a6fcb7160aaee5c5034e9c0d4dafe19fa1ee9f22
+  Actual:   4ae72547e59fd72b18a74963a6fcb7160aaee5c5034e9c0d4dafe19fa1ee9f22
+PASS: reports/lr3/coverage-t0.json
+  Expected: 90767f1ffd8bedda9c47a129507353531350438e2694a2c0fd755bc4d3144d77
+  Actual:   90767f1ffd8bedda9c47a129507353531350438e2694a2c0fd755bc4d3144d77
+PASS: reports/lr3/bandit-r0.log
+  Expected: 1038e1a05b94f0962e4ef0e2604f392e2f7236b487d7b8d435694129e68b04bf
+  Actual:   1038e1a05b94f0962e4ef0e2604f392e2f7236b487d7b8d435694129e68b04bf
+PASS: reports/lr3/bandit-r0.json
+  Expected: 7eca09294246baaffe26b94136030b3c936b3918223eb91d1d3e961e5d2b1fcd
+  Actual:   7eca09294246baaffe26b94136030b3c936b3918223eb91d1d3e961e5d2b1fcd
+SUMMARY: {'PASS': 9, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/integration/g5-all-sha256.txt ===
+Base directory: reports/lr3/integration
+PASS: reports/lr3/integration/g5-all-collect.json
+  Expected: b844dca398ea8bac50112bb95feb2b68e92a15d27655ea6fa37ca2ac7f1555d3
+  Actual:   b844dca398ea8bac50112bb95feb2b68e92a15d27655ea6fa37ca2ac7f1555d3
+PASS: reports/lr3/integration/g5-all-collect.log
+  Expected: bc8cbf7b597d5aeee10a2a3c02a6975a48b2f3ec75a37c4341dd48398d4d68c7
+  Actual:   bc8cbf7b597d5aeee10a2a3c02a6975a48b2f3ec75a37c4341dd48398d4d68c7
+PASS: reports/lr3/integration/g5-all-environment.json
+  Expected: 8dffa292e6edb6b06e7024280f5a3e7664a559df810ff265632fe2d2eb5162ff
+  Actual:   8dffa292e6edb6b06e7024280f5a3e7664a559df810ff265632fe2d2eb5162ff
+PASS: reports/lr3/integration/g5-all-pip-check.json
+  Expected: 4b3ff90f63e749c2ff64061fcb2e187fe9260d096c6ac2ccf871a969c1322751
+  Actual:   4b3ff90f63e749c2ff64061fcb2e187fe9260d096c6ac2ccf871a969c1322751
+PASS: reports/lr3/integration/g5-all-pip-check.log
+  Expected: 672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf
+  Actual:   672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf
+PASS: reports/lr3/integration/g5-all-regression.json
+  Expected: bbd0181133be1ca29885e8ac32666ebaad11dce4278d55e21e8ba71e858bf12e
+  Actual:   bbd0181133be1ca29885e8ac32666ebaad11dce4278d55e21e8ba71e858bf12e
+PASS: reports/lr3/integration/g5-all-regression.log
+  Expected: 450478bc0f907e77ab408271d62836588aa82cfb714754de57de08f35327bca0
+  Actual:   450478bc0f907e77ab408271d62836588aa82cfb714754de57de08f35327bca0
+PASS: reports/lr3/integration/g5-all-ruff.json
+  Expected: 17d04ffb5ff11fb2e077227122512be672a919063fd03d257a07b4b9d5318a8f
+  Actual:   17d04ffb5ff11fb2e077227122512be672a919063fd03d257a07b4b9d5318a8f
+PASS: reports/lr3/integration/g5-all-ruff.log
+  Expected: 82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+  Actual:   82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+PASS: reports/lr3/integration/g5-all-targeted.json
+  Expected: d0c189d8f5130bb8f20051ab71b47e2abd1250c51e4beadc1c87f3f2e018226d
+  Actual:   d0c189d8f5130bb8f20051ab71b47e2abd1250c51e4beadc1c87f3f2e018226d
+PASS: reports/lr3/integration/g5-all-targeted.log
+  Expected: a767a0fc874c3011e345caecddd042294c663810cd6cb3c0bf2451b5db3fc6e1
+  Actual:   a767a0fc874c3011e345caecddd042294c663810cd6cb3c0bf2451b5db3fc6e1
+SUMMARY: {'PASS': 11, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/integration/g5-interim-sha256.txt ===
+Base directory: reports/lr3/integration
+PASS: reports/lr3/integration/g5-interim-collect.json
+  Expected: 2269886b8938fd8684a5ebeb2d4babcdc1a398c2f7880059bef7dedfbfe511e5
+  Actual:   2269886b8938fd8684a5ebeb2d4babcdc1a398c2f7880059bef7dedfbfe511e5
+PASS: reports/lr3/integration/g5-interim-collect.log
+  Expected: 38b4f1238693eb509cb61b026c437c050bced5f435db7cef423052a6051269eb
+  Actual:   38b4f1238693eb509cb61b026c437c050bced5f435db7cef423052a6051269eb
+PASS: reports/lr3/integration/g5-interim-environment.json
+  Expected: 84a0713a8d769afc2765f518ae8a0b52be4719dd6082523872b87730cfeeb3b6
+  Actual:   84a0713a8d769afc2765f518ae8a0b52be4719dd6082523872b87730cfeeb3b6
+PASS: reports/lr3/integration/g5-interim-inventory.json
+  Expected: f5fa9dc06b1873d0ac2a0593cbd7de3ba8ba86a20e00aafbb708fc6fde47e2d7
+  Actual:   f5fa9dc06b1873d0ac2a0593cbd7de3ba8ba86a20e00aafbb708fc6fde47e2d7
+PASS: reports/lr3/integration/g5-interim-pip-check.log
+  Expected: 672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf
+  Actual:   672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf
+PASS: reports/lr3/integration/g5-interim-regression.json
+  Expected: adde4edcfec3665a13e92118d50564d0d1770a281b6fe487a807dfc514e92bb6
+  Actual:   adde4edcfec3665a13e92118d50564d0d1770a281b6fe487a807dfc514e92bb6
+PASS: reports/lr3/integration/g5-interim-regression.log
+  Expected: 266fb730e3f425d3be0d0b9233e3a407b4c128ec70ea041554bd7ef5a730b5c2
+  Actual:   266fb730e3f425d3be0d0b9233e3a407b4c128ec70ea041554bd7ef5a730b5c2
+PASS: reports/lr3/integration/g5-interim-ruff.json
+  Expected: e934f41f74cb5e125ccf44a6c0894bfee0a55bd53069cc4a01458489a1200daf
+  Actual:   e934f41f74cb5e125ccf44a6c0894bfee0a55bd53069cc4a01458489a1200daf
+PASS: reports/lr3/integration/g5-interim-ruff.log
+  Expected: 82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+  Actual:   82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+PASS: reports/lr3/integration/g5-interim-targeted.json
+  Expected: 4ba5b33bd425cc3d8fc68f943e6116b41321b0ec40eeccc8a12501650e03caca
+  Actual:   4ba5b33bd425cc3d8fc68f943e6116b41321b0ec40eeccc8a12501650e03caca
+PASS: reports/lr3/integration/g5-interim-targeted.log
+  Expected: f227788b1e48a275ceb5a9e0db02703799b2f18b957e3e1a1114a5bc23c7fdda
+  Actual:   f227788b1e48a275ceb5a9e0db02703799b2f18b957e3e1a1114a5bc23c7fdda
+SUMMARY: {'PASS': 11, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/mutations/m1/SHA256SUMS ===
+Base directory: reports/lr3/mutations/m1
+PASS: reports/lr3/mutations/m1/collection-identity.log
+  Expected: fd80a4918939301e0011e98abf9f07a0303003a628bfbbfc063ff74d59a919f6
+  Actual:   fd80a4918939301e0011e98abf9f07a0303003a628bfbbfc063ff74d59a919f6
+PASS: reports/lr3/mutations/m1/control.py
+  Expected: c63e3788c7589c2d8b6d6d68b875dad11f34a22f936f1d17113427e3a9392f3b
+  Actual:   c63e3788c7589c2d8b6d6d68b875dad11f34a22f936f1d17113427e3a9392f3b
+PASS: reports/lr3/mutations/m1/control-fixed.metadata.json
+  Expected: 1eb8a507d99f3fa9f86b798c3025d7db6d1d4ecd221b0ca33ec6dc392d616314
+  Actual:   1eb8a507d99f3fa9f86b798c3025d7db6d1d4ecd221b0ca33ec6dc392d616314
+PASS: reports/lr3/mutations/m1/control-fixed.stderr.log
+  Expected: 3a170dc5fcb0e2bb2700cecf15292e677334e46784376404dfa6873d1df1f870
+  Actual:   3a170dc5fcb0e2bb2700cecf15292e677334e46784376404dfa6873d1df1f870
+PASS: reports/lr3/mutations/m1/control-fixed.stdout.log
+  Expected: 13a6d49904eaeb00ee5e38072692c6ba339cfab8000c18a6dc63c3ac6d183c80
+  Actual:   13a6d49904eaeb00ee5e38072692c6ba339cfab8000c18a6dc63c3ac6d183c80
+PASS: reports/lr3/mutations/m1/control-m1.metadata.json
+  Expected: 72e135ef04298d86f545c9e027b2999f559692ccdfd28dfc518600fb3d14bc54
+  Actual:   72e135ef04298d86f545c9e027b2999f559692ccdfd28dfc518600fb3d14bc54
+PASS: reports/lr3/mutations/m1/control-m1.stderr.log
+  Expected: 3a170dc5fcb0e2bb2700cecf15292e677334e46784376404dfa6873d1df1f870
+  Actual:   3a170dc5fcb0e2bb2700cecf15292e677334e46784376404dfa6873d1df1f870
+PASS: reports/lr3/mutations/m1/control-m1.stdout.log
+  Expected: 0955fbb9e0bba768086367431f9dd1198447b4bf38f2b2f43f571a71f777705f
+  Actual:   0955fbb9e0bba768086367431f9dd1198447b4bf38f2b2f43f571a71f777705f
+PASS: reports/lr3/mutations/m1/control-r0.metadata.json
+  Expected: 65fa1632a87acaf75515bcdd0659151e3a2db56b7b210172182b91b5050ff243
+  Actual:   65fa1632a87acaf75515bcdd0659151e3a2db56b7b210172182b91b5050ff243
+PASS: reports/lr3/mutations/m1/control-r0.stderr.log
+  Expected: 3a170dc5fcb0e2bb2700cecf15292e677334e46784376404dfa6873d1df1f870
+  Actual:   3a170dc5fcb0e2bb2700cecf15292e677334e46784376404dfa6873d1df1f870
+PASS: reports/lr3/mutations/m1/control-r0.stdout.log
+  Expected: 13a6d49904eaeb00ee5e38072692c6ba339cfab8000c18a6dc63c3ac6d183c80
+  Actual:   13a6d49904eaeb00ee5e38072692c6ba339cfab8000c18a6dc63c3ac6d183c80
+PASS: reports/lr3/mutations/m1/environment.log
+  Expected: 89a16bf1b20d773e98a0ebdb42d8ecddddadb09c142eb82bf030fb3a7217e651
+  Actual:   89a16bf1b20d773e98a0ebdb42d8ecddddadb09c142eb82bf030fb3a7217e651
+PASS: reports/lr3/mutations/m1/fix.diff
+  Expected: ed00d4a7bd788a627a33b4273da131d8bd34dc56f2ae7527ee2ff371bde7e208
+  Actual:   ed00d4a7bd788a627a33b4273da131d8bd34dc56f2ae7527ee2ff371bde7e208
+PASS: reports/lr3/mutations/m1/full-fixed-1.metadata.json
+  Expected: 7e016848d77b59ca001c8460878f8e33afc1edd38b4b59367facfbb75af0a803
+  Actual:   7e016848d77b59ca001c8460878f8e33afc1edd38b4b59367facfbb75af0a803
+PASS: reports/lr3/mutations/m1/full-fixed-1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/full-fixed-1.stdout.log
+  Expected: 9e9548024a8126bcc096eb5f8c5040c120087a6a45df65bff7c30fffdd72513e
+  Actual:   9e9548024a8126bcc096eb5f8c5040c120087a6a45df65bff7c30fffdd72513e
+PASS: reports/lr3/mutations/m1/full-fixed-2.metadata.json
+  Expected: 4a07b30a96e69143b54ef0df1103d3200cabcdb43f74ac06569a50fe4bccae19
+  Actual:   4a07b30a96e69143b54ef0df1103d3200cabcdb43f74ac06569a50fe4bccae19
+PASS: reports/lr3/mutations/m1/full-fixed-2.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/full-fixed-2.stdout.log
+  Expected: cb87a43fecf8e854742c00f399fb82fd648f5c8ef521944b81a61b7689f67f9a
+  Actual:   cb87a43fecf8e854742c00f399fb82fd648f5c8ef521944b81a61b7689f67f9a
+PASS: reports/lr3/mutations/m1/m1-report.md
+  Expected: 608695d080de2a8ff7ae7ba91369e2d9934bfed947da7934c1248e8c8a9b05a7
+  Actual:   608695d080de2a8ff7ae7ba91369e2d9934bfed947da7934c1248e8c8a9b05a7
+PASS: reports/lr3/mutations/m1/mutation.diff
+  Expected: 7a71f2c1cbd07a21fe453c7d4ea17cce313e055b22a2e64c678e9fe3e4d21eef
+  Actual:   7a71f2c1cbd07a21fe453c7d4ea17cce313e055b22a2e64c678e9fe3e4d21eef
+PASS: reports/lr3/mutations/m1/mutation-t0.metadata.json
+  Expected: ffe57a18ea885a23bd598fe4b5037fb7662d087eddd12fc85ad4895733fc29db
+  Actual:   ffe57a18ea885a23bd598fe4b5037fb7662d087eddd12fc85ad4895733fc29db
+PASS: reports/lr3/mutations/m1/mutation-t0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/mutation-t0.stdout.log
+  Expected: 4cbce35e23101cc6c1c4c1126911683d55c500d785702e3e529e41198a64209d
+  Actual:   4cbce35e23101cc6c1c4c1126911683d55c500d785702e3e529e41198a64209d
+PASS: reports/lr3/mutations/m1/mutation-t0-collect.metadata.json
+  Expected: b73bdea5ccce817969d169cc21b141503c346492b0af0a7b5d3de0818453dcb4
+  Actual:   b73bdea5ccce817969d169cc21b141503c346492b0af0a7b5d3de0818453dcb4
+PASS: reports/lr3/mutations/m1/mutation-t0-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/mutation-t0-collect.stdout.log
+  Expected: 48c3a3a89a8d4f1870e34e0857baba5ca49590944e28de9db0515c9375d1758e
+  Actual:   48c3a3a89a8d4f1870e34e0857baba5ca49590944e28de9db0515c9375d1758e
+PASS: reports/lr3/mutations/m1/mutation-t1.metadata.json
+  Expected: 75e323f85a0f139bb356af018d0fdba24283a11046a2afc3edba4075d4917d6f
+  Actual:   75e323f85a0f139bb356af018d0fdba24283a11046a2afc3edba4075d4917d6f
+PASS: reports/lr3/mutations/m1/mutation-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/mutation-t1.stdout.log
+  Expected: 3c99bd5c11e1a39a2651e615fff8c71369bcf43d9a2c716e51d0f80f7142f468
+  Actual:   3c99bd5c11e1a39a2651e615fff8c71369bcf43d9a2c716e51d0f80f7142f468
+PASS: reports/lr3/mutations/m1/mutation-t1-collect.metadata.json
+  Expected: 9e75c612fab81ae4fa992be3f3669f61dd0a1fdb3442b50958a2c062d3438bb1
+  Actual:   9e75c612fab81ae4fa992be3f3669f61dd0a1fdb3442b50958a2c062d3438bb1
+PASS: reports/lr3/mutations/m1/mutation-t1-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/mutation-t1-collect.stdout.log
+  Expected: da10a5b09e5a01b443f5463b7a179090c9375fa13cd6a14ef25eb00d7c537179
+  Actual:   da10a5b09e5a01b443f5463b7a179090c9375fa13cd6a14ef25eb00d7c537179
+PASS: reports/lr3/mutations/m1/r0-t0.metadata.json
+  Expected: 3fd5a0ebf830bad73a1e5a4586e965a0779f0410cf95443f002e32d09060e052
+  Actual:   3fd5a0ebf830bad73a1e5a4586e965a0779f0410cf95443f002e32d09060e052
+PASS: reports/lr3/mutations/m1/r0-t0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/r0-t0.stdout.log
+  Expected: 758c239e25511a6493ef65c4dd5e9c9b4e5d75dce964d7f9e528646af4a5367f
+  Actual:   758c239e25511a6493ef65c4dd5e9c9b4e5d75dce964d7f9e528646af4a5367f
+PASS: reports/lr3/mutations/m1/r0-t0-collect.metadata.json
+  Expected: b1a15696dd215ee1863f2b3fd24fcd2924ea41ed3b71fcb418825e30b1a09b6e
+  Actual:   b1a15696dd215ee1863f2b3fd24fcd2924ea41ed3b71fcb418825e30b1a09b6e
+PASS: reports/lr3/mutations/m1/r0-t0-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/r0-t0-collect.stdout.log
+  Expected: 1dce96fa5b1e4ca5021f6eae88d28bcbce0511c9ad30067d938ae1c4e7dc44bb
+  Actual:   1dce96fa5b1e4ca5021f6eae88d28bcbce0511c9ad30067d938ae1c4e7dc44bb
+PASS: reports/lr3/mutations/m1/r0-t1.metadata.json
+  Expected: 289b3bb86a7d79e556cbe4bfcf06e4b5c9bde9aedf970bce89b98bc984e29214
+  Actual:   289b3bb86a7d79e556cbe4bfcf06e4b5c9bde9aedf970bce89b98bc984e29214
+PASS: reports/lr3/mutations/m1/r0-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/r0-t1.stdout.log
+  Expected: d6117cbc17216a80f805c839871b4ae6e8f6933df88567df3ad61994ff1f4323
+  Actual:   d6117cbc17216a80f805c839871b4ae6e8f6933df88567df3ad61994ff1f4323
+PASS: reports/lr3/mutations/m1/r0-t1-collect.metadata.json
+  Expected: f625b092591bb96fd72d5ed4ea50d815103c0e317775f9c028157a416b098fd5
+  Actual:   f625b092591bb96fd72d5ed4ea50d815103c0e317775f9c028157a416b098fd5
+PASS: reports/lr3/mutations/m1/r0-t1-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/r0-t1-collect.stdout.log
+  Expected: 4d2fa61ed6dcb1fd4b89957fff0792866a372131cbe1c67e78b5d2d836926660
+  Actual:   4d2fa61ed6dcb1fd4b89957fff0792866a372131cbe1c67e78b5d2d836926660
+PASS: reports/lr3/mutations/m1/ruff-fixed.metadata.json
+  Expected: 1baa65212400871f977043f4090e395df4db657e3f87881d33396de3f0053c77
+  Actual:   1baa65212400871f977043f4090e395df4db657e3f87881d33396de3f0053c77
+PASS: reports/lr3/mutations/m1/ruff-fixed.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/ruff-fixed.stdout.log
+  Expected: 82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+  Actual:   82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+PASS: reports/lr3/mutations/m1/Run-Evidence.original.ps1
+  Expected: 76942d8525c78693096f6e0f1006322a3af26127e936751f0e7aedf235505f12
+  Actual:   76942d8525c78693096f6e0f1006322a3af26127e936751f0e7aedf235505f12
+PASS: reports/lr3/mutations/m1/Run-Evidence.ps1
+  Expected: edfa5d61f9db10dbf79cee54ea14d6fc919c05599fbfeaaf158b7e495c7170da
+  Actual:   edfa5d61f9db10dbf79cee54ea14d6fc919c05599fbfeaaf158b7e495c7170da
+PASS: reports/lr3/mutations/m1/runner-adaptation.diff
+  Expected: 2335720af20d3467f77c9c8380ecfe3f31686de88a297acb6e06faa5ffb5874e
+  Actual:   2335720af20d3467f77c9c8380ecfe3f31686de88a297acb6e06faa5ffb5874e
+PASS: reports/lr3/mutations/m1/target-fail.metadata.json
+  Expected: d7414de40094a8538ca3ab2b5eaef108b13d0ea62bdf5f5177b927ef1cddec47
+  Actual:   d7414de40094a8538ca3ab2b5eaef108b13d0ea62bdf5f5177b927ef1cddec47
+PASS: reports/lr3/mutations/m1/target-fail.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/target-fail.stdout.log
+  Expected: de04ea1fe445dbfda3009ef2c69d14b66aadf56cb3fbf9266893cd2d7b1b2309
+  Actual:   de04ea1fe445dbfda3009ef2c69d14b66aadf56cb3fbf9266893cd2d7b1b2309
+PASS: reports/lr3/mutations/m1/target-fixed-1.metadata.json
+  Expected: 71b1422478e1464921707865e96e9b3d70f5cf5886a7f5bd279dea1bf8d93e24
+  Actual:   71b1422478e1464921707865e96e9b3d70f5cf5886a7f5bd279dea1bf8d93e24
+PASS: reports/lr3/mutations/m1/target-fixed-1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/target-fixed-1.stdout.log
+  Expected: 2f9be9ce43e36278af06fff0b3a8eb020c63f2070b63f777444f3e765ae047c9
+  Actual:   2f9be9ce43e36278af06fff0b3a8eb020c63f2070b63f777444f3e765ae047c9
+PASS: reports/lr3/mutations/m1/target-fixed-2.metadata.json
+  Expected: 1a58d116c05dd5e2114c47440e02d73e55ff19118ce910d415915d8a7e6b56a5
+  Actual:   1a58d116c05dd5e2114c47440e02d73e55ff19118ce910d415915d8a7e6b56a5
+PASS: reports/lr3/mutations/m1/target-fixed-2.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/target-fixed-2.stdout.log
+  Expected: f7de0451e6f3f256c7fed3911c7c28fe19ff9b62733fe7c415e41c60d4a661a5
+  Actual:   f7de0451e6f3f256c7fed3911c7c28fe19ff9b62733fe7c415e41c60d4a661a5
+PASS: reports/lr3/mutations/m1/target-r0.metadata.json
+  Expected: 7e090952330a08115a97184a49f4b255b294ee08441fb2cf8fb6ddce576aa4a0
+  Actual:   7e090952330a08115a97184a49f4b255b294ee08441fb2cf8fb6ddce576aa4a0
+PASS: reports/lr3/mutations/m1/target-r0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m1/target-r0.stdout.log
+  Expected: 4da7e59d87983745f63836344e81c238edf0df05c74320baa5c98894fc9af863
+  Actual:   4da7e59d87983745f63836344e81c238edf0df05c74320baa5c98894fc9af863
+SUMMARY: {'PASS': 63, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/mutations/m2/SHA256SUMS ===
+Base directory: reports/lr3/mutations/m2
+Explicit path resolution: reports/lr3/mutations/m2/README.md
+PASS: reports/lr3/mutations/m2/README.md
+  Expected: 47c29611c154bcf46c9a23f9084953f268bb99bbd1a8de9e7b250bce589f4558
+  Actual:   47c29611c154bcf46c9a23f9084953f268bb99bbd1a8de9e7b250bce589f4558
+PASS: reports/lr3/mutations/m2/collection-comparison.json
+  Expected: 62260d4c0d778ada571f099b9dfc016001cef47426e0715660622fcfd973aa8d
+  Actual:   62260d4c0d778ada571f099b9dfc016001cef47426e0715660622fcfd973aa8d
+PASS: reports/lr3/mutations/m2/control-mutation.metadata.json
+  Expected: 82d374c2e199641418819a9c7c32545a8852cbd445e21605b61cda51f355d726
+  Actual:   82d374c2e199641418819a9c7c32545a8852cbd445e21605b61cda51f355d726
+PASS: reports/lr3/mutations/m2/control-mutation.stderr.log
+  Expected: 410d9f41e8db587d62666b46418ab1959b79e335b8c711763208640407ac18ee
+  Actual:   410d9f41e8db587d62666b46418ab1959b79e335b8c711763208640407ac18ee
+PASS: reports/lr3/mutations/m2/control-mutation.stdout.log
+  Expected: a6747fd5bf21754ac3e55e20a0656f51e4ff4bcf5dd906d42034c6b499420a84
+  Actual:   a6747fd5bf21754ac3e55e20a0656f51e4ff4bcf5dd906d42034c6b499420a84
+PASS: reports/lr3/mutations/m2/control-r0.metadata.json
+  Expected: 0d048545fc857c126b9d746f545935f099a8b8b9b06851e338d589e6dbdd9c8b
+  Actual:   0d048545fc857c126b9d746f545935f099a8b8b9b06851e338d589e6dbdd9c8b
+PASS: reports/lr3/mutations/m2/control-r0.stderr.log
+  Expected: 410d9f41e8db587d62666b46418ab1959b79e335b8c711763208640407ac18ee
+  Actual:   410d9f41e8db587d62666b46418ab1959b79e335b8c711763208640407ac18ee
+PASS: reports/lr3/mutations/m2/control-r0.stdout.log
+  Expected: a69003f31be38da9c87fad45ec0066d45df18082f3de06c8830e130db449a5e4
+  Actual:   a69003f31be38da9c87fad45ec0066d45df18082f3de06c8830e130db449a5e4
+PASS: reports/lr3/mutations/m2/control.py
+  Expected: e655e2617a10f599ed481f223bfdb241d2b89ee981b0e9a260ddc897cac73b25
+  Actual:   e655e2617a10f599ed481f223bfdb241d2b89ee981b0e9a260ddc897cac73b25
+PASS: reports/lr3/mutations/m2/environment.log
+  Expected: 48a927f6c1d8df54a2cb66ccf038eaa9815b43eb749b0561e01834b033acd170
+  Actual:   48a927f6c1d8df54a2cb66ccf038eaa9815b43eb749b0561e01834b033acd170
+PASS: reports/lr3/mutations/m2/m2.diff
+  Expected: 86bc41b5d164f07d31bda16b80be5490d462ae62fef8c6cdeea5ae4f11218e10
+  Actual:   86bc41b5d164f07d31bda16b80be5490d462ae62fef8c6cdeea5ae4f11218e10
+PASS: reports/lr3/mutations/m2/matrix.json
+  Expected: cba979d3761d7b41c7fdfea21b20059fcaa44fb01377c1a73f26a73383f87455
+  Actual:   cba979d3761d7b41c7fdfea21b20059fcaa44fb01377c1a73f26a73383f87455
+PASS: reports/lr3/mutations/m2/mutation-collect.metadata.json
+  Expected: 875042f9ffb5aa9653f433006f414e1b357dab25ecb331a8c7c99a995aab6865
+  Actual:   875042f9ffb5aa9653f433006f414e1b357dab25ecb331a8c7c99a995aab6865
+PASS: reports/lr3/mutations/m2/mutation-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m2/mutation-collect.stdout.log
+  Expected: 4a8246bae8029139a8b2056fd97498ae445042e1c8fd0db2eabdaa9a0917e90b
+  Actual:   4a8246bae8029139a8b2056fd97498ae445042e1c8fd0db2eabdaa9a0917e90b
+PASS: reports/lr3/mutations/m2/mutation-commit.txt
+  Expected: 6eb442af2bc7889bb63c33daeb0c75bb2984f295dfcadae85444ae1a31b82e76
+  Actual:   6eb442af2bc7889bb63c33daeb0c75bb2984f295dfcadae85444ae1a31b82e76
+PASS: reports/lr3/mutations/m2/mutation-t1-collect.metadata.json
+  Expected: aef5eb1c606f362a7de29fa1994f3b3e291eb2b888962e730b88b06b93b997cd
+  Actual:   aef5eb1c606f362a7de29fa1994f3b3e291eb2b888962e730b88b06b93b997cd
+PASS: reports/lr3/mutations/m2/mutation-t1-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m2/mutation-t1-collect.stdout.log
+  Expected: 0cdc18ce10ab2d72c8049029a9a042e370c476935401e8497b84c056bf72ba77
+  Actual:   0cdc18ce10ab2d72c8049029a9a042e370c476935401e8497b84c056bf72ba77
+PASS: reports/lr3/mutations/m2/mutation-t1.metadata.json
+  Expected: f4f251701dd0ab4f8c96924f18afcad73f76a76d0c655a07fbc08c4a6357c39f
+  Actual:   f4f251701dd0ab4f8c96924f18afcad73f76a76d0c655a07fbc08c4a6357c39f
+PASS: reports/lr3/mutations/m2/mutation-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m2/mutation-t1.stdout.log
+  Expected: d0cd085217e35a8aedfb9012e6e8f721f7dca2d1cbf72c36ae886d9bd8593115
+  Actual:   d0cd085217e35a8aedfb9012e6e8f721f7dca2d1cbf72c36ae886d9bd8593115
+PASS: reports/lr3/mutations/m2/mutation.metadata.json
+  Expected: 27ccb45b4756bf383357b98907de03214b8498a2814e4dfdc49d92b2633683bf
+  Actual:   27ccb45b4756bf383357b98907de03214b8498a2814e4dfdc49d92b2633683bf
+PASS: reports/lr3/mutations/m2/mutation.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m2/mutation.stdout.log
+  Expected: ed808bd8a38290acca942fd0268c6ee10b3fbc5ceaecf1c040c18416f566435c
+  Actual:   ed808bd8a38290acca942fd0268c6ee10b3fbc5ceaecf1c040c18416f566435c
+PASS: reports/lr3/mutations/m2/r0-collect.metadata.json
+  Expected: 713ce5244f1ed0b2601f573f0d00c35c9e98940e64bb74a9762008ef789fc80f
+  Actual:   713ce5244f1ed0b2601f573f0d00c35c9e98940e64bb74a9762008ef789fc80f
+PASS: reports/lr3/mutations/m2/r0-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m2/r0-collect.stdout.log
+  Expected: a98c99a1199d20683ba8941a1317cd4164dc60a848d4b6e96ca798b2bacbcab3
+  Actual:   a98c99a1199d20683ba8941a1317cd4164dc60a848d4b6e96ca798b2bacbcab3
+PASS: reports/lr3/mutations/m2/r0-t1-collect.metadata.json
+  Expected: 352e4d84e164fe1ace7efcdafbbe426e7921b056ed4cd11f1416a88db293a5d6
+  Actual:   352e4d84e164fe1ace7efcdafbbe426e7921b056ed4cd11f1416a88db293a5d6
+PASS: reports/lr3/mutations/m2/r0-t1-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m2/r0-t1-collect.stdout.log
+  Expected: bb65574bd2cd6fc35202fe381dd62f0e4d75b5f34932753a3ee8ae4d5d1aa792
+  Actual:   bb65574bd2cd6fc35202fe381dd62f0e4d75b5f34932753a3ee8ae4d5d1aa792
+PASS: reports/lr3/mutations/m2/r0-t1.metadata.json
+  Expected: c18a373c4df67c241593946a289a9fb5c1e0bd42cc8680c60791b833b81d8699
+  Actual:   c18a373c4df67c241593946a289a9fb5c1e0bd42cc8680c60791b833b81d8699
+PASS: reports/lr3/mutations/m2/r0-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m2/r0-t1.stdout.log
+  Expected: c5a6951fbe7b1701983e5b281b335397f74ed971c2d5f1074471897e637fcbc8
+  Actual:   c5a6951fbe7b1701983e5b281b335397f74ed971c2d5f1074471897e637fcbc8
+PASS: reports/lr3/mutations/m2/r0.metadata.json
+  Expected: be39d685929f3e08936e296abac7cb29875a4a3142341e97a7f345e71259f949
+  Actual:   be39d685929f3e08936e296abac7cb29875a4a3142341e97a7f345e71259f949
+PASS: reports/lr3/mutations/m2/r0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m2/r0.stdout.log
+  Expected: 96f7d4d038a99fed2858e3c603c8cf235329cbfb0078ab85771148cef503a11d
+  Actual:   96f7d4d038a99fed2858e3c603c8cf235329cbfb0078ab85771148cef503a11d
+PASS: reports/lr3/mutations/m2/run_m2.py
+  Expected: 29f7488a2dc75803e0526c5699f1c629f78bf2edab1d28a409fa8a2e9f97a0e6
+  Actual:   29f7488a2dc75803e0526c5699f1c629f78bf2edab1d28a409fa8a2e9f97a0e6
+PASS: reports/lr3/mutations/m2/sources.json
+  Expected: 38dd7cfdfd6860d63a0a7587ce5c40bf04ad074e16fae99b6e438677e3054f72
+  Actual:   38dd7cfdfd6860d63a0a7587ce5c40bf04ad074e16fae99b6e438677e3054f72
+PASS: reports/lr3/mutations/m2/target-mutation.metadata.json
+  Expected: a77c7cd55eab46a89436db52db3c1ab0e4736e5b8608bc0ca9be1389927583b9
+  Actual:   a77c7cd55eab46a89436db52db3c1ab0e4736e5b8608bc0ca9be1389927583b9
+PASS: reports/lr3/mutations/m2/target-mutation.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m2/target-mutation.stdout.log
+  Expected: 632bb4d1c0ac75109c9daa4abe507d4ff096f7b18ce21cbf3d0aed36a42d90c4
+  Actual:   632bb4d1c0ac75109c9daa4abe507d4ff096f7b18ce21cbf3d0aed36a42d90c4
+PASS: reports/lr3/mutations/m2/target-r0.metadata.json
+  Expected: 4d3f6df3a8bd559c206d0dd58d5a8e6fdf16c9f162190d7e98ceebd500a9cc02
+  Actual:   4d3f6df3a8bd559c206d0dd58d5a8e6fdf16c9f162190d7e98ceebd500a9cc02
+PASS: reports/lr3/mutations/m2/target-r0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m2/target-r0.stdout.log
+  Expected: 38de88d14587207356e83e2698266e37878d7c891d2582f3fea4b407ddf2dbcd
+  Actual:   38de88d14587207356e83e2698266e37878d7c891d2582f3fea4b407ddf2dbcd
+SUMMARY: {'PASS': 45, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/mutations/m3/SHA256SUMS ===
+Base directory: reports/lr3/mutations/m3
+PASS: reports/lr3/mutations/m3/collection-comparison.txt
+  Expected: 1e945c02ea8611b02b95de6ad5e75d5b58c4028b51d708449d5e4ae1e9a2705f
+  Actual:   1e945c02ea8611b02b95de6ad5e75d5b58c4028b51d708449d5e4ae1e9a2705f
+PASS: reports/lr3/mutations/m3/control.py
+  Expected: 6c9f095e44a0496a24e5d6c94ad5ea0a1f4eda0ade420155048e58be951adc18
+  Actual:   6c9f095e44a0496a24e5d6c94ad5ea0a1f4eda0ade420155048e58be951adc18
+PASS: reports/lr3/mutations/m3/control-fixed.metadata.json
+  Expected: 003d856e7c6a9bc09fe93a8297f883753cacd0f9f673dbfdd88be9c468c06ff2
+  Actual:   003d856e7c6a9bc09fe93a8297f883753cacd0f9f673dbfdd88be9c468c06ff2
+PASS: reports/lr3/mutations/m3/control-fixed.stderr.log
+  Expected: bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+  Actual:   bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+PASS: reports/lr3/mutations/m3/control-fixed.stdout.log
+  Expected: f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790
+  Actual:   f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790
+PASS: reports/lr3/mutations/m3/control-mutation.metadata.json
+  Expected: fe7f422d82087e6f1af6cc64b99eaf302ca2d78dc01363fc5ddc23dfdf09d858
+  Actual:   fe7f422d82087e6f1af6cc64b99eaf302ca2d78dc01363fc5ddc23dfdf09d858
+PASS: reports/lr3/mutations/m3/control-mutation.stderr.log
+  Expected: bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+  Actual:   bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+PASS: reports/lr3/mutations/m3/control-mutation.stdout.log
+  Expected: fda2e13eaf5df1b5fc64a9d07e1948dd8e0df6553e0d2efcbb0b5b3ef869a7c8
+  Actual:   fda2e13eaf5df1b5fc64a9d07e1948dd8e0df6553e0d2efcbb0b5b3ef869a7c8
+PASS: reports/lr3/mutations/m3/control-mutation-verified.metadata.json
+  Expected: bb7ff5fcec56ffea8867672e5da8e5e108ee73064ac1a92071e88278e39d99b5
+  Actual:   bb7ff5fcec56ffea8867672e5da8e5e108ee73064ac1a92071e88278e39d99b5
+PASS: reports/lr3/mutations/m3/control-mutation-verified.stderr.log
+  Expected: bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+  Actual:   bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+PASS: reports/lr3/mutations/m3/control-mutation-verified.stdout.log
+  Expected: fda2e13eaf5df1b5fc64a9d07e1948dd8e0df6553e0d2efcbb0b5b3ef869a7c8
+  Actual:   fda2e13eaf5df1b5fc64a9d07e1948dd8e0df6553e0d2efcbb0b5b3ef869a7c8
+PASS: reports/lr3/mutations/m3/control-r0.metadata.json
+  Expected: 82ad235134cbf8161a496856ebced87dfcab38d5b94b2b6c9bc054e1a7a2244b
+  Actual:   82ad235134cbf8161a496856ebced87dfcab38d5b94b2b6c9bc054e1a7a2244b
+PASS: reports/lr3/mutations/m3/control-r0.stderr.log
+  Expected: bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+  Actual:   bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+PASS: reports/lr3/mutations/m3/control-r0.stdout.log
+  Expected: f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790
+  Actual:   f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790
+PASS: reports/lr3/mutations/m3/control-r0-verified.metadata.json
+  Expected: d9cf87ace84f69b11934ccf73816c80654aa60ca58759c5a0f763f367e305bbc
+  Actual:   d9cf87ace84f69b11934ccf73816c80654aa60ca58759c5a0f763f367e305bbc
+PASS: reports/lr3/mutations/m3/control-r0-verified.stderr.log
+  Expected: bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+  Actual:   bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+PASS: reports/lr3/mutations/m3/control-r0-verified.stdout.log
+  Expected: f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790
+  Actual:   f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790
+PASS: reports/lr3/mutations/m3/coordinator-decision.txt
+  Expected: 110046928edd4fd556ef222f3019b1b01592069efc9159f554f62efae0b12aa1
+  Actual:   110046928edd4fd556ef222f3019b1b01592069efc9159f554f62efae0b12aa1
+PASS: reports/lr3/mutations/m3/environment.log
+  Expected: 90d222043522fe9f4bdafa7207174b9425ff55dab697e6300bb39038b3361557
+  Actual:   90d222043522fe9f4bdafa7207174b9425ff55dab697e6300bb39038b3361557
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-1.metadata.json
+  Expected: 5405a3a4e50576d59ba496f6678d5ab38e8618597879dcb9c1627e9375aa0bb1
+  Actual:   5405a3a4e50576d59ba496f6678d5ab38e8618597879dcb9c1627e9375aa0bb1
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-1.stdout.log
+  Expected: 2f3d8284189c34e7da88521e2ea95b5507b6daf82c3647690bc872382e925f42
+  Actual:   2f3d8284189c34e7da88521e2ea95b5507b6daf82c3647690bc872382e925f42
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-2.metadata.json
+  Expected: f74195376be28d87e9b85ad3be5576036d0eb976fceb6602f6f799e976108486
+  Actual:   f74195376be28d87e9b85ad3be5576036d0eb976fceb6602f6f799e976108486
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-2.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-2.stdout.log
+  Expected: 9081569e08fa5f52690e149a813031a7c01ee8ba2f98cb9a89e5dbb471e0cbc2
+  Actual:   9081569e08fa5f52690e149a813031a7c01ee8ba2f98cb9a89e5dbb471e0cbc2
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-3.metadata.json
+  Expected: 3c0bf282d599115123df6cffd3217c92f2b17ee6fbdfcf9848a8d4c99344676e
+  Actual:   3c0bf282d599115123df6cffd3217c92f2b17ee6fbdfcf9848a8d4c99344676e
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-3.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-3.stdout.log
+  Expected: 323c56d426d24164e7a4c21ed03e224bf070321295baf71f9cafd1e1bda91b60
+  Actual:   323c56d426d24164e7a4c21ed03e224bf070321295baf71f9cafd1e1bda91b60
+PASS: reports/lr3/mutations/m3/full-fixed-1.metadata.json
+  Expected: ca68e093cc9880e6df6e6ad858ef98c7133250d883daf7adccae4548da0ff159
+  Actual:   ca68e093cc9880e6df6e6ad858ef98c7133250d883daf7adccae4548da0ff159
+PASS: reports/lr3/mutations/m3/full-fixed-1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/full-fixed-1.stdout.log
+  Expected: 8be3043c546bffd371d21670c07c46db3ad8c1557ca16098aedee0966f890233
+  Actual:   8be3043c546bffd371d21670c07c46db3ad8c1557ca16098aedee0966f890233
+PASS: reports/lr3/mutations/m3/full-fixed-2.metadata.json
+  Expected: 561eed4ab78fef25584ff22dbf507f4b9fcead9d136b41e619ee8a19dcc60962
+  Actual:   561eed4ab78fef25584ff22dbf507f4b9fcead9d136b41e619ee8a19dcc60962
+PASS: reports/lr3/mutations/m3/full-fixed-2.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/full-fixed-2.stdout.log
+  Expected: 904cb2b365e48ee76cca704a6da0199247fb2ca0f8674eb534026068a8821138
+  Actual:   904cb2b365e48ee76cca704a6da0199247fb2ca0f8674eb534026068a8821138
+PASS: reports/lr3/mutations/m3/full-fixed-3.metadata.json
+  Expected: cb41ab9193860950e5ea392f59ef8099e0ae5b92dafebce73aa677edb41e0986
+  Actual:   cb41ab9193860950e5ea392f59ef8099e0ae5b92dafebce73aa677edb41e0986
+PASS: reports/lr3/mutations/m3/full-fixed-3.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/full-fixed-3.stdout.log
+  Expected: 65d7bf8c2bb389dc2af340e3718e8f2657c06e944a9b12dba54a1877791a5329
+  Actual:   65d7bf8c2bb389dc2af340e3718e8f2657c06e944a9b12dba54a1877791a5329
+PASS: reports/lr3/mutations/m3/m3.patch
+  Expected: 3aa6718b36e297f354d012229b2958d6b6129327040af0a6e8246d655782e245
+  Actual:   3aa6718b36e297f354d012229b2958d6b6129327040af0a6e8246d655782e245
+PASS: reports/lr3/mutations/m3/m3-fixed.patch
+  Expected: e55f19ada7a0229fe4f719a70f2d00b309a379efe27d9a69fd31e76965e07fe7
+  Actual:   e55f19ada7a0229fe4f719a70f2d00b309a379efe27d9a69fd31e76965e07fe7
+PASS: reports/lr3/mutations/m3/mutation-t0.metadata.json
+  Expected: 3b7c641d9b04d015c545d0c4f5f009dafbe0299a20bf51680cfb27e6335df494
+  Actual:   3b7c641d9b04d015c545d0c4f5f009dafbe0299a20bf51680cfb27e6335df494
+PASS: reports/lr3/mutations/m3/mutation-t0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/mutation-t0.stdout.log
+  Expected: d0163b8a01315bdd9b1e572308e5920496ecdb5c8d6c3156eb791e428a508f45
+  Actual:   d0163b8a01315bdd9b1e572308e5920496ecdb5c8d6c3156eb791e428a508f45
+PASS: reports/lr3/mutations/m3/mutation-t0-collect.metadata.json
+  Expected: e232ff3ea1706a9b2091caf4cf9f985c76e0c576f61e43eaeec3867a20f25565
+  Actual:   e232ff3ea1706a9b2091caf4cf9f985c76e0c576f61e43eaeec3867a20f25565
+PASS: reports/lr3/mutations/m3/mutation-t0-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/mutation-t0-collect.stdout.log
+  Expected: 63645eb5575cd0299ec47cf33cdfd36170fdd6fcfbda7260ee9d7eb9212b8539
+  Actual:   63645eb5575cd0299ec47cf33cdfd36170fdd6fcfbda7260ee9d7eb9212b8539
+PASS: reports/lr3/mutations/m3/mutation-t1.metadata.json
+  Expected: 54f6b4455cd121220e19851086b9497dcaca7b39635fe41819b9083094d0e72d
+  Actual:   54f6b4455cd121220e19851086b9497dcaca7b39635fe41819b9083094d0e72d
+PASS: reports/lr3/mutations/m3/mutation-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/mutation-t1.stdout.log
+  Expected: a98ac297c0e45789ccb4bb644d6bc578b741efb3d059737efd1d246149a7c56c
+  Actual:   a98ac297c0e45789ccb4bb644d6bc578b741efb3d059737efd1d246149a7c56c
+PASS: reports/lr3/mutations/m3/mutation-t1-collect.metadata.json
+  Expected: 1959668d887fecdf954454d29f4e5fb30267d1298e8cceff6ab29c8651b321c0
+  Actual:   1959668d887fecdf954454d29f4e5fb30267d1298e8cceff6ab29c8651b321c0
+PASS: reports/lr3/mutations/m3/mutation-t1-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/mutation-t1-collect.stdout.log
+  Expected: 4f732183e1ec2336e1a0fc4e736aca484fd825be5d94286fd61d27161bac76b3
+  Actual:   4f732183e1ec2336e1a0fc4e736aca484fd825be5d94286fd61d27161bac76b3
+PASS: reports/lr3/mutations/m3/r0-t0.metadata.json
+  Expected: 71f2738f540f689fa8c46f2081a47e02898146817c6f039e23e09a1061472165
+  Actual:   71f2738f540f689fa8c46f2081a47e02898146817c6f039e23e09a1061472165
+PASS: reports/lr3/mutations/m3/r0-t0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t0.stdout.log
+  Expected: a84a979d17a019c53cbf0ac572c3d5a36322ecadf2e4c859570ff5ad654e5a0f
+  Actual:   a84a979d17a019c53cbf0ac572c3d5a36322ecadf2e4c859570ff5ad654e5a0f
+PASS: reports/lr3/mutations/m3/r0-t0-collect.metadata.json
+  Expected: 4c73f8e3816905bae99341f065590d08c89ff0c931340ded67e625d76f3d0809
+  Actual:   4c73f8e3816905bae99341f065590d08c89ff0c931340ded67e625d76f3d0809
+PASS: reports/lr3/mutations/m3/r0-t0-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t0-collect.stdout.log
+  Expected: 3d079b7a824b61e8bf14802025b18ec8088bddc8670e3659c4e154b07ce2b4f3
+  Actual:   3d079b7a824b61e8bf14802025b18ec8088bddc8670e3659c4e154b07ce2b4f3
+PASS: reports/lr3/mutations/m3/r0-t1.metadata.json
+  Expected: de4b4f51097fbd67bc11e91e3c6345231ca3dcd795510d6a9a3fe661b2661a9b
+  Actual:   de4b4f51097fbd67bc11e91e3c6345231ca3dcd795510d6a9a3fe661b2661a9b
+PASS: reports/lr3/mutations/m3/r0-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t1.stdout.log
+  Expected: 184b0bbb07950b5bb2b1c77f26a22a40e35e62044bfdb2ffa38098d38185de37
+  Actual:   184b0bbb07950b5bb2b1c77f26a22a40e35e62044bfdb2ffa38098d38185de37
+PASS: reports/lr3/mutations/m3/r0-t1-collect.metadata.json
+  Expected: 1385ebfced9855c954d7165a22402395bad54c252241d3046ca4f6b2b347fb7a
+  Actual:   1385ebfced9855c954d7165a22402395bad54c252241d3046ca4f6b2b347fb7a
+PASS: reports/lr3/mutations/m3/r0-t1-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t1-collect.stdout.log
+  Expected: 2c846afd79dc293bbdfd58f28e7f39154f0c7684f692c0fe4671c992c950105f
+  Actual:   2c846afd79dc293bbdfd58f28e7f39154f0c7684f692c0fe4671c992c950105f
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-1.metadata.json
+  Expected: e6e38bf03a9d804282f4e2781e4e357a00e5e298ec7ac2fac143bfe74bf825fe
+  Actual:   e6e38bf03a9d804282f4e2781e4e357a00e5e298ec7ac2fac143bfe74bf825fe
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-1.stdout.log
+  Expected: 71ab0c3ac58c98450a813e93e729f2ddd8efd6c89631b16d1b6c5cfc47eebebb
+  Actual:   71ab0c3ac58c98450a813e93e729f2ddd8efd6c89631b16d1b6c5cfc47eebebb
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-2.metadata.json
+  Expected: cf3b573d9f718d589607e771afb98d9b650990ed43fce4c445acce35e8dce640
+  Actual:   cf3b573d9f718d589607e771afb98d9b650990ed43fce4c445acce35e8dce640
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-2.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-2.stdout.log
+  Expected: 941b07b4c0da805eae97efc0655cddbd0acaf9d33a219858a74b4e115569fd45
+  Actual:   941b07b4c0da805eae97efc0655cddbd0acaf9d33a219858a74b4e115569fd45
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-3.metadata.json
+  Expected: 41b46baad401123a762a6e0725d130ae7c6ee2079d222611c5a15b42a25cad34
+  Actual:   41b46baad401123a762a6e0725d130ae7c6ee2079d222611c5a15b42a25cad34
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-3.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-3.stdout.log
+  Expected: 941b07b4c0da805eae97efc0655cddbd0acaf9d33a219858a74b4e115569fd45
+  Actual:   941b07b4c0da805eae97efc0655cddbd0acaf9d33a219858a74b4e115569fd45
+PASS: reports/lr3/mutations/m3/r0-t1-retry-1.metadata.json
+  Expected: 439da871e0198ea9f6f6ff4555e33a2986a208cc405a392b1e6b3ce98a1c31b6
+  Actual:   439da871e0198ea9f6f6ff4555e33a2986a208cc405a392b1e6b3ce98a1c31b6
+PASS: reports/lr3/mutations/m3/r0-t1-retry-1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t1-retry-1.stdout.log
+  Expected: 9c5cc97e9b1fef55594a13919c09a55ee382218c1eb4a1f2afb1372e8ac912fc
+  Actual:   9c5cc97e9b1fef55594a13919c09a55ee382218c1eb4a1f2afb1372e8ac912fc
+Explicit path resolution: reports/lr3/mutations/m3/requirements-lr3-lock.txt
+PASS: reports/lr3/mutations/m3/requirements-lr3-lock.txt
+  Expected: c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d
+  Actual:   c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d
+PASS: reports/lr3/mutations/m3/ruff-fixed.metadata.json
+  Expected: 32320ff7d60c2e2a79a1e9b1a6221c9617302cb285412fd79f70028481e22177
+  Actual:   32320ff7d60c2e2a79a1e9b1a6221c9617302cb285412fd79f70028481e22177
+PASS: reports/lr3/mutations/m3/ruff-fixed.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/ruff-fixed.stdout.log
+  Expected: 82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+  Actual:   82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+PASS: reports/lr3/mutations/m3/Run-Evidence.ps1
+  Expected: 8842fe09523d50a5ff7deadb5528f0f3af2787b84b65b5a8e3dc0284b7709a97
+  Actual:   8842fe09523d50a5ff7deadb5528f0f3af2787b84b65b5a8e3dc0284b7709a97
+PASS: reports/lr3/mutations/m3/Run-Evidence-lock-only.ps1
+  Expected: afb91a28fcca9c9d693519ed38d414328bfd51185d8c3c1bd9a0df9f734e4425
+  Actual:   afb91a28fcca9c9d693519ed38d414328bfd51185d8c3c1bd9a0df9f734e4425
+PASS: reports/lr3/mutations/m3/Run-Evidence-original.ps1
+  Expected: 078189177d756884936d0a59fff842be902379a046118bbd86902f2e396a01bb
+  Actual:   078189177d756884936d0a59fff842be902379a046118bbd86902f2e396a01bb
+PASS: reports/lr3/mutations/m3/runner-adaptation.txt
+  Expected: 67eb2352d747fa560bbbe65adac4b1c9615510e9480658938c9a12709739d9bc
+  Actual:   67eb2352d747fa560bbbe65adac4b1c9615510e9480658938c9a12709739d9bc
+PASS: reports/lr3/mutations/m3/summary.md
+  Expected: 81debd73cb9c8c927410ebca936e171dfa97292c3f0b8182f56cab7a58df8496
+  Actual:   81debd73cb9c8c927410ebca936e171dfa97292c3f0b8182f56cab7a58df8496
+PASS: reports/lr3/mutations/m3/target-fail.metadata.json
+  Expected: 6cd63ca3b0560dc78aed44a50d4a59f31709e7e4701285840c9276536a25b53f
+  Actual:   6cd63ca3b0560dc78aed44a50d4a59f31709e7e4701285840c9276536a25b53f
+PASS: reports/lr3/mutations/m3/target-fail.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/target-fail.stdout.log
+  Expected: db8b22365e3c48fd697f70cba4d248f183ca6a5f4e434b32fe8c0c56d8c59f34
+  Actual:   db8b22365e3c48fd697f70cba4d248f183ca6a5f4e434b32fe8c0c56d8c59f34
+PASS: reports/lr3/mutations/m3/target-fixed-1.metadata.json
+  Expected: 17de8a5bfea4900033bcb31715c17a7a52c96c1a3014fe6eb5b52e87fe937593
+  Actual:   17de8a5bfea4900033bcb31715c17a7a52c96c1a3014fe6eb5b52e87fe937593
+PASS: reports/lr3/mutations/m3/target-fixed-1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/target-fixed-1.stdout.log
+  Expected: 81d2c38d0cb6b8ead3fc117fc2fbd1a5c0cc9d4d2acd2d25702f9fa48f4a57a6
+  Actual:   81d2c38d0cb6b8ead3fc117fc2fbd1a5c0cc9d4d2acd2d25702f9fa48f4a57a6
+PASS: reports/lr3/mutations/m3/target-fixed-2.metadata.json
+  Expected: 3d1df875662c6ce715fcfc326edfdeeb1d3c69320c4fb5eba6fd0ef2dd477e58
+  Actual:   3d1df875662c6ce715fcfc326edfdeeb1d3c69320c4fb5eba6fd0ef2dd477e58
+PASS: reports/lr3/mutations/m3/target-fixed-2.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/target-fixed-2.stdout.log
+  Expected: 9c0445a72ac8cd606681eca0c84199f2406c37a2ae0d567d66122d031016f693
+  Actual:   9c0445a72ac8cd606681eca0c84199f2406c37a2ae0d567d66122d031016f693
+PASS: reports/lr3/mutations/m3/target-fixed-3.metadata.json
+  Expected: 5e4b830970dbe8ac80bf2b8a87264c0e12f2b7a63158e89c8ba7e19de2f6cea2
+  Actual:   5e4b830970dbe8ac80bf2b8a87264c0e12f2b7a63158e89c8ba7e19de2f6cea2
+PASS: reports/lr3/mutations/m3/target-fixed-3.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/target-fixed-3.stdout.log
+  Expected: bd115be3f3a95186ae588d3f35a155b5270a64132a688eb43a901a830aa07858
+  Actual:   bd115be3f3a95186ae588d3f35a155b5270a64132a688eb43a901a830aa07858
+PASS: reports/lr3/mutations/m3/target-r0.metadata.json
+  Expected: 35986c45a67070e0ce297a787ed6db1bfc1515f6af47e1ba24361700db18f515
+  Actual:   35986c45a67070e0ce297a787ed6db1bfc1515f6af47e1ba24361700db18f515
+PASS: reports/lr3/mutations/m3/target-r0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/target-r0.stdout.log
+  Expected: 7eb0b2d94cf1b3d9588255d4b073b55bdea6fe77c342c84d071d004336019bd4
+  Actual:   7eb0b2d94cf1b3d9588255d4b073b55bdea6fe77c342c84d071d004336019bd4
+SUMMARY: {'PASS': 99, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/security/SHA256SUMS ===
+Base directory: reports/lr3/security
+PASS: reports/lr3/security/analysis.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/analysis.stdout.log
+  Expected: 29efad4ab603e7859d9f60c8001b6b7fc458601912ce7a4a8de6ca22567a41aa
+  Actual:   29efad4ab603e7859d9f60c8001b6b7fc458601912ce7a4a8de6ca22567a41aa
+PASS: reports/lr3/security/bandit-r0.json
+  Expected: 7eca09294246baaffe26b94136030b3c936b3918223eb91d1d3e961e5d2b1fcd
+  Actual:   7eca09294246baaffe26b94136030b3c936b3918223eb91d1d3e961e5d2b1fcd
+PASS: reports/lr3/security/bandit-r0.log
+  Expected: 1038e1a05b94f0962e4ef0e2604f392e2f7236b487d7b8d435694129e68b04bf
+  Actual:   1038e1a05b94f0962e4ef0e2604f392e2f7236b487d7b8d435694129e68b04bf
+PASS: reports/lr3/security/baseline-metadata.txt
+  Expected: 2df7a06ea3031c7ba867bc08761ca5fbaea1b522d2fac9e7a0c3afe39159527a
+  Actual:   2df7a06ea3031c7ba867bc08761ca5fbaea1b522d2fac9e7a0c3afe39159527a
+PASS: reports/lr3/security/baseline-sha256.txt
+  Expected: 825ebbad91706e38f98c02087ffc18b1743dc1ccb00e884a65d06b729db9741d
+  Actual:   825ebbad91706e38f98c02087ffc18b1743dc1ccb00e884a65d06b729db9741d
+PASS: reports/lr3/security/final/SHA256SUMS
+  Expected: 27a2798760db7ff3ad9bdb971e19d40b8666ec66d8010bb9fc411c5811993360
+  Actual:   27a2798760db7ff3ad9bdb971e19d40b8666ec66d8010bb9fc411c5811993360
+PASS: reports/lr3/security/final/audit_marko.py
+  Expected: b7e7ca068954ce05ae4882705e5bb69fba0af8d73618af140c7afba89f4f5dd6
+  Actual:   b7e7ca068954ce05ae4882705e5bb69fba0af8d73618af140c7afba89f4f5dd6
+PASS: reports/lr3/security/final/bandit-comparison.json
+  Expected: c5b33dfe7375c18cd2eefd35e2711cee08f11f09fa64cfc49ee884dfc8c65901
+  Actual:   c5b33dfe7375c18cd2eefd35e2711cee08f11f09fa64cfc49ee884dfc8c65901
+PASS: reports/lr3/security/final/bandit-m3-fixed.json
+  Expected: afb743015e748af50ef55adb3d4e82de22ff34cf35c2e899e9c3c7290ce4ac02
+  Actual:   afb743015e748af50ef55adb3d4e82de22ff34cf35c2e899e9c3c7290ce4ac02
+PASS: reports/lr3/security/final/bandit-m3-fixed.metadata.json
+  Expected: cbc2ec6096c31ff82f42d193303a713c699be109c00728f6b714d9c3f90ef0ce
+  Actual:   cbc2ec6096c31ff82f42d193303a713c699be109c00728f6b714d9c3f90ef0ce
+PASS: reports/lr3/security/final/bandit-m3-fixed.stderr.log
+  Expected: 59d2126e4c815ac8602630e6140825c2c925d62e1d8d643ce40623aae561c842
+  Actual:   59d2126e4c815ac8602630e6140825c2c925d62e1d8d643ce40623aae561c842
+PASS: reports/lr3/security/final/bandit-m3-fixed.stdout.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/bandit-m3.json
+  Expected: 7a48e85b775c0215162547a1a40a709ecd60ded9422aca006da7a9bc5ea76b2a
+  Actual:   7a48e85b775c0215162547a1a40a709ecd60ded9422aca006da7a9bc5ea76b2a
+PASS: reports/lr3/security/final/bandit-m3.metadata.json
+  Expected: 58f322ae521597116780d05abe7f8ad6514b44700265bac9b71d9a0ce0a6a58c
+  Actual:   58f322ae521597116780d05abe7f8ad6514b44700265bac9b71d9a0ce0a6a58c
+PASS: reports/lr3/security/final/bandit-m3.stderr.log
+  Expected: ba334eed86816483bb49c59b25abe7dabf3c5965cc6c714bf1244b636529c8c7
+  Actual:   ba334eed86816483bb49c59b25abe7dabf3c5965cc6c714bf1244b636529c8c7
+PASS: reports/lr3/security/final/bandit-m3.stdout.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/bandit-r0.json
+  Expected: 851e2ded72b779738cbaf9c0878826696518b633ca91f04bd8bc8ffeb326b509
+  Actual:   851e2ded72b779738cbaf9c0878826696518b633ca91f04bd8bc8ffeb326b509
+PASS: reports/lr3/security/final/bandit-r0.metadata.json
+  Expected: f856d4953911e48b329499aaef44a6ab524732c2893fee02f4fb319650146c20
+  Actual:   f856d4953911e48b329499aaef44a6ab524732c2893fee02f4fb319650146c20
+PASS: reports/lr3/security/final/bandit-r0.stderr.log
+  Expected: 51e47d23cae1290e6904e5b220ef4aa71595f42a1f6b416909a20d0af35d45cd
+  Actual:   51e47d23cae1290e6904e5b220ef4aa71595f42a1f6b416909a20d0af35d45cd
+PASS: reports/lr3/security/final/bandit-r0.stdout.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/bootstrap.json
+  Expected: 957ba9fb678701e6f770d36293284cd6043a265a99cd01b1348c2c3f15b8a593
+  Actual:   957ba9fb678701e6f770d36293284cd6043a265a99cd01b1348c2c3f15b8a593
+PASS: reports/lr3/security/final/control-m3-fixed.metadata.json
+  Expected: 71e8891ffe8bad99a9d49d93b96297d562d45adca500c753a66392d41d3420b3
+  Actual:   71e8891ffe8bad99a9d49d93b96297d562d45adca500c753a66392d41d3420b3
+PASS: reports/lr3/security/final/control-m3-fixed.stderr.log
+  Expected: b0c6bbcdfda491dba365bc047fcdcc80741a85310121c994fa83046245582d7e
+  Actual:   b0c6bbcdfda491dba365bc047fcdcc80741a85310121c994fa83046245582d7e
+PASS: reports/lr3/security/final/control-m3-fixed.stdout.log
+  Expected: fafa1f40448e2a6ef3add2bc92c4911810eccae992104c957f01dc4e09e11da0
+  Actual:   fafa1f40448e2a6ef3add2bc92c4911810eccae992104c957f01dc4e09e11da0
+PASS: reports/lr3/security/final/control-m3.metadata.json
+  Expected: 3b2258483d4360f589823c74491fad9ef2caf24bd42106ebbc67c635e5365aea
+  Actual:   3b2258483d4360f589823c74491fad9ef2caf24bd42106ebbc67c635e5365aea
+PASS: reports/lr3/security/final/control-m3.stderr.log
+  Expected: b0c6bbcdfda491dba365bc047fcdcc80741a85310121c994fa83046245582d7e
+  Actual:   b0c6bbcdfda491dba365bc047fcdcc80741a85310121c994fa83046245582d7e
+PASS: reports/lr3/security/final/control-m3.stdout.log
+  Expected: 373c3ab25b6c6051a46ee5d246c36105094c8e1069c212c9bda0667f2d737d92
+  Actual:   373c3ab25b6c6051a46ee5d246c36105094c8e1069c212c9bda0667f2d737d92
+PASS: reports/lr3/security/final/control-r0.metadata.json
+  Expected: 3340495ed3bdc29d46d426784739e2d257b08fe35d7a4e4e1830f98b22cff8df
+  Actual:   3340495ed3bdc29d46d426784739e2d257b08fe35d7a4e4e1830f98b22cff8df
+PASS: reports/lr3/security/final/control-r0.stderr.log
+  Expected: b0c6bbcdfda491dba365bc047fcdcc80741a85310121c994fa83046245582d7e
+  Actual:   b0c6bbcdfda491dba365bc047fcdcc80741a85310121c994fa83046245582d7e
+PASS: reports/lr3/security/final/control-r0.stdout.log
+  Expected: fafa1f40448e2a6ef3add2bc92c4911810eccae992104c957f01dc4e09e11da0
+  Actual:   fafa1f40448e2a6ef3add2bc92c4911810eccae992104c957f01dc4e09e11da0
+PASS: reports/lr3/security/final/environment.json
+  Expected: bfdb87c44593ebd4c3d4e92ccf72eb1f36311ac9646e8cbde7fd84ed8d755bba
+  Actual:   bfdb87c44593ebd4c3d4e92ccf72eb1f36311ac9646e8cbde7fd84ed8d755bba
+PASS: reports/lr3/security/final/environment.log
+  Expected: 3656727faeb17e787706c6a262c74db4516942fa26be84c2167526de96cb478d
+  Actual:   3656727faeb17e787706c6a262c74db4516942fa26be84c2167526de96cb478d
+PASS: reports/lr3/security/final/final-summary.md
+  Expected: 7fdc330c03df30733a40773e93e8e9aeb47f068a416bd6765e98ad1cd1594754
+  Actual:   7fdc330c03df30733a40773e93e8e9aeb47f068a416bd6765e98ad1cd1594754
+PASS: reports/lr3/security/final/findings-registry.csv
+  Expected: 7f41bce3f33cf50196b08df14ade66fea23816ea0377147ac8ba990fd6b4b49e
+  Actual:   7f41bce3f33cf50196b08df14ade66fea23816ea0377147ac8ba990fd6b4b49e
+PASS: reports/lr3/security/final/findings-registry.json
+  Expected: dd19e2425e7d1b7c7045248a8770d684e281c7c10b119d42c105da0f06d34429
+  Actual:   dd19e2425e7d1b7c7045248a8770d684e281c7c10b119d42c105da0f06d34429
+PASS: reports/lr3/security/final/historical-security-SHA256SUMS
+  Expected: 14754e542638e97186b0b4b8c2693370d65887a7315a6af18e5d85d9319a4195
+  Actual:   14754e542638e97186b0b4b8c2693370d65887a7315a6af18e5d85d9319a4195
+PASS: reports/lr3/security/final/historical-security-inputs.json
+  Expected: 37ab04b30cf206715444083f743a6fad197cbc4f914968b945ea15948e9b6f87
+  Actual:   37ab04b30cf206715444083f743a6fad197cbc4f914968b945ea15948e9b6f87
+PASS: reports/lr3/security/final/m3-fixed.patch
+  Expected: ef2b996798733450636bfe674e1067cacd1b44a93740be20a577d37c36c3cd63
+  Actual:   ef2b996798733450636bfe674e1067cacd1b44a93740be20a577d37c36c3cd63
+PASS: reports/lr3/security/final/m3-independent-review.md
+  Expected: 450f5173e02e0d6050c409af7e40f8fb1a161d147de50842e18345ad536d1629
+  Actual:   450f5173e02e0d6050c409af7e40f8fb1a161d147de50842e18345ad536d1629
+PASS: reports/lr3/security/final/m3.patch
+  Expected: cc0e07ef26dbc26bfcb7ba266860421ec0c869e1acbd3a43823a160ebfac90ad
+  Actual:   cc0e07ef26dbc26bfcb7ba266860421ec0c869e1acbd3a43823a160ebfac90ad
+PASS: reports/lr3/security/final/marko-SHA256SUMS
+  Expected: da61aad75baa048bb46e75cfd524dc7c40694b10f55739878381f7c9d53e1ea6
+  Actual:   da61aad75baa048bb46e75cfd524dc7c40694b10f55739878381f7c9d53e1ea6
+PASS: reports/lr3/security/final/marko-control.py
+  Expected: 6c9f095e44a0496a24e5d6c94ad5ea0a1f4eda0ade420155048e58be951adc18
+  Actual:   6c9f095e44a0496a24e5d6c94ad5ea0a1f4eda0ade420155048e58be951adc18
+PASS: reports/lr3/security/final/marko-evidence-audit.json
+  Expected: 79fb2f3e8534f3d05dae7e7bb9c73d38ccc609bd52242be84d056da44c05dc34
+  Actual:   79fb2f3e8534f3d05dae7e7bb9c73d38ccc609bd52242be84d056da44c05dc34
+PASS: reports/lr3/security/final/marko-t0-nodes.json
+  Expected: 1cbcb59c36986c4189ba213f169b9135f2ca50aaa1555b20dcd929e0f654e828
+  Actual:   1cbcb59c36986c4189ba213f169b9135f2ca50aaa1555b20dcd929e0f654e828
+PASS: reports/lr3/security/final/marko-t1-nodes.json
+  Expected: 73f6baf4c655c5b57cf3058221fe125ceee3d7a7cd4777382a580641f6e9c52a
+  Actual:   73f6baf4c655c5b57cf3058221fe125ceee3d7a7cd4777382a580641f6e9c52a
+PASS: reports/lr3/security/final/personal-confirmation.md
+  Expected: ad0356ff525a67abce8a7334f1cb939f52b71b05f01d03fc34574344b22233d7
+  Actual:   ad0356ff525a67abce8a7334f1cb939f52b71b05f01d03fc34574344b22233d7
+PASS: reports/lr3/security/final/r0-t0-collect.metadata.json
+  Expected: 92b88d543ff802adf1163b6091fac02b8ff846f0c100c428b54f7e2e94134549
+  Actual:   92b88d543ff802adf1163b6091fac02b8ff846f0c100c428b54f7e2e94134549
+PASS: reports/lr3/security/final/r0-t0-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/r0-t0-collect.stdout.log
+  Expected: 95e0f828e916ef8dcb331d349fe54e001a97a435964ba37c4989c0265ec99fac
+  Actual:   95e0f828e916ef8dcb331d349fe54e001a97a435964ba37c4989c0265ec99fac
+PASS: reports/lr3/security/final/r0-t0-nodes.json
+  Expected: aff504a60297735549e00dfe7fbbd3df68b25c53f92b9bac5e228d1d26f99215
+  Actual:   aff504a60297735549e00dfe7fbbd3df68b25c53f92b9bac5e228d1d26f99215
+PASS: reports/lr3/security/final/r0-t0.metadata.json
+  Expected: cc42bff0617df0d3ea79f725aaa818dbcc1e190828d789476cd4edbfbbc12be9
+  Actual:   cc42bff0617df0d3ea79f725aaa818dbcc1e190828d789476cd4edbfbbc12be9
+PASS: reports/lr3/security/final/r0-t0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/r0-t0.stdout.log
+  Expected: 9e4657049bb417fbb3d8c0d2890d7fe5b1a85305dffe3eb9f1b797dd163118e0
+  Actual:   9e4657049bb417fbb3d8c0d2890d7fe5b1a85305dffe3eb9f1b797dd163118e0
+PASS: reports/lr3/security/final/r0-t1-collect.metadata.json
+  Expected: 77d9bfd80768978d38849050f4c4fb4b28d85381290a457fb1b5a156e1a946f8
+  Actual:   77d9bfd80768978d38849050f4c4fb4b28d85381290a457fb1b5a156e1a946f8
+PASS: reports/lr3/security/final/r0-t1-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/r0-t1-collect.stdout.log
+  Expected: bc85787b45904731f21f372cb4d152f198b18cc981639d47a2527efe19424113
+  Actual:   bc85787b45904731f21f372cb4d152f198b18cc981639d47a2527efe19424113
+PASS: reports/lr3/security/final/r0-t1-nodes.json
+  Expected: 71a1471106645de19dcae0c59710e64556eb95502dd7879432fcdd9feff1b2bc
+  Actual:   71a1471106645de19dcae0c59710e64556eb95502dd7879432fcdd9feff1b2bc
+PASS: reports/lr3/security/final/r0-t1.metadata.json
+  Expected: 8ef88b6c9ba7c5a1ce9ef055ee5d836fe7bce4878642e461b707d54e1e334daa
+  Actual:   8ef88b6c9ba7c5a1ce9ef055ee5d836fe7bce4878642e461b707d54e1e334daa
+PASS: reports/lr3/security/final/r0-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/r0-t1.stdout.log
+  Expected: 9da86b3660589721581951eb72a212bc82cfbbd92b67311d67b0b65759f9cec0
+  Actual:   9da86b3660589721581951eb72a212bc82cfbbd92b67311d67b0b65759f9cec0
+PASS: reports/lr3/security/final/results-summary.json
+  Expected: 7ed46e774aa7681b7fe193ebc66cfdcabcda99ac3b5fb772499d30d03f0e8486
+  Actual:   7ed46e774aa7681b7fe193ebc66cfdcabcda99ac3b5fb772499d30d03f0e8486
+PASS: reports/lr3/security/final/ruff-frozen-t1.metadata.json
+  Expected: 72146f16d4f18ea30454463d5b391d1af620d1eaf978da81e786c24556ecf37c
+  Actual:   72146f16d4f18ea30454463d5b391d1af620d1eaf978da81e786c24556ecf37c
+PASS: reports/lr3/security/final/ruff-frozen-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/ruff-frozen-t1.stdout.log
+  Expected: 82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+  Actual:   82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+PASS: reports/lr3/security/final/ruff-m3-fixed-t1.metadata.json
+  Expected: acea74714362d7157b9db0ee89ba58cd0f431a4686a9cf125c80f61cb5e775f5
+  Actual:   acea74714362d7157b9db0ee89ba58cd0f431a4686a9cf125c80f61cb5e775f5
+PASS: reports/lr3/security/final/ruff-m3-fixed-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/ruff-m3-fixed-t1.stdout.log
+  Expected: 82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+  Actual:   82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+PASS: reports/lr3/security/final/scan-summary.csv
+  Expected: daa4287031c6b6d3eff2c8be435252e72256c40abddda840e3b1441785d046fa
+  Actual:   daa4287031c6b6d3eff2c8be435252e72256c40abddda840e3b1441785d046fa
+PASS: reports/lr3/security/final/security_runner.py
+  Expected: 095ab70622ef119d6411b8cd3e75abc72412c52b136586865fe4b6af8c98af52
+  Actual:   095ab70622ef119d6411b8cd3e75abc72412c52b136586865fe4b6af8c98af52
+PASS: reports/lr3/security/final/source-verification.json
+  Expected: 135475e35b29cdde46c8f526c20af97ec76cd9cae1f04cedd0f340036cac68cf
+  Actual:   135475e35b29cdde46c8f526c20af97ec76cd9cae1f04cedd0f340036cac68cf
+PASS: reports/lr3/security/final/summarize_final.py
+  Expected: 5b334717495640cff6ced92bbecf444bc217087616ff4066ca453e7700efa13a
+  Actual:   5b334717495640cff6ced92bbecf444bc217087616ff4066ca453e7700efa13a
+PASS: reports/lr3/security/findings-registry.csv
+  Expected: 721098d02f5ae17af51704b25786bddcb01bad14dae991c95b58137a620f75cc
+  Actual:   721098d02f5ae17af51704b25786bddcb01bad14dae991c95b58137a620f75cc
+PASS: reports/lr3/security/findings-registry.json
+  Expected: 831e93cf0ae2dabd1951da93f04bd1829b63014fa19698b4d395ebd0c5793662
+  Actual:   831e93cf0ae2dabd1951da93f04bd1829b63014fa19698b4d395ebd0c5793662
+PASS: reports/lr3/security/r0-review-metadata.json
+  Expected: d60b93435d364bb12b328530cebd45638af05487b7053a81cb84eec40c3a6b27
+  Actual:   d60b93435d364bb12b328530cebd45638af05487b7053a81cb84eec40c3a6b27
+PASS: reports/lr3/security/r0-review.md
+  Expected: e9b4f8b917ecd39eff4997d559705c6df78e80f58ddba5659f6e83dc9e42d6b7
+  Actual:   e9b4f8b917ecd39eff4997d559705c6df78e80f58ddba5659f6e83dc9e42d6b7
+PASS: reports/lr3/security/review_r0.py
+  Expected: fc6e8ca6b9a0b2fe600e9794d20a9307383d83db5646102b82728c26352baffd
+  Actual:   fc6e8ca6b9a0b2fe600e9794d20a9307383d83db5646102b82728c26352baffd
+SUMMARY: {'PASS': 77, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/security/baseline-sha256.txt ===
+Base directory: reports/lr3
+PASS: reports/lr3/baseline-metadata.txt
+  Expected: 2df7a06ea3031c7ba867bc08761ca5fbaea1b522d2fac9e7a0c3afe39159527a
+  Actual:   2df7a06ea3031c7ba867bc08761ca5fbaea1b522d2fac9e7a0c3afe39159527a
+PASS: reports/lr3/pytest-t0-collect.log
+  Expected: 578270c298c1417c441ee75a7e129eb1743d24bd230bd1ad7cfe029644d545ca
+  Actual:   578270c298c1417c441ee75a7e129eb1743d24bd230bd1ad7cfe029644d545ca
+PASS: reports/lr3/pytest-t0.log
+  Expected: 19a7b1367c310de37cca34caba641950eab214e8a29c4b2b60bfac76cbc8eb5e
+  Actual:   19a7b1367c310de37cca34caba641950eab214e8a29c4b2b60bfac76cbc8eb5e
+PASS: reports/lr3/pytest-t0-attempt-01-invalid.log
+  Expected: cd1d966b090c31ac22ac26e9e8475194defc01214ea81714e30e90e68120e3b8
+  Actual:   cd1d966b090c31ac22ac26e9e8475194defc01214ea81714e30e90e68120e3b8
+PASS: reports/lr3/pytest-t0-diagnostic-summary.txt
+  Expected: 225dbecd0895937ea676b88f8f78fe6adc6ca2b5a2350b8399eaaade51cc7ce4
+  Actual:   225dbecd0895937ea676b88f8f78fe6adc6ca2b5a2350b8399eaaade51cc7ce4
+PASS: reports/lr3/coverage-t0.log
+  Expected: 4ae72547e59fd72b18a74963a6fcb7160aaee5c5034e9c0d4dafe19fa1ee9f22
+  Actual:   4ae72547e59fd72b18a74963a6fcb7160aaee5c5034e9c0d4dafe19fa1ee9f22
+PASS: reports/lr3/coverage-t0.json
+  Expected: 90767f1ffd8bedda9c47a129507353531350438e2694a2c0fd755bc4d3144d77
+  Actual:   90767f1ffd8bedda9c47a129507353531350438e2694a2c0fd755bc4d3144d77
+PASS: reports/lr3/bandit-r0.log
+  Expected: 1038e1a05b94f0962e4ef0e2604f392e2f7236b487d7b8d435694129e68b04bf
+  Actual:   1038e1a05b94f0962e4ef0e2604f392e2f7236b487d7b8d435694129e68b04bf
+PASS: reports/lr3/bandit-r0.json
+  Expected: 7eca09294246baaffe26b94136030b3c936b3918223eb91d1d3e961e5d2b1fcd
+  Actual:   7eca09294246baaffe26b94136030b3c936b3918223eb91d1d3e961e5d2b1fcd
+SUMMARY: {'PASS': 9, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/security/final/SHA256SUMS ===
+Base directory: reports/lr3/security/final
+PASS: reports/lr3/security/final/audit_marko.py
+  Expected: b7e7ca068954ce05ae4882705e5bb69fba0af8d73618af140c7afba89f4f5dd6
+  Actual:   b7e7ca068954ce05ae4882705e5bb69fba0af8d73618af140c7afba89f4f5dd6
+PASS: reports/lr3/security/final/bandit-comparison.json
+  Expected: c5b33dfe7375c18cd2eefd35e2711cee08f11f09fa64cfc49ee884dfc8c65901
+  Actual:   c5b33dfe7375c18cd2eefd35e2711cee08f11f09fa64cfc49ee884dfc8c65901
+PASS: reports/lr3/security/final/bandit-m3-fixed.json
+  Expected: afb743015e748af50ef55adb3d4e82de22ff34cf35c2e899e9c3c7290ce4ac02
+  Actual:   afb743015e748af50ef55adb3d4e82de22ff34cf35c2e899e9c3c7290ce4ac02
+PASS: reports/lr3/security/final/bandit-m3-fixed.metadata.json
+  Expected: cbc2ec6096c31ff82f42d193303a713c699be109c00728f6b714d9c3f90ef0ce
+  Actual:   cbc2ec6096c31ff82f42d193303a713c699be109c00728f6b714d9c3f90ef0ce
+PASS: reports/lr3/security/final/bandit-m3-fixed.stderr.log
+  Expected: 59d2126e4c815ac8602630e6140825c2c925d62e1d8d643ce40623aae561c842
+  Actual:   59d2126e4c815ac8602630e6140825c2c925d62e1d8d643ce40623aae561c842
+PASS: reports/lr3/security/final/bandit-m3-fixed.stdout.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/bandit-m3.json
+  Expected: 7a48e85b775c0215162547a1a40a709ecd60ded9422aca006da7a9bc5ea76b2a
+  Actual:   7a48e85b775c0215162547a1a40a709ecd60ded9422aca006da7a9bc5ea76b2a
+PASS: reports/lr3/security/final/bandit-m3.metadata.json
+  Expected: 58f322ae521597116780d05abe7f8ad6514b44700265bac9b71d9a0ce0a6a58c
+  Actual:   58f322ae521597116780d05abe7f8ad6514b44700265bac9b71d9a0ce0a6a58c
+PASS: reports/lr3/security/final/bandit-m3.stderr.log
+  Expected: ba334eed86816483bb49c59b25abe7dabf3c5965cc6c714bf1244b636529c8c7
+  Actual:   ba334eed86816483bb49c59b25abe7dabf3c5965cc6c714bf1244b636529c8c7
+PASS: reports/lr3/security/final/bandit-m3.stdout.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/bandit-r0.json
+  Expected: 851e2ded72b779738cbaf9c0878826696518b633ca91f04bd8bc8ffeb326b509
+  Actual:   851e2ded72b779738cbaf9c0878826696518b633ca91f04bd8bc8ffeb326b509
+PASS: reports/lr3/security/final/bandit-r0.metadata.json
+  Expected: f856d4953911e48b329499aaef44a6ab524732c2893fee02f4fb319650146c20
+  Actual:   f856d4953911e48b329499aaef44a6ab524732c2893fee02f4fb319650146c20
+PASS: reports/lr3/security/final/bandit-r0.stderr.log
+  Expected: 51e47d23cae1290e6904e5b220ef4aa71595f42a1f6b416909a20d0af35d45cd
+  Actual:   51e47d23cae1290e6904e5b220ef4aa71595f42a1f6b416909a20d0af35d45cd
+PASS: reports/lr3/security/final/bandit-r0.stdout.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/bootstrap.json
+  Expected: 957ba9fb678701e6f770d36293284cd6043a265a99cd01b1348c2c3f15b8a593
+  Actual:   957ba9fb678701e6f770d36293284cd6043a265a99cd01b1348c2c3f15b8a593
+PASS: reports/lr3/security/final/control-m3-fixed.metadata.json
+  Expected: 71e8891ffe8bad99a9d49d93b96297d562d45adca500c753a66392d41d3420b3
+  Actual:   71e8891ffe8bad99a9d49d93b96297d562d45adca500c753a66392d41d3420b3
+PASS: reports/lr3/security/final/control-m3-fixed.stderr.log
+  Expected: b0c6bbcdfda491dba365bc047fcdcc80741a85310121c994fa83046245582d7e
+  Actual:   b0c6bbcdfda491dba365bc047fcdcc80741a85310121c994fa83046245582d7e
+PASS: reports/lr3/security/final/control-m3-fixed.stdout.log
+  Expected: fafa1f40448e2a6ef3add2bc92c4911810eccae992104c957f01dc4e09e11da0
+  Actual:   fafa1f40448e2a6ef3add2bc92c4911810eccae992104c957f01dc4e09e11da0
+PASS: reports/lr3/security/final/control-m3.metadata.json
+  Expected: 3b2258483d4360f589823c74491fad9ef2caf24bd42106ebbc67c635e5365aea
+  Actual:   3b2258483d4360f589823c74491fad9ef2caf24bd42106ebbc67c635e5365aea
+PASS: reports/lr3/security/final/control-m3.stderr.log
+  Expected: b0c6bbcdfda491dba365bc047fcdcc80741a85310121c994fa83046245582d7e
+  Actual:   b0c6bbcdfda491dba365bc047fcdcc80741a85310121c994fa83046245582d7e
+PASS: reports/lr3/security/final/control-m3.stdout.log
+  Expected: 373c3ab25b6c6051a46ee5d246c36105094c8e1069c212c9bda0667f2d737d92
+  Actual:   373c3ab25b6c6051a46ee5d246c36105094c8e1069c212c9bda0667f2d737d92
+PASS: reports/lr3/security/final/control-r0.metadata.json
+  Expected: 3340495ed3bdc29d46d426784739e2d257b08fe35d7a4e4e1830f98b22cff8df
+  Actual:   3340495ed3bdc29d46d426784739e2d257b08fe35d7a4e4e1830f98b22cff8df
+PASS: reports/lr3/security/final/control-r0.stderr.log
+  Expected: b0c6bbcdfda491dba365bc047fcdcc80741a85310121c994fa83046245582d7e
+  Actual:   b0c6bbcdfda491dba365bc047fcdcc80741a85310121c994fa83046245582d7e
+PASS: reports/lr3/security/final/control-r0.stdout.log
+  Expected: fafa1f40448e2a6ef3add2bc92c4911810eccae992104c957f01dc4e09e11da0
+  Actual:   fafa1f40448e2a6ef3add2bc92c4911810eccae992104c957f01dc4e09e11da0
+PASS: reports/lr3/security/final/environment.json
+  Expected: bfdb87c44593ebd4c3d4e92ccf72eb1f36311ac9646e8cbde7fd84ed8d755bba
+  Actual:   bfdb87c44593ebd4c3d4e92ccf72eb1f36311ac9646e8cbde7fd84ed8d755bba
+PASS: reports/lr3/security/final/environment.log
+  Expected: 3656727faeb17e787706c6a262c74db4516942fa26be84c2167526de96cb478d
+  Actual:   3656727faeb17e787706c6a262c74db4516942fa26be84c2167526de96cb478d
+PASS: reports/lr3/security/final/final-summary.md
+  Expected: 7fdc330c03df30733a40773e93e8e9aeb47f068a416bd6765e98ad1cd1594754
+  Actual:   7fdc330c03df30733a40773e93e8e9aeb47f068a416bd6765e98ad1cd1594754
+PASS: reports/lr3/security/final/findings-registry.csv
+  Expected: 7f41bce3f33cf50196b08df14ade66fea23816ea0377147ac8ba990fd6b4b49e
+  Actual:   7f41bce3f33cf50196b08df14ade66fea23816ea0377147ac8ba990fd6b4b49e
+PASS: reports/lr3/security/final/findings-registry.json
+  Expected: dd19e2425e7d1b7c7045248a8770d684e281c7c10b119d42c105da0f06d34429
+  Actual:   dd19e2425e7d1b7c7045248a8770d684e281c7c10b119d42c105da0f06d34429
+PASS: reports/lr3/security/final/historical-security-SHA256SUMS
+  Expected: 14754e542638e97186b0b4b8c2693370d65887a7315a6af18e5d85d9319a4195
+  Actual:   14754e542638e97186b0b4b8c2693370d65887a7315a6af18e5d85d9319a4195
+PASS: reports/lr3/security/final/historical-security-inputs.json
+  Expected: 37ab04b30cf206715444083f743a6fad197cbc4f914968b945ea15948e9b6f87
+  Actual:   37ab04b30cf206715444083f743a6fad197cbc4f914968b945ea15948e9b6f87
+PASS: reports/lr3/security/final/m3-fixed.patch
+  Expected: ef2b996798733450636bfe674e1067cacd1b44a93740be20a577d37c36c3cd63
+  Actual:   ef2b996798733450636bfe674e1067cacd1b44a93740be20a577d37c36c3cd63
+PASS: reports/lr3/security/final/m3-independent-review.md
+  Expected: 450f5173e02e0d6050c409af7e40f8fb1a161d147de50842e18345ad536d1629
+  Actual:   450f5173e02e0d6050c409af7e40f8fb1a161d147de50842e18345ad536d1629
+PASS: reports/lr3/security/final/m3.patch
+  Expected: cc0e07ef26dbc26bfcb7ba266860421ec0c869e1acbd3a43823a160ebfac90ad
+  Actual:   cc0e07ef26dbc26bfcb7ba266860421ec0c869e1acbd3a43823a160ebfac90ad
+PASS: reports/lr3/security/final/marko-SHA256SUMS
+  Expected: da61aad75baa048bb46e75cfd524dc7c40694b10f55739878381f7c9d53e1ea6
+  Actual:   da61aad75baa048bb46e75cfd524dc7c40694b10f55739878381f7c9d53e1ea6
+PASS: reports/lr3/security/final/marko-control.py
+  Expected: 6c9f095e44a0496a24e5d6c94ad5ea0a1f4eda0ade420155048e58be951adc18
+  Actual:   6c9f095e44a0496a24e5d6c94ad5ea0a1f4eda0ade420155048e58be951adc18
+PASS: reports/lr3/security/final/marko-evidence-audit.json
+  Expected: 79fb2f3e8534f3d05dae7e7bb9c73d38ccc609bd52242be84d056da44c05dc34
+  Actual:   79fb2f3e8534f3d05dae7e7bb9c73d38ccc609bd52242be84d056da44c05dc34
+PASS: reports/lr3/security/final/marko-t0-nodes.json
+  Expected: 1cbcb59c36986c4189ba213f169b9135f2ca50aaa1555b20dcd929e0f654e828
+  Actual:   1cbcb59c36986c4189ba213f169b9135f2ca50aaa1555b20dcd929e0f654e828
+PASS: reports/lr3/security/final/marko-t1-nodes.json
+  Expected: 73f6baf4c655c5b57cf3058221fe125ceee3d7a7cd4777382a580641f6e9c52a
+  Actual:   73f6baf4c655c5b57cf3058221fe125ceee3d7a7cd4777382a580641f6e9c52a
+PASS: reports/lr3/security/final/personal-confirmation.md
+  Expected: ad0356ff525a67abce8a7334f1cb939f52b71b05f01d03fc34574344b22233d7
+  Actual:   ad0356ff525a67abce8a7334f1cb939f52b71b05f01d03fc34574344b22233d7
+PASS: reports/lr3/security/final/r0-t0-collect.metadata.json
+  Expected: 92b88d543ff802adf1163b6091fac02b8ff846f0c100c428b54f7e2e94134549
+  Actual:   92b88d543ff802adf1163b6091fac02b8ff846f0c100c428b54f7e2e94134549
+PASS: reports/lr3/security/final/r0-t0-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/r0-t0-collect.stdout.log
+  Expected: 95e0f828e916ef8dcb331d349fe54e001a97a435964ba37c4989c0265ec99fac
+  Actual:   95e0f828e916ef8dcb331d349fe54e001a97a435964ba37c4989c0265ec99fac
+PASS: reports/lr3/security/final/r0-t0-nodes.json
+  Expected: aff504a60297735549e00dfe7fbbd3df68b25c53f92b9bac5e228d1d26f99215
+  Actual:   aff504a60297735549e00dfe7fbbd3df68b25c53f92b9bac5e228d1d26f99215
+PASS: reports/lr3/security/final/r0-t0.metadata.json
+  Expected: cc42bff0617df0d3ea79f725aaa818dbcc1e190828d789476cd4edbfbbc12be9
+  Actual:   cc42bff0617df0d3ea79f725aaa818dbcc1e190828d789476cd4edbfbbc12be9
+PASS: reports/lr3/security/final/r0-t0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/r0-t0.stdout.log
+  Expected: 9e4657049bb417fbb3d8c0d2890d7fe5b1a85305dffe3eb9f1b797dd163118e0
+  Actual:   9e4657049bb417fbb3d8c0d2890d7fe5b1a85305dffe3eb9f1b797dd163118e0
+PASS: reports/lr3/security/final/r0-t1-collect.metadata.json
+  Expected: 77d9bfd80768978d38849050f4c4fb4b28d85381290a457fb1b5a156e1a946f8
+  Actual:   77d9bfd80768978d38849050f4c4fb4b28d85381290a457fb1b5a156e1a946f8
+PASS: reports/lr3/security/final/r0-t1-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/r0-t1-collect.stdout.log
+  Expected: bc85787b45904731f21f372cb4d152f198b18cc981639d47a2527efe19424113
+  Actual:   bc85787b45904731f21f372cb4d152f198b18cc981639d47a2527efe19424113
+PASS: reports/lr3/security/final/r0-t1-nodes.json
+  Expected: 71a1471106645de19dcae0c59710e64556eb95502dd7879432fcdd9feff1b2bc
+  Actual:   71a1471106645de19dcae0c59710e64556eb95502dd7879432fcdd9feff1b2bc
+PASS: reports/lr3/security/final/r0-t1.metadata.json
+  Expected: 8ef88b6c9ba7c5a1ce9ef055ee5d836fe7bce4878642e461b707d54e1e334daa
+  Actual:   8ef88b6c9ba7c5a1ce9ef055ee5d836fe7bce4878642e461b707d54e1e334daa
+PASS: reports/lr3/security/final/r0-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/r0-t1.stdout.log
+  Expected: 9da86b3660589721581951eb72a212bc82cfbbd92b67311d67b0b65759f9cec0
+  Actual:   9da86b3660589721581951eb72a212bc82cfbbd92b67311d67b0b65759f9cec0
+PASS: reports/lr3/security/final/results-summary.json
+  Expected: 7ed46e774aa7681b7fe193ebc66cfdcabcda99ac3b5fb772499d30d03f0e8486
+  Actual:   7ed46e774aa7681b7fe193ebc66cfdcabcda99ac3b5fb772499d30d03f0e8486
+PASS: reports/lr3/security/final/ruff-frozen-t1.metadata.json
+  Expected: 72146f16d4f18ea30454463d5b391d1af620d1eaf978da81e786c24556ecf37c
+  Actual:   72146f16d4f18ea30454463d5b391d1af620d1eaf978da81e786c24556ecf37c
+PASS: reports/lr3/security/final/ruff-frozen-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/ruff-frozen-t1.stdout.log
+  Expected: 82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+  Actual:   82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+PASS: reports/lr3/security/final/ruff-m3-fixed-t1.metadata.json
+  Expected: acea74714362d7157b9db0ee89ba58cd0f431a4686a9cf125c80f61cb5e775f5
+  Actual:   acea74714362d7157b9db0ee89ba58cd0f431a4686a9cf125c80f61cb5e775f5
+PASS: reports/lr3/security/final/ruff-m3-fixed-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/final/ruff-m3-fixed-t1.stdout.log
+  Expected: 82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+  Actual:   82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+PASS: reports/lr3/security/final/scan-summary.csv
+  Expected: daa4287031c6b6d3eff2c8be435252e72256c40abddda840e3b1441785d046fa
+  Actual:   daa4287031c6b6d3eff2c8be435252e72256c40abddda840e3b1441785d046fa
+PASS: reports/lr3/security/final/security_runner.py
+  Expected: 095ab70622ef119d6411b8cd3e75abc72412c52b136586865fe4b6af8c98af52
+  Actual:   095ab70622ef119d6411b8cd3e75abc72412c52b136586865fe4b6af8c98af52
+PASS: reports/lr3/security/final/source-verification.json
+  Expected: 135475e35b29cdde46c8f526c20af97ec76cd9cae1f04cedd0f340036cac68cf
+  Actual:   135475e35b29cdde46c8f526c20af97ec76cd9cae1f04cedd0f340036cac68cf
+PASS: reports/lr3/security/final/summarize_final.py
+  Expected: 5b334717495640cff6ced92bbecf444bc217087616ff4066ca453e7700efa13a
+  Actual:   5b334717495640cff6ced92bbecf444bc217087616ff4066ca453e7700efa13a
+SUMMARY: {'PASS': 65, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/security/final/historical-security-SHA256SUMS ===
+Base directory: reports/lr3/security
+PASS: reports/lr3/security/analysis.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/security/analysis.stdout.log
+  Expected: 29efad4ab603e7859d9f60c8001b6b7fc458601912ce7a4a8de6ca22567a41aa
+  Actual:   29efad4ab603e7859d9f60c8001b6b7fc458601912ce7a4a8de6ca22567a41aa
+PASS: reports/lr3/security/bandit-r0.json
+  Expected: 7eca09294246baaffe26b94136030b3c936b3918223eb91d1d3e961e5d2b1fcd
+  Actual:   7eca09294246baaffe26b94136030b3c936b3918223eb91d1d3e961e5d2b1fcd
+PASS: reports/lr3/security/bandit-r0.log
+  Expected: 1038e1a05b94f0962e4ef0e2604f392e2f7236b487d7b8d435694129e68b04bf
+  Actual:   1038e1a05b94f0962e4ef0e2604f392e2f7236b487d7b8d435694129e68b04bf
+PASS: reports/lr3/security/baseline-metadata.txt
+  Expected: 2df7a06ea3031c7ba867bc08761ca5fbaea1b522d2fac9e7a0c3afe39159527a
+  Actual:   2df7a06ea3031c7ba867bc08761ca5fbaea1b522d2fac9e7a0c3afe39159527a
+PASS: reports/lr3/security/baseline-sha256.txt
+  Expected: 825ebbad91706e38f98c02087ffc18b1743dc1ccb00e884a65d06b729db9741d
+  Actual:   825ebbad91706e38f98c02087ffc18b1743dc1ccb00e884a65d06b729db9741d
+MISMATCH: reports/lr3/security/findings-registry.csv
+  Expected: 355dff8f29296c59b0f8a72f9c84c77d528328c2d71f2c09fa500cff95a91fa9
+  Actual:   721098d02f5ae17af51704b25786bddcb01bad14dae991c95b58137a620f75cc
+MISMATCH: reports/lr3/security/findings-registry.json
+  Expected: 164cc0ad5a092ae8189ad566820dc376ec789bdd993cd729b798da0a12cbe2b1
+  Actual:   831e93cf0ae2dabd1951da93f04bd1829b63014fa19698b4d395ebd0c5793662
+PASS: reports/lr3/security/r0-review-metadata.json
+  Expected: d60b93435d364bb12b328530cebd45638af05487b7053a81cb84eec40c3a6b27
+  Actual:   d60b93435d364bb12b328530cebd45638af05487b7053a81cb84eec40c3a6b27
+MISMATCH: reports/lr3/security/r0-review.md
+  Expected: 3cfed7b6b0722a76aaffbfd8469aad7e8c5856cf26f3fbf145d231868d0d9064
+  Actual:   e9b4f8b917ecd39eff4997d559705c6df78e80f58ddba5659f6e83dc9e42d6b7
+PASS: reports/lr3/security/review_r0.py
+  Expected: fc6e8ca6b9a0b2fe600e9794d20a9307383d83db5646102b82728c26352baffd
+  Actual:   fc6e8ca6b9a0b2fe600e9794d20a9307383d83db5646102b82728c26352baffd
+SUMMARY: {'PASS': 8, 'MISMATCH': 3, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/security/final/marko-SHA256SUMS ===
+Base directory: reports/lr3/mutations/m3
+PASS: reports/lr3/mutations/m3/collection-comparison.txt
+  Expected: 1e945c02ea8611b02b95de6ad5e75d5b58c4028b51d708449d5e4ae1e9a2705f
+  Actual:   1e945c02ea8611b02b95de6ad5e75d5b58c4028b51d708449d5e4ae1e9a2705f
+PASS: reports/lr3/mutations/m3/control.py
+  Expected: 6c9f095e44a0496a24e5d6c94ad5ea0a1f4eda0ade420155048e58be951adc18
+  Actual:   6c9f095e44a0496a24e5d6c94ad5ea0a1f4eda0ade420155048e58be951adc18
+PASS: reports/lr3/mutations/m3/control-fixed.metadata.json
+  Expected: 003d856e7c6a9bc09fe93a8297f883753cacd0f9f673dbfdd88be9c468c06ff2
+  Actual:   003d856e7c6a9bc09fe93a8297f883753cacd0f9f673dbfdd88be9c468c06ff2
+PASS: reports/lr3/mutations/m3/control-fixed.stderr.log
+  Expected: bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+  Actual:   bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+PASS: reports/lr3/mutations/m3/control-fixed.stdout.log
+  Expected: f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790
+  Actual:   f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790
+PASS: reports/lr3/mutations/m3/control-mutation.metadata.json
+  Expected: fe7f422d82087e6f1af6cc64b99eaf302ca2d78dc01363fc5ddc23dfdf09d858
+  Actual:   fe7f422d82087e6f1af6cc64b99eaf302ca2d78dc01363fc5ddc23dfdf09d858
+PASS: reports/lr3/mutations/m3/control-mutation.stderr.log
+  Expected: bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+  Actual:   bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+PASS: reports/lr3/mutations/m3/control-mutation.stdout.log
+  Expected: fda2e13eaf5df1b5fc64a9d07e1948dd8e0df6553e0d2efcbb0b5b3ef869a7c8
+  Actual:   fda2e13eaf5df1b5fc64a9d07e1948dd8e0df6553e0d2efcbb0b5b3ef869a7c8
+PASS: reports/lr3/mutations/m3/control-mutation-verified.metadata.json
+  Expected: bb7ff5fcec56ffea8867672e5da8e5e108ee73064ac1a92071e88278e39d99b5
+  Actual:   bb7ff5fcec56ffea8867672e5da8e5e108ee73064ac1a92071e88278e39d99b5
+PASS: reports/lr3/mutations/m3/control-mutation-verified.stderr.log
+  Expected: bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+  Actual:   bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+PASS: reports/lr3/mutations/m3/control-mutation-verified.stdout.log
+  Expected: fda2e13eaf5df1b5fc64a9d07e1948dd8e0df6553e0d2efcbb0b5b3ef869a7c8
+  Actual:   fda2e13eaf5df1b5fc64a9d07e1948dd8e0df6553e0d2efcbb0b5b3ef869a7c8
+PASS: reports/lr3/mutations/m3/control-r0.metadata.json
+  Expected: 82ad235134cbf8161a496856ebced87dfcab38d5b94b2b6c9bc054e1a7a2244b
+  Actual:   82ad235134cbf8161a496856ebced87dfcab38d5b94b2b6c9bc054e1a7a2244b
+PASS: reports/lr3/mutations/m3/control-r0.stderr.log
+  Expected: bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+  Actual:   bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+PASS: reports/lr3/mutations/m3/control-r0.stdout.log
+  Expected: f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790
+  Actual:   f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790
+PASS: reports/lr3/mutations/m3/control-r0-verified.metadata.json
+  Expected: d9cf87ace84f69b11934ccf73816c80654aa60ca58759c5a0f763f367e305bbc
+  Actual:   d9cf87ace84f69b11934ccf73816c80654aa60ca58759c5a0f763f367e305bbc
+PASS: reports/lr3/mutations/m3/control-r0-verified.stderr.log
+  Expected: bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+  Actual:   bded1285bf59192a915e9adcef769cd32c81e998d8df446cc5877c05d8317f5a
+PASS: reports/lr3/mutations/m3/control-r0-verified.stdout.log
+  Expected: f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790
+  Actual:   f50bcf42469a0fab8768661ec4e36fbaa883141379047df60ba3348b45557790
+PASS: reports/lr3/mutations/m3/coordinator-decision.txt
+  Expected: 110046928edd4fd556ef222f3019b1b01592069efc9159f554f62efae0b12aa1
+  Actual:   110046928edd4fd556ef222f3019b1b01592069efc9159f554f62efae0b12aa1
+PASS: reports/lr3/mutations/m3/environment.log
+  Expected: 90d222043522fe9f4bdafa7207174b9425ff55dab697e6300bb39038b3361557
+  Actual:   90d222043522fe9f4bdafa7207174b9425ff55dab697e6300bb39038b3361557
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-1.metadata.json
+  Expected: 5405a3a4e50576d59ba496f6678d5ab38e8618597879dcb9c1627e9375aa0bb1
+  Actual:   5405a3a4e50576d59ba496f6678d5ab38e8618597879dcb9c1627e9375aa0bb1
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-1.stdout.log
+  Expected: 2f3d8284189c34e7da88521e2ea95b5507b6daf82c3647690bc872382e925f42
+  Actual:   2f3d8284189c34e7da88521e2ea95b5507b6daf82c3647690bc872382e925f42
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-2.metadata.json
+  Expected: f74195376be28d87e9b85ad3be5576036d0eb976fceb6602f6f799e976108486
+  Actual:   f74195376be28d87e9b85ad3be5576036d0eb976fceb6602f6f799e976108486
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-2.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-2.stdout.log
+  Expected: 9081569e08fa5f52690e149a813031a7c01ee8ba2f98cb9a89e5dbb471e0cbc2
+  Actual:   9081569e08fa5f52690e149a813031a7c01ee8ba2f98cb9a89e5dbb471e0cbc2
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-3.metadata.json
+  Expected: 3c0bf282d599115123df6cffd3217c92f2b17ee6fbdfcf9848a8d4c99344676e
+  Actual:   3c0bf282d599115123df6cffd3217c92f2b17ee6fbdfcf9848a8d4c99344676e
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-3.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/fixed-rbac-check-3.stdout.log
+  Expected: 323c56d426d24164e7a4c21ed03e224bf070321295baf71f9cafd1e1bda91b60
+  Actual:   323c56d426d24164e7a4c21ed03e224bf070321295baf71f9cafd1e1bda91b60
+PASS: reports/lr3/mutations/m3/full-fixed-1.metadata.json
+  Expected: ca68e093cc9880e6df6e6ad858ef98c7133250d883daf7adccae4548da0ff159
+  Actual:   ca68e093cc9880e6df6e6ad858ef98c7133250d883daf7adccae4548da0ff159
+PASS: reports/lr3/mutations/m3/full-fixed-1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/full-fixed-1.stdout.log
+  Expected: 8be3043c546bffd371d21670c07c46db3ad8c1557ca16098aedee0966f890233
+  Actual:   8be3043c546bffd371d21670c07c46db3ad8c1557ca16098aedee0966f890233
+PASS: reports/lr3/mutations/m3/full-fixed-2.metadata.json
+  Expected: 561eed4ab78fef25584ff22dbf507f4b9fcead9d136b41e619ee8a19dcc60962
+  Actual:   561eed4ab78fef25584ff22dbf507f4b9fcead9d136b41e619ee8a19dcc60962
+PASS: reports/lr3/mutations/m3/full-fixed-2.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/full-fixed-2.stdout.log
+  Expected: 904cb2b365e48ee76cca704a6da0199247fb2ca0f8674eb534026068a8821138
+  Actual:   904cb2b365e48ee76cca704a6da0199247fb2ca0f8674eb534026068a8821138
+PASS: reports/lr3/mutations/m3/full-fixed-3.metadata.json
+  Expected: cb41ab9193860950e5ea392f59ef8099e0ae5b92dafebce73aa677edb41e0986
+  Actual:   cb41ab9193860950e5ea392f59ef8099e0ae5b92dafebce73aa677edb41e0986
+PASS: reports/lr3/mutations/m3/full-fixed-3.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/full-fixed-3.stdout.log
+  Expected: 65d7bf8c2bb389dc2af340e3718e8f2657c06e944a9b12dba54a1877791a5329
+  Actual:   65d7bf8c2bb389dc2af340e3718e8f2657c06e944a9b12dba54a1877791a5329
+PASS: reports/lr3/mutations/m3/m3.patch
+  Expected: 3aa6718b36e297f354d012229b2958d6b6129327040af0a6e8246d655782e245
+  Actual:   3aa6718b36e297f354d012229b2958d6b6129327040af0a6e8246d655782e245
+PASS: reports/lr3/mutations/m3/m3-fixed.patch
+  Expected: e55f19ada7a0229fe4f719a70f2d00b309a379efe27d9a69fd31e76965e07fe7
+  Actual:   e55f19ada7a0229fe4f719a70f2d00b309a379efe27d9a69fd31e76965e07fe7
+PASS: reports/lr3/mutations/m3/mutation-t0.metadata.json
+  Expected: 3b7c641d9b04d015c545d0c4f5f009dafbe0299a20bf51680cfb27e6335df494
+  Actual:   3b7c641d9b04d015c545d0c4f5f009dafbe0299a20bf51680cfb27e6335df494
+PASS: reports/lr3/mutations/m3/mutation-t0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/mutation-t0.stdout.log
+  Expected: d0163b8a01315bdd9b1e572308e5920496ecdb5c8d6c3156eb791e428a508f45
+  Actual:   d0163b8a01315bdd9b1e572308e5920496ecdb5c8d6c3156eb791e428a508f45
+PASS: reports/lr3/mutations/m3/mutation-t0-collect.metadata.json
+  Expected: e232ff3ea1706a9b2091caf4cf9f985c76e0c576f61e43eaeec3867a20f25565
+  Actual:   e232ff3ea1706a9b2091caf4cf9f985c76e0c576f61e43eaeec3867a20f25565
+PASS: reports/lr3/mutations/m3/mutation-t0-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/mutation-t0-collect.stdout.log
+  Expected: 63645eb5575cd0299ec47cf33cdfd36170fdd6fcfbda7260ee9d7eb9212b8539
+  Actual:   63645eb5575cd0299ec47cf33cdfd36170fdd6fcfbda7260ee9d7eb9212b8539
+PASS: reports/lr3/mutations/m3/mutation-t1.metadata.json
+  Expected: 54f6b4455cd121220e19851086b9497dcaca7b39635fe41819b9083094d0e72d
+  Actual:   54f6b4455cd121220e19851086b9497dcaca7b39635fe41819b9083094d0e72d
+PASS: reports/lr3/mutations/m3/mutation-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/mutation-t1.stdout.log
+  Expected: a98ac297c0e45789ccb4bb644d6bc578b741efb3d059737efd1d246149a7c56c
+  Actual:   a98ac297c0e45789ccb4bb644d6bc578b741efb3d059737efd1d246149a7c56c
+PASS: reports/lr3/mutations/m3/mutation-t1-collect.metadata.json
+  Expected: 1959668d887fecdf954454d29f4e5fb30267d1298e8cceff6ab29c8651b321c0
+  Actual:   1959668d887fecdf954454d29f4e5fb30267d1298e8cceff6ab29c8651b321c0
+PASS: reports/lr3/mutations/m3/mutation-t1-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/mutation-t1-collect.stdout.log
+  Expected: 4f732183e1ec2336e1a0fc4e736aca484fd825be5d94286fd61d27161bac76b3
+  Actual:   4f732183e1ec2336e1a0fc4e736aca484fd825be5d94286fd61d27161bac76b3
+PASS: reports/lr3/mutations/m3/r0-t0.metadata.json
+  Expected: 71f2738f540f689fa8c46f2081a47e02898146817c6f039e23e09a1061472165
+  Actual:   71f2738f540f689fa8c46f2081a47e02898146817c6f039e23e09a1061472165
+PASS: reports/lr3/mutations/m3/r0-t0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t0.stdout.log
+  Expected: a84a979d17a019c53cbf0ac572c3d5a36322ecadf2e4c859570ff5ad654e5a0f
+  Actual:   a84a979d17a019c53cbf0ac572c3d5a36322ecadf2e4c859570ff5ad654e5a0f
+PASS: reports/lr3/mutations/m3/r0-t0-collect.metadata.json
+  Expected: 4c73f8e3816905bae99341f065590d08c89ff0c931340ded67e625d76f3d0809
+  Actual:   4c73f8e3816905bae99341f065590d08c89ff0c931340ded67e625d76f3d0809
+PASS: reports/lr3/mutations/m3/r0-t0-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t0-collect.stdout.log
+  Expected: 3d079b7a824b61e8bf14802025b18ec8088bddc8670e3659c4e154b07ce2b4f3
+  Actual:   3d079b7a824b61e8bf14802025b18ec8088bddc8670e3659c4e154b07ce2b4f3
+PASS: reports/lr3/mutations/m3/r0-t1.metadata.json
+  Expected: de4b4f51097fbd67bc11e91e3c6345231ca3dcd795510d6a9a3fe661b2661a9b
+  Actual:   de4b4f51097fbd67bc11e91e3c6345231ca3dcd795510d6a9a3fe661b2661a9b
+PASS: reports/lr3/mutations/m3/r0-t1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t1.stdout.log
+  Expected: 184b0bbb07950b5bb2b1c77f26a22a40e35e62044bfdb2ffa38098d38185de37
+  Actual:   184b0bbb07950b5bb2b1c77f26a22a40e35e62044bfdb2ffa38098d38185de37
+PASS: reports/lr3/mutations/m3/r0-t1-collect.metadata.json
+  Expected: 1385ebfced9855c954d7165a22402395bad54c252241d3046ca4f6b2b347fb7a
+  Actual:   1385ebfced9855c954d7165a22402395bad54c252241d3046ca4f6b2b347fb7a
+PASS: reports/lr3/mutations/m3/r0-t1-collect.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t1-collect.stdout.log
+  Expected: 2c846afd79dc293bbdfd58f28e7f39154f0c7684f692c0fe4671c992c950105f
+  Actual:   2c846afd79dc293bbdfd58f28e7f39154f0c7684f692c0fe4671c992c950105f
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-1.metadata.json
+  Expected: e6e38bf03a9d804282f4e2781e4e357a00e5e298ec7ac2fac143bfe74bf825fe
+  Actual:   e6e38bf03a9d804282f4e2781e4e357a00e5e298ec7ac2fac143bfe74bf825fe
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-1.stdout.log
+  Expected: 71ab0c3ac58c98450a813e93e729f2ddd8efd6c89631b16d1b6c5cfc47eebebb
+  Actual:   71ab0c3ac58c98450a813e93e729f2ddd8efd6c89631b16d1b6c5cfc47eebebb
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-2.metadata.json
+  Expected: cf3b573d9f718d589607e771afb98d9b650990ed43fce4c445acce35e8dce640
+  Actual:   cf3b573d9f718d589607e771afb98d9b650990ed43fce4c445acce35e8dce640
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-2.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-2.stdout.log
+  Expected: 941b07b4c0da805eae97efc0655cddbd0acaf9d33a219858a74b4e115569fd45
+  Actual:   941b07b4c0da805eae97efc0655cddbd0acaf9d33a219858a74b4e115569fd45
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-3.metadata.json
+  Expected: 41b46baad401123a762a6e0725d130ae7c6ee2079d222611c5a15b42a25cad34
+  Actual:   41b46baad401123a762a6e0725d130ae7c6ee2079d222611c5a15b42a25cad34
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-3.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t1-race-check-3.stdout.log
+  Expected: 941b07b4c0da805eae97efc0655cddbd0acaf9d33a219858a74b4e115569fd45
+  Actual:   941b07b4c0da805eae97efc0655cddbd0acaf9d33a219858a74b4e115569fd45
+PASS: reports/lr3/mutations/m3/r0-t1-retry-1.metadata.json
+  Expected: 439da871e0198ea9f6f6ff4555e33a2986a208cc405a392b1e6b3ce98a1c31b6
+  Actual:   439da871e0198ea9f6f6ff4555e33a2986a208cc405a392b1e6b3ce98a1c31b6
+PASS: reports/lr3/mutations/m3/r0-t1-retry-1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/r0-t1-retry-1.stdout.log
+  Expected: 9c5cc97e9b1fef55594a13919c09a55ee382218c1eb4a1f2afb1372e8ac912fc
+  Actual:   9c5cc97e9b1fef55594a13919c09a55ee382218c1eb4a1f2afb1372e8ac912fc
+Explicit path resolution: reports/lr3/mutations/m3/requirements-lr3-lock.txt
+PASS: reports/lr3/mutations/m3/requirements-lr3-lock.txt
+  Expected: c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d
+  Actual:   c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d
+PASS: reports/lr3/mutations/m3/ruff-fixed.metadata.json
+  Expected: 32320ff7d60c2e2a79a1e9b1a6221c9617302cb285412fd79f70028481e22177
+  Actual:   32320ff7d60c2e2a79a1e9b1a6221c9617302cb285412fd79f70028481e22177
+PASS: reports/lr3/mutations/m3/ruff-fixed.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/ruff-fixed.stdout.log
+  Expected: 82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+  Actual:   82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+PASS: reports/lr3/mutations/m3/Run-Evidence.ps1
+  Expected: 8842fe09523d50a5ff7deadb5528f0f3af2787b84b65b5a8e3dc0284b7709a97
+  Actual:   8842fe09523d50a5ff7deadb5528f0f3af2787b84b65b5a8e3dc0284b7709a97
+PASS: reports/lr3/mutations/m3/Run-Evidence-lock-only.ps1
+  Expected: afb91a28fcca9c9d693519ed38d414328bfd51185d8c3c1bd9a0df9f734e4425
+  Actual:   afb91a28fcca9c9d693519ed38d414328bfd51185d8c3c1bd9a0df9f734e4425
+PASS: reports/lr3/mutations/m3/Run-Evidence-original.ps1
+  Expected: 078189177d756884936d0a59fff842be902379a046118bbd86902f2e396a01bb
+  Actual:   078189177d756884936d0a59fff842be902379a046118bbd86902f2e396a01bb
+PASS: reports/lr3/mutations/m3/runner-adaptation.txt
+  Expected: 67eb2352d747fa560bbbe65adac4b1c9615510e9480658938c9a12709739d9bc
+  Actual:   67eb2352d747fa560bbbe65adac4b1c9615510e9480658938c9a12709739d9bc
+PASS: reports/lr3/mutations/m3/summary.md
+  Expected: 81debd73cb9c8c927410ebca936e171dfa97292c3f0b8182f56cab7a58df8496
+  Actual:   81debd73cb9c8c927410ebca936e171dfa97292c3f0b8182f56cab7a58df8496
+PASS: reports/lr3/mutations/m3/target-fail.metadata.json
+  Expected: 6cd63ca3b0560dc78aed44a50d4a59f31709e7e4701285840c9276536a25b53f
+  Actual:   6cd63ca3b0560dc78aed44a50d4a59f31709e7e4701285840c9276536a25b53f
+PASS: reports/lr3/mutations/m3/target-fail.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/target-fail.stdout.log
+  Expected: db8b22365e3c48fd697f70cba4d248f183ca6a5f4e434b32fe8c0c56d8c59f34
+  Actual:   db8b22365e3c48fd697f70cba4d248f183ca6a5f4e434b32fe8c0c56d8c59f34
+PASS: reports/lr3/mutations/m3/target-fixed-1.metadata.json
+  Expected: 17de8a5bfea4900033bcb31715c17a7a52c96c1a3014fe6eb5b52e87fe937593
+  Actual:   17de8a5bfea4900033bcb31715c17a7a52c96c1a3014fe6eb5b52e87fe937593
+PASS: reports/lr3/mutations/m3/target-fixed-1.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/target-fixed-1.stdout.log
+  Expected: 81d2c38d0cb6b8ead3fc117fc2fbd1a5c0cc9d4d2acd2d25702f9fa48f4a57a6
+  Actual:   81d2c38d0cb6b8ead3fc117fc2fbd1a5c0cc9d4d2acd2d25702f9fa48f4a57a6
+PASS: reports/lr3/mutations/m3/target-fixed-2.metadata.json
+  Expected: 3d1df875662c6ce715fcfc326edfdeeb1d3c69320c4fb5eba6fd0ef2dd477e58
+  Actual:   3d1df875662c6ce715fcfc326edfdeeb1d3c69320c4fb5eba6fd0ef2dd477e58
+PASS: reports/lr3/mutations/m3/target-fixed-2.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/target-fixed-2.stdout.log
+  Expected: 9c0445a72ac8cd606681eca0c84199f2406c37a2ae0d567d66122d031016f693
+  Actual:   9c0445a72ac8cd606681eca0c84199f2406c37a2ae0d567d66122d031016f693
+PASS: reports/lr3/mutations/m3/target-fixed-3.metadata.json
+  Expected: 5e4b830970dbe8ac80bf2b8a87264c0e12f2b7a63158e89c8ba7e19de2f6cea2
+  Actual:   5e4b830970dbe8ac80bf2b8a87264c0e12f2b7a63158e89c8ba7e19de2f6cea2
+PASS: reports/lr3/mutations/m3/target-fixed-3.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/target-fixed-3.stdout.log
+  Expected: bd115be3f3a95186ae588d3f35a155b5270a64132a688eb43a901a830aa07858
+  Actual:   bd115be3f3a95186ae588d3f35a155b5270a64132a688eb43a901a830aa07858
+PASS: reports/lr3/mutations/m3/target-r0.metadata.json
+  Expected: 35986c45a67070e0ce297a787ed6db1bfc1515f6af47e1ba24361700db18f515
+  Actual:   35986c45a67070e0ce297a787ed6db1bfc1515f6af47e1ba24361700db18f515
+PASS: reports/lr3/mutations/m3/target-r0.stderr.log
+  Expected: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Actual:   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: reports/lr3/mutations/m3/target-r0.stdout.log
+  Expected: 7eb0b2d94cf1b3d9588255d4b073b55bdea6fe77c342c84d071d004336019bd4
+  Actual:   7eb0b2d94cf1b3d9588255d4b073b55bdea6fe77c342c84d071d004336019bd4
+SUMMARY: {'PASS': 99, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/t-ai-draft-sha256.txt ===
+Base directory: reports/lr3
+PASS: reports/lr3/t-ai-draft.txt
+  Expected: a84a448a7c329b02485c5aff03ca331a97d2b1c88e71b844938c205526a594ed
+  Actual:   a84a448a7c329b02485c5aff03ca331a97d2b1c88e71b844938c205526a594ed
+SUMMARY: {'PASS': 1, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/t-ai-prompts-sha256.txt ===
+Base directory: reports/lr3
+PASS: reports/lr3/t-ai-prompt.txt
+  Expected: ba2a727262f6242c9ad82d36d3be42bbbdb960fc4256accdfbf7b0903b9a89ee
+  Actual:   ba2a727262f6242c9ad82d36d3be42bbbdb960fc4256accdfbf7b0903b9a89ee
+PASS: reports/lr3/t-ai-evidence-review-prompt.txt
+  Expected: 2351a99233955202927938405ce3c0192e6daa4b431ff341331e0bb8cffd4587
+  Actual:   2351a99233955202927938405ce3c0192e6daa4b431ff341331e0bb8cffd4587
+SUMMARY: {'PASS': 2, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/t1-candidate/SHA256SUMS ===
+Base directory: reports/lr3/t1-candidate
+PASS: reports/lr3/t1-candidate/collect.log
+  Expected: c2bebd1699caa530f9dba52aa4763c7e8ea404e0faea6ceed13810243dc3ff98
+  Actual:   c2bebd1699caa530f9dba52aa4763c7e8ea404e0faea6ceed13810243dc3ff98
+PASS: reports/lr3/t1-candidate/coverage.log
+  Expected: 85fa1c8d06dbf4117af56ecf351ac0e717979e54f3e0ef18c91cd9653f2eb7b8
+  Actual:   85fa1c8d06dbf4117af56ecf351ac0e717979e54f3e0ef18c91cd9653f2eb7b8
+PASS: reports/lr3/t1-candidate/pip-check.log
+  Expected: 672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf
+  Actual:   672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf
+PASS: reports/lr3/t1-candidate/regression.log
+  Expected: ba6f31e68f0a59d5474eb6e91aa8acc30e0fbb2deaebb26f2bab3715cb58b744
+  Actual:   ba6f31e68f0a59d5474eb6e91aa8acc30e0fbb2deaebb26f2bab3715cb58b744
+PASS: reports/lr3/t1-candidate/ruff.log
+  Expected: 82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+  Actual:   82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+PASS: reports/lr3/t1-candidate/run-metadata.json
+  Expected: 0758691fef492ff4350d6858bdccd0c2e8cc9e3c043ff873c606ef2011e8aa3a
+  Actual:   0758691fef492ff4350d6858bdccd0c2e8cc9e3c043ff873c606ef2011e8aa3a
+SUMMARY: {'PASS': 6, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/team/david/hum01-sha256.txt ===
+Base directory: reports/lr3/team/david
+PASS: reports/lr3/team/david/hum01-collect.log
+  Expected: bf6f87169f212401676603ef3d2ee24917a98a37889836bb15f6d55fdcfb600b
+  Actual:   bf6f87169f212401676603ef3d2ee24917a98a37889836bb15f6d55fdcfb600b
+PASS: reports/lr3/team/david/hum01-targeted.log
+  Expected: 9f22ecef97da14387342fbff9e200195c6812092212069340c8a69457615163d
+  Actual:   9f22ecef97da14387342fbff9e200195c6812092212069340c8a69457615163d
+PASS: reports/lr3/team/david/hum01-full-collect.log
+  Expected: 7fe88469a73b95d07e74156e80e0afe02b140cf9ff1ab848e7d9d927bb82714b
+  Actual:   7fe88469a73b95d07e74156e80e0afe02b140cf9ff1ab848e7d9d927bb82714b
+PASS: reports/lr3/team/david/hum01-regression.log
+  Expected: 1d3c6a3fbfbad83a5ca4eb9c7d868dcd8bb6f53510468996f4044adce9228b37
+  Actual:   1d3c6a3fbfbad83a5ca4eb9c7d868dcd8bb6f53510468996f4044adce9228b37
+SUMMARY: {'PASS': 4, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/team/mykola-review/SHA256SUMS ===
+Base directory: reports/lr3/team/mykola-review
+PASS: reports/lr3/team/mykola-review/environment.log
+  Expected: 913d618bb8fca3a7225d6b134e40c35992b9593672d6a7ab33e422c3c44d0e35
+  Actual:   913d618bb8fca3a7225d6b134e40c35992b9593672d6a7ab33e422c3c44d0e35
+PASS: reports/lr3/team/mykola-review/pip-check.log
+  Expected: 672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf
+  Actual:   672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf
+PASS: reports/lr3/team/mykola-review/pip-freeze.log
+  Expected: 8251f0eeeb522d1bbd3f25a4087ddb3727b290ae9763cbff0ab3671f413e9294
+  Actual:   8251f0eeeb522d1bbd3f25a4087ddb3727b290ae9763cbff0ab3671f413e9294
+PASS: reports/lr3/team/mykola-review/pytest-collect-exit.txt
+  Expected: 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  Actual:   9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+PASS: reports/lr3/team/mykola-review/pytest-collect.log
+  Expected: 1c117f9edb7a4263d7fdaec1aa423f546921b3ae4a4702a65c201b15c4bc9d3f
+  Actual:   1c117f9edb7a4263d7fdaec1aa423f546921b3ae4a4702a65c201b15c4bc9d3f
+PASS: reports/lr3/team/mykola-review/pytest-hum-target-exit.txt
+  Expected: 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  Actual:   9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+PASS: reports/lr3/team/mykola-review/pytest-hum-target.log
+  Expected: c83e9628b1bc593be0f69fd1fd6aabdca70d2dc15787eda34832e9f95260eb26
+  Actual:   c83e9628b1bc593be0f69fd1fd6aabdca70d2dc15787eda34832e9f95260eb26
+PASS: reports/lr3/team/mykola-review/pytest-regression-exit.txt
+  Expected: 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  Actual:   9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+PASS: reports/lr3/team/mykola-review/pytest-regression.log
+  Expected: 6a904527d639fcefd03afef478da669a78cf7408995a52c1a4ff4b1799898e74
+  Actual:   6a904527d639fcefd03afef478da669a78cf7408995a52c1a4ff4b1799898e74
+PASS: reports/lr3/team/mykola-review/reviewed-commit.txt
+  Expected: c5b7e6fe3a1f82a13d5b34021c45ae8cc4a9fbf8808d4c7dec5ef35890089eea
+  Actual:   c5b7e6fe3a1f82a13d5b34021c45ae8cc4a9fbf8808d4c7dec5ef35890089eea
+PASS: reports/lr3/team/mykola-review/ruff-exit.txt
+  Expected: 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  Actual:   9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+PASS: reports/lr3/team/mykola-review/ruff.log
+  Expected: 82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+  Actual:   82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+SUMMARY: {'PASS': 12, 'MISMATCH': 0, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/team/oleksandr/SHA256SUMS ===
+Base directory: reports/lr3/team/oleksandr
+PASS: docs/evidence/team/oleksandr-lr3-hum03.md
+  Expected: 843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+  Actual:   843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+PASS: docs/evidence/team/oleksandr-lr3-hum03/SHA256SUMS
+  Expected: 898287fff1df2cb12bfefec813cb5bc4763063700e5116e6fae184e240b4d4cd
+  Actual:   898287fff1df2cb12bfefec813cb5bc4763063700e5116e6fae184e240b4d4cd
+PASS: docs/evidence/team/oleksandr-lr3-hum03/environment.log
+  Expected: ac7431b5d95b2ab00feb55b54998cc4224a0ead9d51dfb981a8c98ee6636bc84
+  Actual:   ac7431b5d95b2ab00feb55b54998cc4224a0ead9d51dfb981a8c98ee6636bc84
+PASS: docs/evidence/team/oleksandr-lr3-hum03/exit-codes.txt
+  Expected: 097d3531d154d84466db0203597852f47c42b8c3a21471187e8fe377c85f28e3
+  Actual:   097d3531d154d84466db0203597852f47c42b8c3a21471187e8fe377c85f28e3
+PASS: docs/evidence/team/oleksandr-lr3-hum03/pytest-module.log
+  Expected: 61ab428c71a57d2adce470e736f5f1e5d7b168887f324909d349770169a255cc
+  Actual:   61ab428c71a57d2adce470e736f5f1e5d7b168887f324909d349770169a255cc
+PASS: docs/evidence/team/oleksandr-lr3-hum03/pytest-target-repeat.log
+  Expected: 7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+  Actual:   7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+PASS: docs/evidence/team/oleksandr-lr3-hum03/pytest-target.log
+  Expected: 7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+  Actual:   7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+PASS: reports/lr3/.gitattributes
+  Expected: d20dc48f776e1da62f11a4858c7db75250fcbaced7b3c0721dba38048969550a
+  Actual:   d20dc48f776e1da62f11a4858c7db75250fcbaced7b3c0721dba38048969550a
+PASS: reports/lr3/pytest-t0-plus-ai-collect.log
+  Expected: 8ee887bcda22658a4e7321f3f90286d511853e5cb16f2963a7914e80bda7c487
+  Actual:   8ee887bcda22658a4e7321f3f90286d511853e5cb16f2963a7914e80bda7c487
+PASS: reports/lr3/team/oleksandr/collection-comparison.log
+  Expected: dc924fcb9fd38c251e9c9dae1f442b54e09abd800b1af58508ea75beee61c564
+  Actual:   dc924fcb9fd38c251e9c9dae1f442b54e09abd800b1af58508ea75beee61c564
+PASS: reports/lr3/team/oleksandr/environment.log
+  Expected: a2ceeb1e5b2d363819edde9ed7e1be35714a7f238b39484d41995d2555ea561c
+  Actual:   a2ceeb1e5b2d363819edde9ed7e1be35714a7f238b39484d41995d2555ea561c
+PASS: reports/lr3/team/oleksandr/git-verification.log
+  Expected: 24fd2424e501c23dba692fcbfb83b13d621c087483c33dff951f85849ffc4af1
+  Actual:   24fd2424e501c23dba692fcbfb83b13d621c087483c33dff951f85849ffc4af1
+PASS: reports/lr3/team/oleksandr/inventory.tsv
+  Expected: 7974586c3d10bae5777b30b6175ef46e11db20aab4193fa5e849d27441eb8c1a
+  Actual:   7974586c3d10bae5777b30b6175ef46e11db20aab4193fa5e849d27441eb8c1a
+PASS: reports/lr3/team/oleksandr/pip-check-command.txt
+  Expected: c07de7c4434649ff0a3258e26596aef9a13d08de51beb2de2f3940cbfc015998
+  Actual:   c07de7c4434649ff0a3258e26596aef9a13d08de51beb2de2f3940cbfc015998
+PASS: reports/lr3/team/oleksandr/pip-check.exit
+  Expected: 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  Actual:   9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+PASS: reports/lr3/team/oleksandr/pip-check.log
+  Expected: 35bb3d1e4d1d0091788acae77c6d707f1dfb81d2384e34fd54a205f9497ce313
+  Actual:   35bb3d1e4d1d0091788acae77c6d707f1dfb81d2384e34fd54a205f9497ce313
+PASS: reports/lr3/team/oleksandr/previous-verification.log
+  Expected: 66e445d6dc221a8558f9892051af3ae26eb8155254e546bfa1f0b266da5b1e19
+  Actual:   66e445d6dc221a8558f9892051af3ae26eb8155254e546bfa1f0b266da5b1e19
+PASS: reports/lr3/team/oleksandr/previous/SHA256SUMS
+  Expected: 898287fff1df2cb12bfefec813cb5bc4763063700e5116e6fae184e240b4d4cd
+  Actual:   898287fff1df2cb12bfefec813cb5bc4763063700e5116e6fae184e240b4d4cd
+PASS: reports/lr3/team/oleksandr/previous/environment.log
+  Expected: ac7431b5d95b2ab00feb55b54998cc4224a0ead9d51dfb981a8c98ee6636bc84
+  Actual:   ac7431b5d95b2ab00feb55b54998cc4224a0ead9d51dfb981a8c98ee6636bc84
+PASS: reports/lr3/team/oleksandr/previous/exit-codes.txt
+  Expected: 097d3531d154d84466db0203597852f47c42b8c3a21471187e8fe377c85f28e3
+  Actual:   097d3531d154d84466db0203597852f47c42b8c3a21471187e8fe377c85f28e3
+PASS: reports/lr3/team/oleksandr/previous/oleksandr-lr3-hum03.md
+  Expected: 6fa5d0a6f2e976be185856ae63f843603445cd9489fc0f19fdc2000e6f719890
+  Actual:   6fa5d0a6f2e976be185856ae63f843603445cd9489fc0f19fdc2000e6f719890
+PASS: reports/lr3/team/oleksandr/previous/pytest-module.log
+  Expected: 61ab428c71a57d2adce470e736f5f1e5d7b168887f324909d349770169a255cc
+  Actual:   61ab428c71a57d2adce470e736f5f1e5d7b168887f324909d349770169a255cc
+PASS: reports/lr3/team/oleksandr/previous/pytest-target-repeat.log
+  Expected: 7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+  Actual:   7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+PASS: reports/lr3/team/oleksandr/previous/pytest-target.log
+  Expected: 7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+  Actual:   7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+PASS: reports/lr3/team/oleksandr/pytest-collect.exit
+  Expected: 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  Actual:   9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+PASS: reports/lr3/team/oleksandr/pytest-collect.json
+  Expected: b026d4a2207224e37379aded347266c4d1f8570d090fdf1de41d704fbe8e8145
+  Actual:   b026d4a2207224e37379aded347266c4d1f8570d090fdf1de41d704fbe8e8145
+PASS: reports/lr3/team/oleksandr/pytest-collect.log
+  Expected: de3d692fd028fc70a873fc5b031fd4171ef6d7f5c6bd7a6e15331dd1aba47126
+  Actual:   de3d692fd028fc70a873fc5b031fd4171ef6d7f5c6bd7a6e15331dd1aba47126
+PASS: reports/lr3/team/oleksandr/pytest-regression.exit
+  Expected: 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  Actual:   9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+PASS: reports/lr3/team/oleksandr/pytest-regression.json
+  Expected: 44d6e8ca3d4f5186dcc72fa871296961c1e8a4555f34968f28dcc52285bf2299
+  Actual:   44d6e8ca3d4f5186dcc72fa871296961c1e8a4555f34968f28dcc52285bf2299
+PASS: reports/lr3/team/oleksandr/pytest-regression.log
+  Expected: a1b17f82bcd81edfe710da27fceb2e77fd01d57d0201fb87e1d9fd6a49f86c60
+  Actual:   a1b17f82bcd81edfe710da27fceb2e77fd01d57d0201fb87e1d9fd6a49f86c60
+PASS: reports/lr3/team/oleksandr/regression-verification.log
+  Expected: 6904c5d5b4123665561c3f38c7b029a453e4f200e3302b2926989a6c36978af2
+  Actual:   6904c5d5b4123665561c3f38c7b029a453e4f200e3302b2926989a6c36978af2
+PASS: reports/lr3/team/oleksandr/ruff-target.exit
+  Expected: 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  Actual:   9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+PASS: reports/lr3/team/oleksandr/ruff-target.json
+  Expected: ded34b62020aa195593d008d5ba8c53b8d66a938a717a7d31d61d694b613ff08
+  Actual:   ded34b62020aa195593d008d5ba8c53b8d66a938a717a7d31d61d694b613ff08
+PASS: reports/lr3/team/oleksandr/ruff-target.log
+  Expected: 82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+  Actual:   82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18
+PASS: reports/lr3/team/oleksandr/ruff-version.exit
+  Expected: 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  Actual:   9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+PASS: reports/lr3/team/oleksandr/ruff-version.json
+  Expected: d0501a8694e14fb8e85a5adb2837c54a0b9e181f72ebfb47839076dd7d578337
+  Actual:   d0501a8694e14fb8e85a5adb2837c54a0b9e181f72ebfb47839076dd7d578337
+PASS: reports/lr3/team/oleksandr/ruff-version.log
+  Expected: 6757c928a1b5abbd19a77cc4881a84a045c5fd4ada023601d3ffecfcc87457c8
+  Actual:   6757c928a1b5abbd19a77cc4881a84a045c5fd4ada023601d3ffecfcc87457c8
+PASS: requirements-lr3-lock.txt
+  Expected: c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d
+  Actual:   c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d
+MISMATCH: tests/api/test_internships.py
+  Expected: 5b3ce15dbd97f92fdd279fdeddfd87d26eae391ba0bf259b32f446fdda9d617b
+  Actual:   acc451d0786cf0c08d3d7ef5dde9f0f7b69c1d97fb5008a854f5c9477a4e7e18
+SUMMARY: {'PASS': 38, 'MISMATCH': 1, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== reports/lr3/team/oleksandr/previous/SHA256SUMS ===
+Base directory: reports/lr3/team/oleksandr/previous
+MISMATCH: tests/api/test_internships.py
+  Expected: 5b3ce15dbd97f92fdd279fdeddfd87d26eae391ba0bf259b32f446fdda9d617b
+  Actual:   acc451d0786cf0c08d3d7ef5dde9f0f7b69c1d97fb5008a854f5c9477a4e7e18
+PASS: requirements-lr3-lock.txt
+  Expected: c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d
+  Actual:   c5b31b1f597d3e294294a8c659fcffd523e06709b81a2ee8217b4e199ec0064d
+MISMATCH: docs/evidence/team/oleksandr-lr3-hum03.md
+  Expected: 6fa5d0a6f2e976be185856ae63f843603445cd9489fc0f19fdc2000e6f719890
+  Actual:   843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+PASS: docs/evidence/team/oleksandr-lr3-hum03/environment.log
+  Expected: ac7431b5d95b2ab00feb55b54998cc4224a0ead9d51dfb981a8c98ee6636bc84
+  Actual:   ac7431b5d95b2ab00feb55b54998cc4224a0ead9d51dfb981a8c98ee6636bc84
+PASS: docs/evidence/team/oleksandr-lr3-hum03/exit-codes.txt
+  Expected: 097d3531d154d84466db0203597852f47c42b8c3a21471187e8fe377c85f28e3
+  Actual:   097d3531d154d84466db0203597852f47c42b8c3a21471187e8fe377c85f28e3
+PASS: docs/evidence/team/oleksandr-lr3-hum03/pytest-target.log
+  Expected: 7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+  Actual:   7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+PASS: docs/evidence/team/oleksandr-lr3-hum03/pytest-target-repeat.log
+  Expected: 7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+  Actual:   7af09afe9fe3e7309b2c35a7f8914a6647a36a35e07a380c99ffd2e9e636166b
+PASS: docs/evidence/team/oleksandr-lr3-hum03/pytest-module.log
+  Expected: 61ab428c71a57d2adce470e736f5f1e5d7b168887f324909d349770169a255cc
+  Actual:   61ab428c71a57d2adce470e736f5f1e5d7b168887f324909d349770169a255cc
+SUMMARY: {'PASS': 6, 'MISMATCH': 2, 'MISSING': 0, 'AMBIGUOUS': 0, 'FORMAT': 0}
+
+=== FINAL SHA VERIFICATION TOTAL ===
+Manifests: 23
+Entries: 595
+PASS: 587
+MISMATCH: 8
+MISSING: 0
+AMBIGUOUS: 0
+FORMAT: 0
+
+=== ALL REMAINING MISMATCHES ===
+
+Manifest: docs/evidence/team/oleksandr-lr3-hum03/SHA256SUMS
+File: tests/api/test_internships.py
+Expected: 5b3ce15dbd97f92fdd279fdeddfd87d26eae391ba0bf259b32f446fdda9d617b
+Actual:   acc451d0786cf0c08d3d7ef5dde9f0f7b69c1d97fb5008a854f5c9477a4e7e18
+
+Manifest: docs/evidence/team/oleksandr-lr3-hum03/SHA256SUMS
+File: docs/evidence/team/oleksandr-lr3-hum03.md
+Expected: 6fa5d0a6f2e976be185856ae63f843603445cd9489fc0f19fdc2000e6f719890
+Actual:   843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+
+Manifest: reports/lr3/security/final/historical-security-SHA256SUMS
+File: reports/lr3/security/findings-registry.csv
+Expected: 355dff8f29296c59b0f8a72f9c84c77d528328c2d71f2c09fa500cff95a91fa9
+Actual:   721098d02f5ae17af51704b25786bddcb01bad14dae991c95b58137a620f75cc
+
+Manifest: reports/lr3/security/final/historical-security-SHA256SUMS
+File: reports/lr3/security/findings-registry.json
+Expected: 164cc0ad5a092ae8189ad566820dc376ec789bdd993cd729b798da0a12cbe2b1
+Actual:   831e93cf0ae2dabd1951da93f04bd1829b63014fa19698b4d395ebd0c5793662
+
+Manifest: reports/lr3/security/final/historical-security-SHA256SUMS
+File: reports/lr3/security/r0-review.md
+Expected: 3cfed7b6b0722a76aaffbfd8469aad7e8c5856cf26f3fbf145d231868d0d9064
+Actual:   e9b4f8b917ecd39eff4997d559705c6df78e80f58ddba5659f6e83dc9e42d6b7
+
+Manifest: reports/lr3/team/oleksandr/SHA256SUMS
+File: tests/api/test_internships.py
+Expected: 5b3ce15dbd97f92fdd279fdeddfd87d26eae391ba0bf259b32f446fdda9d617b
+Actual:   acc451d0786cf0c08d3d7ef5dde9f0f7b69c1d97fb5008a854f5c9477a4e7e18
+
+Manifest: reports/lr3/team/oleksandr/previous/SHA256SUMS
+File: tests/api/test_internships.py
+Expected: 5b3ce15dbd97f92fdd279fdeddfd87d26eae391ba0bf259b32f446fdda9d617b
+Actual:   acc451d0786cf0c08d3d7ef5dde9f0f7b69c1d97fb5008a854f5c9477a4e7e18
+
+Manifest: reports/lr3/team/oleksandr/previous/SHA256SUMS
+File: docs/evidence/team/oleksandr-lr3-hum03.md
+Expected: 6fa5d0a6f2e976be185856ae63f843603445cd9489fc0f19fdc2000e6f719890
+Actual:   843d1dd72f206070883102e50934b232a94a41130be98f137a410ccb37aa5738
+
+Expected discrepancy counts match: True
+Historical verification required: 8
+Manifest integrity: NOT FULLY VERIFIED
+Verification exit code: 0

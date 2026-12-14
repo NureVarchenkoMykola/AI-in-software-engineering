@@ -1,0 +1,181 @@
+=== G10 SECURITY AND RUFF VERIFICATION ===
+Reviewed SHA: 9377a9224b20b62a5749e91323f3e9760d20e966
+Method: verification of committed artifacts
+No Bandit or Ruff execution performed
+
+=== BANDIT ===
+
+=== BANDIT R0 ===
+Source: reports/lr3/security/final/bandit-r0.json
+Findings: 3
+Scan errors: 0
+Severity HIGH: 0
+Confidence HIGH: 1
+Severity MEDIUM: 2
+Confidence MEDIUM: 2
+Severity LOW: 1
+Confidence LOW: 0
+Finding: B101 app/services/auth.py 151 LOW
+Finding: B608 app/data/applications.py 54 MEDIUM
+Finding: B608 app/data/applications.py 65 MEDIUM
+Verification: PASS
+
+=== BANDIT M3 ===
+Source: reports/lr3/security/final/bandit-m3.json
+Findings: 3
+Scan errors: 0
+Severity HIGH: 0
+Confidence HIGH: 1
+Severity MEDIUM: 2
+Confidence MEDIUM: 2
+Severity LOW: 1
+Confidence LOW: 0
+Finding: B101 app/services/auth.py 151 LOW
+Finding: B608 app/data/applications.py 54 MEDIUM
+Finding: B608 app/data/applications.py 65 MEDIUM
+Verification: PASS
+
+=== BANDIT M3-FIXED ===
+Source: reports/lr3/security/final/bandit-m3-fixed.json
+Findings: 3
+Scan errors: 0
+Severity HIGH: 0
+Confidence HIGH: 1
+Severity MEDIUM: 2
+Confidence MEDIUM: 2
+Severity LOW: 1
+Confidence LOW: 0
+Finding: B101 app/services/auth.py 151 LOW
+Finding: B608 app/data/applications.py 54 MEDIUM
+Finding: B608 app/data/applications.py 65 MEDIUM
+Verification: PASS
+
+Bandit findings unchanged: True
+M3 vs R0 delta: 0
+M3-fixed vs R0 delta: 0
+
+=== RUFF METADATA ===
+
+=== RUFF FROZEN-T1 ===
+Source: reports/lr3/security/final/ruff-frozen-t1.metadata.json
+{
+  "label": "ruff-frozen-t1",
+  "executable": "/Users/cheburash/Documents/Codex/2026-12-11/xnj-x20/work/security-final-runtime/venv/bin/python",
+  "arguments": [
+    "-B",
+    "-m",
+    "ruff",
+    "check",
+    "app",
+    "tests",
+    "--select",
+    "E4,E7,E9,F,I"
+  ],
+  "cwd": "/Users/cheburash/.codex/worktrees/security-final-frozen-t1/AI-in-software-engineering",
+  "app_import": "/Users/cheburash/.codex/worktrees/security-final-frozen-t1/AI-in-software-engineering/app/main.py",
+  "started_utc": "2026-12-13T20:28:22.511295+00:00",
+  "seconds": 0.6077821660437621,
+  "exit_code": 0,
+  "expected_exit": 0,
+  "app_source": "26bb87039ccc0529627d6f0fb502fd52b35c148c",
+  "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+  "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+  "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+  "tool_cache_environment": {
+    "RUFF_CACHE_DIR": "/Users/cheburash/Documents/Codex/2026-12-11/xnj-x20/work/security-final-20261213/tool-cache/ruff"
+  }
+}
+Exit code and protected trees match: True
+
+=== RUFF M3-FIXED-T1 ===
+Source: reports/lr3/security/final/ruff-m3-fixed-t1.metadata.json
+{
+  "label": "ruff-m3-fixed-t1",
+  "executable": "/Users/cheburash/Documents/Codex/2026-12-11/xnj-x20/work/security-final-runtime/venv/bin/python",
+  "arguments": [
+    "-B",
+    "-m",
+    "ruff",
+    "check",
+    "app",
+    "tests",
+    "--select",
+    "E4,E7,E9,F,I"
+  ],
+  "cwd": "/Users/cheburash/.codex/worktrees/security-final-frozen-t1/AI-in-software-engineering",
+  "app_import": "/Users/cheburash/.codex/worktrees/security-final-frozen-t1/AI-in-software-engineering/app/main.py",
+  "started_utc": "2026-12-13T20:28:23.915869+00:00",
+  "seconds": 0.04682116600451991,
+  "exit_code": 0,
+  "expected_exit": 0,
+  "app_source": "ab464ddb922145d7b4b2a8bcebd2acb173d0d0a2",
+  "tests_source": "cdc855d527b829d3e01126769b393fabdd6f7daa",
+  "app_tree": "593c7eb31d8de32b0cc14677112a3d8814f166cb",
+  "tests_tree": "468be5ca1035c9b2e80e5bcedcf259b35ffc42fd",
+  "tool_cache_environment": {
+    "RUFF_CACHE_DIR": "/Users/cheburash/Documents/Codex/2026-12-11/xnj-x20/work/security-final-20261213/tool-cache/ruff"
+  }
+}
+Exit code and protected trees match: True
+
+=== RUFF SAVED LOGS ===
+Source: reports/lr3/integration/g5-all-ruff.log
+All checks passed: True
+Source: reports/lr3/integration/g5-interim-ruff.log
+All checks passed: True
+Source: reports/lr3/mutations/m1/ruff-fixed.stderr.log
+All checks passed: False
+Source: reports/lr3/mutations/m1/ruff-fixed.stdout.log
+All checks passed: True
+Source: reports/lr3/mutations/m3/ruff-fixed.stderr.log
+All checks passed: False
+Source: reports/lr3/mutations/m3/ruff-fixed.stdout.log
+All checks passed: True
+Source: reports/lr3/security/final/ruff-frozen-t1.stderr.log
+All checks passed: False
+Source: reports/lr3/security/final/ruff-frozen-t1.stdout.log
+All checks passed: True
+Source: reports/lr3/security/final/ruff-m3-fixed-t1.stderr.log
+All checks passed: False
+Source: reports/lr3/security/final/ruff-m3-fixed-t1.stdout.log
+All checks passed: True
+Source: reports/lr3/t1-candidate/ruff.log
+All checks passed: True
+Source: reports/lr3/team/mykola-review/ruff.log
+All checks passed: True
+Source: reports/lr3/team/oleksandr/ruff-target.log
+All checks passed: True
+Source: reports/lr3/team/oleksandr/ruff-version.log
+All checks passed: False
+Ruff logs found: 14
+Ruff logs containing PASS: 9
+
+=== RUFF PROVENANCE REMARKS ===
+
+Field: executable
+Frozen T1: /Users/cheburash/Documents/Codex/2026-12-11/xnj-x20/work/security-final-runtime/venv/bin/python
+M3-fixed T1: /Users/cheburash/Documents/Codex/2026-12-11/xnj-x20/work/security-final-runtime/venv/bin/python
+
+Field: arguments
+Frozen T1: ['-B', '-m', 'ruff', 'check', 'app', 'tests', '--select', 'E4,E7,E9,F,I']
+M3-fixed T1: ['-B', '-m', 'ruff', 'check', 'app', 'tests', '--select', 'E4,E7,E9,F,I']
+
+Field: cwd
+Frozen T1: /Users/cheburash/.codex/worktrees/security-final-frozen-t1/AI-in-software-engineering
+M3-fixed T1: /Users/cheburash/.codex/worktrees/security-final-frozen-t1/AI-in-software-engineering
+
+Field: app_import
+Frozen T1: /Users/cheburash/.codex/worktrees/security-final-frozen-t1/AI-in-software-engineering/app/main.py
+M3-fixed T1: /Users/cheburash/.codex/worktrees/security-final-frozen-t1/AI-in-software-engineering/app/main.py
+
+Recorded limitations:
+Both Ruff commands contain -m and have identical arguments. No command argument discrepancy found.
+Both runs record identical cwd and app_import despite different app_source commits. App and tests trees are identical. Separate execution provenance is not independently established.
+Original metadata and logs remain unchanged.
+A new Ruff execution was not performed.
+
+=== OVERALL RESULT ===
+Bandit and Ruff tree/exit verification: PASS
+Ruff provenance: DOCUMENTED REMARK
+Security conclusion is limited to recorded findings.
+Verification exit code: 0
