@@ -199,3 +199,85 @@ def test_duplicate_keyword():
     keys.append(keys[0])
     with pytest.raises(ValidationError, match="Duplicate keyword"):
         CardCatalog.from_json(json.dumps(cards).encode())
+
+
+@pytest.mark.parametrize(
+    ("title", "description", "category", "priority"),
+    [
+        ("ＡＰＩ", "Порушено контроль доступу.", "account", "high"),
+        ("SQL", "Не було втрачено дані.", "backend", "medium"),
+        ("SQL", "Втрата даних відсутня.", "backend", "medium"),
+        ("API", "Несанкціонований доступ не підтверджено.", "account", "medium"),
+        ("SQL", "Втрачено дані не було.", "backend", "medium"),
+        ("SQL", "Є ризик. Втрата даних підтверджена.", "backend", "high"),
+        (
+            "SQL",
+            "Не було втрачено дані в черзі. У сховищі дані втрачено.",
+            "backend",
+            "high",
+        ),
+        (
+            "API",
+            "Збереження недоступне всім без альтернативи. Обхідний шлях є.",
+            "backend",
+            "medium",
+        ),
+        (
+            "API",
+            "Збереження недоступне всім без альтернативи. Обхідний шлях є. "
+            "Дані втрачено.",
+            "backend",
+            "high",
+        ),
+        ("Посібник API", "Одруківка.", "other", "low"),
+    ],
+)
+def test_independent_rule_regressions(title, description, category, priority):
+    classifier = RuleBasedClassifier()
+    expected = Suggestion(category=category, priority=priority, summary=description)
+    assert classifier.classify(title, description) == expected
+    assert classifier.classify(title, description) == expected
+
+
+def test_summary_unicode_boundary():
+    classifier = RuleBasedClassifier()
+    title = "Назва"
+    description = "Ї" * 157 + " є"
+    assert len(description) == 159
+    assert classifier.classify(title, f"  {description}\u00a0є  ").summary == (
+        description.rstrip() + "…"
+    )
+    assert (
+        classifier.classify(title, f"  {description}є\n").summary == description + "є"
+    )
+
+
+@pytest.mark.parametrize(
+    ("title", "description", "scores", "selected"),
+    [
+        (
+            "ＡＰＩ_API ПаРоЛь",
+            "паролем кнопка кнопці кнопці інструкція api",
+            (1, 1, 2, 1),
+            ["C-FRONTEND", "C-ACCOUNT"],
+        ),
+        (
+            "Дані в базу",
+            "Передано в базу.",
+            (0, 1, 0, 0),
+            ["C-BACKEND"],
+        ),
+        ("capitals", "123_ніщо", (0, 0, 0, 0), ["C-OTHER"]),
+    ],
+)
+def test_scores_and_top_two_for_every_catalog_order(
+    title, description, scores, selected
+):
+    cards = json.loads((DATA / "category_cards.json").read_text(encoding="utf-8"))
+    expected = list(
+        zip(("C-ACCOUNT", "C-BACKEND", "C-FRONTEND", "C-OTHER"), scores, strict=True)
+    )
+    for order in permutations(cards):
+        catalog = CardCatalog.from_json(json.dumps(order).encode())
+        assert list(catalog.scores(title, description).items()) == expected
+        assert [card.id for card in catalog.select(title, description)] == selected

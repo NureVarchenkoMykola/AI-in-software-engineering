@@ -44,8 +44,8 @@ class CardCatalog:
             return key in words
 
         return {
-            card.id: sum(matches(key) for key in card.keywords)
-            for card in self._cards.values()
+            card_id: sum(matches(key) for key in self.lookup(card_id).keywords)
+            for card_id in (CARD_IDS[category] for category in CATEGORY_ORDER)
         }
 
     def select(self, title: str, description: str) -> list[CategoryCard]:
