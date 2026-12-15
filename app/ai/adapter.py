@@ -27,8 +27,9 @@ class MockLLM:
         return result
 
 
-def demo_provider() -> MockLLM:
+def demo_provider(*, agent: bool = False) -> MockLLM:
     """One fixed response per request, independent of input and benchmark labels."""
-    return MockLLM(
-        '{"category":"other","priority":"medium","summary":"Бракує опису проблеми та її наслідків."}'
-    )
+    raw = '{"category":"other","priority":"medium","summary":"Бракує опису проблеми та її наслідків."}'
+    if agent:
+        raw = '{"action":"finish","suggestion":' + raw + "}"
+    return MockLLM(raw)

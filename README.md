@@ -96,7 +96,7 @@ Codex застосовувався вручну через `internship-slice` і
 
 ## ЛР4 · офлайн-тріаж технічного завдання
 
-У LR4-INT-03 доступний [API-27](docs/api-contract.md#api-27--triageinternship) для Company Representative та власних практик. Студентський API-26 залишається окремим. Жодних запитів до зовнішньої LLM. Порада потребує перевірки людиною (needs_review=true) й не записується в SQLite.
+У LR4-INT-04 [API-27](docs/api-contract.md#api-27--triageinternship) підтримує base та agent для Company Representative і власних практик. Студентський API-26 залишається окремим. Жодних запитів до зовнішньої LLM. Порада потребує перевірки людиною (needs_review=true) й не записується в SQLite.
 
 ### Запуск і демонстрація
 
@@ -111,7 +111,7 @@ $env:SIM_TRIAGE_PROVIDER = 'disabled'
 У /docs виконайте signup або login представника компанії, Authorize отриманим Bearer-токеном, створіть власну практику через API-15 з title «Форма» і description «Косметичний дефект кнопки.». Виконайте POST /api/v1/companies/me/internships/{internship_id}/triage без body або query з отриманим ID. Повторіть GET API-16. Не публікуйте токен чи приватні тексти.
 
 - За замовчуванням base/disabled виконує Top-2 і правила, source=rule_based, fallback_used=true, error_code=disabled, provider_calls=0, retrieved_card_ids=[].
-- Для локального mock задайте `$env:SIM_TRIAGE_PROVIDER = 'mock'`. На кожний запит створюється окремий MockLLM із фіксованим other/medium та повідомленням про брак опису. Він демонструє контракт, зміст може бути хибним. Відповідь у межах схеми повертається без семантичного виправлення. Невідомі значення та agent поки зупиняють створення застосунку.
+- Для локального mock задайте `$env:SIM_TRIAGE_PROVIDER = 'mock'`. На кожний запит створюється окремий MockLLM з фіксованим other/medium та повідомленням про брак опису. У agent/mock він обгортає пораду в finish. Це демонстрація контракту, зміст може бути хибним. Невідомі значення режимів зупиняють створення застосунку.
 - Для повністю автономної демонстрації успіху, timeout, unavailable, invalid_output і M15-SEM виконайте наступну команду. Тести використовують TestClient, окремі тимчасові БД і сценарні черги відповідей. Непридатна відповідь або очікуваний збій дають HTTP 200 із правилами без повторної спроби. base-v1 передає лише нормалізовані поля із замаскованими розпізнаними контактами, правила й тексти відібраних карток. Не вводьте секрети у вільний текст.
 
 ```powershell
@@ -135,3 +135,34 @@ $env:SIM_TRIAGE_PROVIDER = 'disabled'
 - Пріоритет визначається окремо. Сигнали втрати даних або порушення доступу після виключення типових заперечень дають high. Для масового збою потрібні ознаки основної функції, блокування, всіх користувачів і відсутності обходу. Часткові збої й обхід дають medium. Косметика, описки, побажання за справної роботи дають low. За браку сигналів medium. «Терміново» не підвищує пріоритет. Текст не виконується.
 - Summary — витяг зі стисканням пробілів і межею 160 символів, за відсутності опису береться назва. Порожній ввід дає other/medium та українське пояснення. Немає перекладу, гарантії мови, повного розбору заперечень чи перевірки фактів. Рецензент перевіряє зміст і можливу втрату контексту при обрізанні.
 - Пошук незалежний від прогнозу. Ключ із кінцевим * збігається з початком токена, інші лише з цілим словом. Один бал за кожен різний ключ незалежно від повторів в обох полях. Повертаються до двох додатних результатів за спаданням. За рівності account → backend → frontend → other. Без збігів тільки C-OTHER. Каталог читається відносно модуля у checkout, файл data/category_cards.json має постачатися разом з ним. Невалідний каталог зупиняє завантаження.
+
+### ЛР4 · агент і порівняння режимів
+
+У PowerShell з налаштованим SIM_DB_PATH виберіть один режим. Для зміни режиму зупиніть сервер і повторіть запуск.
+
+```powershell
+function Start-InternshipTriage {
+    param([ValidateSet('base','agent')]$Algorithm, [ValidateSet('disabled','mock')]$Provider)
+    $env:SIM_TRIAGE_ALGORITHM = $Algorithm
+    $env:SIM_TRIAGE_PROVIDER = $Provider
+    .\.venv-lr3\Scripts\python.exe -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000
+}
+Start-InternshipTriage base disabled
+# Start-InternshipTriage base mock
+# Start-InternshipTriage agent mock
+# Start-InternshipTriage agent disabled
+```
+
+У agent/disabled тільки правила, без пошуку, карток і викликів. У agent/mock провайдер пропонує дію. Код перевіряє схему і за потреби передає одну картку. Повторний lookup завершується invalid_output. При timeout другої спроби ID переданої картки зберігається. Усі режими використовують той самий POST API-27.
+
+Демонстрація обох шляхів із чергами mock без сервера та мережі:
+
+```powershell
+.\.venv-lr3\Scripts\python.exe -m pytest -v tests/api/test_triage_agent_paths.py::test_agent_api[finish]
+.\.venv-lr3\Scripts\python.exe -m pytest -v tests/api/test_triage_agent_paths.py::test_agent_api[lookup-finish]
+.\.venv-lr3\Scripts\python.exe -m pytest -v tests/unit/test_triage_agent.py tests/api/test_triage_agent_paths.py -k "repeat or timeout or failure_history or bounded"
+```
+
+[Схема й межі довіри](docs/architecture.md#агент-int-04). Правила prompt і маскування не гарантують захисту від усіх інструкцій у тексті. Дозволені дії контролює код. Реальна LLM не підключена, якість її самостійних рішень N/A.
+
+Після Git freeze та погодженого review команда `.\.venv-lr3\Scripts\python.exe -m scripts.lr4_pairs` створить reports/lr4/pairs.jsonl для двох пар без перезапису файла. Сценарні відповіді задає тільки цей скрипт. Він викликає сервіс напряму, час не охоплює HTTP або БД. До freeze для перевірки формату використовуйте лише test_pair_harness_synthetic.

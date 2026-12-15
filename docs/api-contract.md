@@ -50,7 +50,7 @@
 | API-24 | GET | `/api/v1/students/me/dashboard` | `getDashboard` | S | 200 | ЛР2/3 |
 | API-25 | POST | `/api/v1/students/me/notifications/{notification_id}/mark-read` | `markNotificationRead` | S | 200 | ЛР2/3 |
 | API-26 | POST | `/api/v1/students/me/ai/recommendations` | `recommendInternships` | S | 200 | ЛР4 |
-| API-27 | POST | `/api/v1/companies/me/internships/{internship_id}/triage` | `triageInternship` | C | 200 | ЛР4, base |
+| API-27 | POST | `/api/v1/companies/me/internships/{internship_id}/triage` | `triageInternship` | C | 200 | ЛР4, base/agent |
 
 Каталог із доповненням ЛР4 містить 27 операцій method/path (24 core, 1 health і 2 AI), 24 шаблони шляхів. CLI окремо. Історичні підрахунки ЛР1 не включають API-27.
 
@@ -3636,7 +3636,9 @@ API-09 прямий Submit: `{"initial_status":"Submitted"}` → 201 з `submitt
 
 ### API-27 — triageInternship
 
-**POST `/api/v1/companies/me/internships/{internship_id}/triage`** · FR-LR4-T01 · US-LR4-C01 · AC-LR4-C01.1–10. INT-03 реалізує base/disabled та base/mock. Усі згадки agent нижче стосуються майбутнього розширення. Загальні помилки §5. Транспорт перевіряється першим (PositiveInt у межах API-16, без тіла і query), далі Bearer, Company Representative, доступ до власної практики.
+**POST `/api/v1/companies/me/internships/{internship_id}/triage`** · FR-LR4-T01 · US-LR4-C01 · AC-LR4-C01.1–10. У INT-04 працюють base та agent із disabled або mock. Загальні помилки §5. Транспорт перевіряється першим (PositiveInt у межах API-16, без тіла і query), далі Bearer, Company Representative, доступ до власної практики.
+
+Десять публічних полів незмінні. Обмеження OpenAPI враховують порожній selected_card_ids та дві спроби агента. У першій відповіді дозволено finish або lookup_card, у другій лише finish. За повторної дії чи помилки схеми повернути invalid_output. Помилка після передачі картки не прибирає її з retrieved_card_ids. Деталі спроб, prompt_version і actions залишаються всередині сервісу.
 
 401 за відсутньої, недійсної чи простроченої сесії, 403 за іншої ролі, 422 за невалідного ID, непорожнього body або query, 404 з однаковою відповіддю для невідомої та чужої практики будь-якого статусу. До успішної перевірки ролі, параметрів та власника 0 спроб. Помилка читання БД → 500 за §5. Без write commit. Для доступної практики 200 як за успіху, так і за fallback.
 

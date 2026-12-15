@@ -164,7 +164,9 @@ def test_config(monkeypatch, tmp_path):
         AppConfig.from_env()
     monkeypatch.setenv("SIM_TRIAGE_PROVIDER", "mock")
     assert AppConfig.from_env().triage_provider == "mock"
-    for value in ("agent", "wrong"):
+    monkeypatch.setenv("SIM_TRIAGE_ALGORITHM", "agent")
+    assert AppConfig.from_env().triage_algorithm == "agent"
+    for value in ("", "wrong"):
         monkeypatch.setenv("SIM_TRIAGE_ALGORITHM", value)
         with pytest.raises(ValueError, match="ALGORITHM"):
             AppConfig.from_env()

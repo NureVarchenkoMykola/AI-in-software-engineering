@@ -15,10 +15,8 @@ class AppConfig:
     def __post_init__(self) -> None:
         if self.triage_provider not in ("disabled", "mock"):
             raise ValueError("SIM_TRIAGE_PROVIDER must be disabled or mock")
-        if self.triage_algorithm == "agent":
-            raise ValueError("SIM_TRIAGE_ALGORITHM=agent is not implemented")
-        if self.triage_algorithm != "base":
-            raise ValueError("SIM_TRIAGE_ALGORITHM must be base")
+        if self.triage_algorithm not in ("base", "agent"):
+            raise ValueError("SIM_TRIAGE_ALGORITHM must be base or agent")
         if self.db_path == Path("."):
             raise ValueError("A SQLite database file path is required")
         object.__setattr__(self, "db_path", self.db_path.absolute())

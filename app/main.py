@@ -3,6 +3,7 @@
 import sqlite3
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from functools import partial
 from pathlib import Path
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfoNotFoundError
@@ -95,8 +96,12 @@ def create_app(
     app.include_router(profile_router(settings.db_path, auth))
     factory = None
     if settings.triage_provider == "mock":
-        factory = demo_provider if triage_factory is None else triage_factory
-    triage = TriageService(CardCatalog.load(), factory)
+        factory = (
+            triage_factory
+            if triage_factory is not None
+            else partial(demo_provider, agent=settings.triage_algorithm == "agent")
+        )
+    triage = TriageService(CardCatalog.load(), factory, settings.triage_algorithm)
     app.include_router(
         triage_router(auth, InternshipService(settings.db_path, auth), triage)
     )

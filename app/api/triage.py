@@ -24,9 +24,9 @@ class TriageResponse(BaseModel):
     fallback_used: bool
     error_code: Failure | None
     needs_review: Literal[True]
-    selected_card_ids: list[str] = Field(min_length=1, max_length=2)
+    selected_card_ids: list[str] = Field(max_length=2)
     retrieved_card_ids: list[str] = Field(max_length=2)
-    provider_calls: int = Field(ge=0, le=1)
+    provider_calls: int = Field(ge=0, le=2)
     latency_ms: float = Field(ge=0, allow_inf_nan=False)
 
 
@@ -77,19 +77,21 @@ def triage_router(
             owned = internships.get(bearer_digest(request), internship_id)
         except InternshipNotFound:
             return not_found()
-        run = service.run(owned["title"], owned["description"])
+        run = service.run(
+            owned["title"], owned["description"], started=request.state.started
+        )
         response.headers.update(NO_STORE)
         return TriageResponse(
             internship_id=internship_id,
             suggestion=run.suggestion,
-            source="mock" if run.error_code is None else "rule_based",
-            fallback_used=run.error_code is not None,
+            source=run.source,
+            fallback_used=run.fallback_used,
             error_code=run.error_code,
             needs_review=True,
             selected_card_ids=run.selected_card_ids,
             retrieved_card_ids=run.retrieved_card_ids,
             provider_calls=run.provider_calls,
-            latency_ms=(perf_counter() - request.state.started) * 1000,
+            latency_ms=run.latency_ms,
         )
 
     return router

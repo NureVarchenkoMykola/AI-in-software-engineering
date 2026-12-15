@@ -47,10 +47,22 @@ def snapshot(path):
 
 
 @contextmanager
-def scenario(tmp_path, mock, *, mode="mock", empty=False):
+def scenario(tmp_path, mock, *, mode="mock", empty=False, algorithm="base"):
+    # Keep both authentication clocks frozen together, as in application_app.
+    # Triage timing uses perf_counter and remains real.
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr("app.services.auth.monotonic", lambda: 0.0)
+        with _seed_scenario(tmp_path, mock, mode, empty, algorithm) as data:
+            yield data
+
+
+@contextmanager
+def _seed_scenario(tmp_path, mock, mode, empty, algorithm):
     path = tmp_path / "triage.sqlite3"
     clock = Clock(lambda: START)
-    app = create_app(AppConfig(path, mode), clock=clock, triage_factory=lambda: mock)
+    app = create_app(
+        AppConfig(path, mode, algorithm), clock=clock, triage_factory=lambda: mock
+    )
     with TestClient(app) as client:
         owner = register(client, "owner@example.org", "Company Representative")
         if empty:
@@ -161,9 +173,10 @@ def test_empty_draft(tmp_path):
         assert not mock.prompts
 
 
-def test_denials(tmp_path):
+@pytest.mark.parametrize("algorithm", ["base", "agent"])
+def test_denials(tmp_path, algorithm):
     mock = MockLLM()
-    with scenario(tmp_path, mock) as (client, path, owner):
+    with scenario(tmp_path, mock, algorithm=algorithm) as (client, path, owner):
         foreign = register(client, "foreign@example.org", "Company Representative")
         student = register(client, "another@example.org", "Student")
         staff = SignupService(path, Clock(lambda: START))
@@ -233,7 +246,8 @@ def test_openapi(tmp_path):
     assert schema["properties"]["needs_review"]["const"] is True
 
 
-def test_provider_after_read(tmp_path, monkeypatch):
+@pytest.mark.parametrize("algorithm", ["base", "agent"])
+def test_provider_after_read(tmp_path, monkeypatch, algorithm):
     active = []
     completed = []
 
@@ -251,16 +265,25 @@ def test_provider_after_read(tmp_path, monkeypatch):
             assert completed and not active
             return super().generate(prompt)
 
-    mock = Probe(json.dumps(GOOD))
-    with scenario(tmp_path, mock, empty=True) as (client, path, owner):
+    mock = Probe(
+        json.dumps(
+            GOOD if algorithm == "base" else {"action": "finish", "suggestion": GOOD}
+        )
+    )
+    with scenario(tmp_path, mock, empty=True, algorithm=algorithm) as (
+        client,
+        path,
+        owner,
+    ):
         monkeypatch.setattr("app.services.internships.read_transaction", track)
         assert client.post(URL, headers=owner).status_code == 200
         assert len(mock.prompts) == 1
 
 
-def test_local_demo(tmp_path):
+@pytest.mark.parametrize("algorithm", ["base", "agent"])
+def test_local_demo(tmp_path, algorithm):
     path = tmp_path / "demo.sqlite3"
-    with TestClient(create_app(AppConfig(path, "mock"))) as client:
+    with TestClient(create_app(AppConfig(path, "mock", algorithm))) as client:
         owner = register(client, "demo@example.org", "Company Representative")
         assert client.post(MANAGEMENT, headers=owner, json={}).status_code == 201
         for _ in range(2):

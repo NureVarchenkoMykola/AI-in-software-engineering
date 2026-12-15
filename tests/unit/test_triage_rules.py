@@ -191,3 +191,11 @@ def test_bad_catalog():
     ):
         with pytest.raises(ValueError):
             CardCatalog.from_json(raw)
+
+
+def test_duplicate_keyword():
+    cards = json.loads((DATA / "category_cards.json").read_text(encoding="utf-8"))
+    keys = cards[0]["keywords"]
+    keys.append(keys[0])
+    with pytest.raises(ValidationError, match="Duplicate keyword"):
+        CardCatalog.from_json(json.dumps(cards).encode())
