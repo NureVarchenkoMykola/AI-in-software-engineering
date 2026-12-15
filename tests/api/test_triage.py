@@ -3,6 +3,7 @@
 import json
 import sqlite3
 from contextlib import contextmanager
+from datetime import timedelta
 
 import pytest
 from fastapi.testclient import TestClient
@@ -296,7 +297,9 @@ def test_local_demo(tmp_path, algorithm):
 def test_transport_validation_precedes_authorization(tmp_path, algorithm):
     mock = MockLLM()
     with scenario(tmp_path, mock, algorithm=algorithm) as (client, path, owner):
-        foreign = register(client, "foreign-review@example.org", "Company Representative")
+        foreign = register(
+            client, "foreign-review@example.org", "Company Representative"
+        )
         student = register(client, "student-review@example.org", "Student")
         cases = [
             ({}, f"{MANAGEMENT}/0/triage", {}),
@@ -314,3 +317,35 @@ def test_transport_validation_precedes_authorization(tmp_path, algorithm):
             assert set(response.json()) == {"code", "message"}
             assert response.json()["code"] == "VALIDATION_ERROR"
             assert not mock.prompts
+
+
+@pytest.mark.parametrize("algorithm", ["base", "agent"])
+def test_expired_session(tmp_path, monkeypatch, algorithm):
+    mock = MockLLM()
+    path = tmp_path / "expired-session.sqlite3"
+    wall = [START]
+    clock = Clock(lambda: wall[0])
+    monkeypatch.setattr("app.services.auth.monotonic", lambda: 0.0)
+
+    app = create_app(
+        AppConfig(path, "mock", algorithm),
+        clock=clock,
+        triage_factory=lambda: mock,
+    )
+    with TestClient(app) as client:
+        owner = register(client, "expired-owner@example.org", "Company Representative")
+        assert client.post(MANAGEMENT, headers=owner, json={}).status_code == 201
+
+        wall[0] = START + timedelta(hours=24, microseconds=-1)
+        assert client.get(DETAIL, headers=owner).status_code == 200
+
+        wall[0] = START + timedelta(hours=24)
+        rows = snapshot(path)
+        response = client.post(URL, headers=owner)
+
+        assert response.status_code == 401
+        assert set(response.json()) == {"code", "message"}
+        assert response.json()["code"] == "AUTH_REQUIRED"
+        assert response.headers["cache-control"] == "no-store"
+        assert not mock.prompts
+        assert snapshot(path) == rows
