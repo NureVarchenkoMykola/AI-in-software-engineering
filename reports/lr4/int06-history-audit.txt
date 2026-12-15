@@ -33,3 +33,14 @@ data/category_cards.json 9e5681516f464726575feb7d13f829fadcad5861ec38863e354d0d6
 app/ai/prompts.py 02e19c5b9c7b7aa2196fab72cfe71b6d4dc6d99501354364af77efb7589fa787
 No forced expiry. Backup and reflogs private. This file covers the reconstruction.
 Repeat object scan on final commit before pushing the named branch and lightweight team tag.
+
+Publication checkpoint 4d2c56dab1fd1a265dbc96892223ddf14d7dc4d0
+Range lab03-verified..team baseline: 208 objects, 142 blobs, 0 new pattern matches.
+Exact old credential absent. No old LR4 commits in ancestry. Forbidden paths absent.
+Remote original tag list unchanged. Remote lab04 heads absent before creation.
+Tracked worktree clean. git diff --check lab03-verified HEAD passed.
+Branch push exit 0. Explicit team tag push exit 0. No forced updates.
+git ls-remote after both pushes:
+4d2c56dab1fd1a265dbc96892223ddf14d7dc4d0 refs/heads/lab04/integration
+4d2c56dab1fd1a265dbc96892223ddf14d7dc4d0 refs/tags/lab04-team-baseline
+The delivery receipt follows the tagged commit. Team starts at the tag.
