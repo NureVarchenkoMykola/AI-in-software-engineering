@@ -20,3 +20,31 @@
 - Олександр перевіряє негативні формулювання й конфлікти в rules.py на синтетичних прикладах, звіряє картки із §2, додає власні регресійні кейси та обґрунтовані виправлення до freeze.
 - Гліб незалежно перераховує бали D01–D04, нічиї та нуль збігів, звіряє JSON. Для scripts/evaluate_triage.py перевіряє розділення еталонів, знаменники, відтворюваність SHA та синтетичний контроль метрик до TEST.
 - Марко реалізує порт і fallback, перевіряє M15-SEM після HTTP та mock. Давид перевіряє інтеграцію, гарантії незмінності, Skill та реалізує агент. Незалежні рецензенти за таблицею вище.
+
+## INT-03 · повідомлення для паралельної перевірки
+
+Виконані в сесії Давида реалізації — спільна AI-assisted чернетка. Наведені нижче повідомлення замінюють завдання INT-02 за актуальним станом. Усі особисті внески і незалежні рішення PENDING. Повідомлення не надсилалися.
+
+### Публікація координатором
+
+Після окремого дозволу повторити перевірку на момент публікації. Під час INT-03 git ls-remote не показав refs/heads/lab04/integration. Якщо гілка з’явилася, спершу отримати її та порівняти історію, зупинитися за розходження. Не застосовувати force. Перевірити SHA і склад комітів, врахувати локальні шляхи в логах pytest.
+
+```powershell
+git status -sb
+git log --oneline lab03-verified..HEAD
+git ls-remote origin refs/heads/lab04/integration
+git push -u origin lab04/integration
+git ls-remote origin refs/heads/lab04/integration
+```
+
+Команда push лише рекомендована. Команда починає роботу після підтвердження спільного SHA. Кожен робить git fetch origin та git switch -c <своя-гілка> origin/lab04/integration у чистому checkout, звіряє git rev-parse HEAD. Команди python нижче виконувати через .\.venv-lr3\Scripts\python.exe. У кожному повідомленні дозволені лише перелічені файли для змін. Перевіряти запропоновані зміни через git diff --check та Ruff. Особисто записати SHA, diff, команди, час, вихід і обмеження. Не створювати формальний коміт без змістовних змін.
+
+**Микола · lab04/api.** Перевір API-27 за ролями, ownership, DTO і збереження API-26. Дозволені app/api/triage.py, app/services/triage.py, tests/api/test_triage.py, docs/api-contract.md. Виконай python -m pytest -q tests/api/test_triage.py tests/api/test_a01_review_regressions.py. Додай власний сценарій або виправ доведений дефект. Надай результати HTTP, зіставлення OpenAPI та SHA. Приймання потребує 401/403/404/422 без викликів, 200 для власника та незмінного старого контракту.
+
+**Олександр · lab04/rules.** Перевір app/ai/rules.py, app/ai/cards.py, data/category_cards.json, tests/unit/test_triage_rules.py, змінюй лише їх. Виконай python -m pytest -q tests/unit/test_triage_rules.py. Додай синтетичний випадок заперечення або дубльованого ключа. Надай розбір одного конфлікту, докази детермінізму Top-2 і повтору DEV. Потрібна відповідність §2 без налаштування на TEST.
+
+**Марко · lab04/provider.** Перевір app/ai/adapter.py, app/ai/base.py, app/ai/prompts.py, tests/unit/test_triage_provider.py. Змінюй лише ці файли. Виконай python -m pytest -q tests/unit/test_triage_provider.py tests/api/test_triage_semantics.py. Подай таблицю очікуваних та фактичних спроб, меж 4096/4097 і кодів fallback. Приймання потребує відсутності retry, передачі валідного account/high у M15-SEM і відхилення пошкодженого JSON.
+
+**Гліб · lab04/evaluation.** Дозволені scripts/lr4_dev.py, scripts/evaluate_triage.py, tests/unit/test_triage_metrics.py, reports/lr4/dev-baseline.json. Виконай python -m scripts.lr4_dev і git diff -- reports/lr4/dev-baseline.json. Перерахуй бали вручну та підготуй оцінювач на синтетичних даних. Після створення тестів виконай python -m pytest -q tests/unit/test_triage_metrics.py. Доказ — збіг 4/4 за трьома DEV-метриками, перевірені знаменники і відсутність ID та еталонів у вході. До freeze не запускати TEST.
+
+**Давид · lab04/agent-qa.** Дозволені tests/api/test_triage_semantics.py, tests/api/test_triage_safety.py, app/ai/agent.py, tests/unit/test_triage_agent.py. Виконай python -m pytest -q tests/api/test_triage.py tests/api/test_triage_semantics.py. Перевір M15-SEM і дев’ять таблиць, надай різницю знімків без приватних даних та рішення. У наступному етапі підготуй два шляхи агента і тести максимум одного читання й двох викликів. Позначай агентні перевірки PENDING до виконання.

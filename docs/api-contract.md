@@ -50,7 +50,7 @@
 | API-24 | GET | `/api/v1/students/me/dashboard` | `getDashboard` | S | 200 | ЛР2/3 |
 | API-25 | POST | `/api/v1/students/me/notifications/{notification_id}/mark-read` | `markNotificationRead` | S | 200 | ЛР2/3 |
 | API-26 | POST | `/api/v1/students/me/ai/recommendations` | `recommendInternships` | S | 200 | ЛР4 |
-| API-27 | POST | `/api/v1/companies/me/internships/{internship_id}/triage` | `triageInternship` | C | 200 | ЛР4, заплановано |
+| API-27 | POST | `/api/v1/companies/me/internships/{internship_id}/triage` | `triageInternship` | C | 200 | ЛР4, base |
 
 Каталог із доповненням ЛР4 містить 27 операцій method/path (24 core, 1 health і 2 AI), 24 шаблони шляхів. CLI окремо. Історичні підрахунки ЛР1 не включають API-27.
 
@@ -3636,7 +3636,7 @@ API-09 прямий Submit: `{"initial_status":"Submitted"}` → 201 з `submitt
 
 ### API-27 — triageInternship
 
-**POST `/api/v1/companies/me/internships/{internship_id}/triage`** · FR-LR4-T01 · US-LR4-C01 · AC-LR4-C01.1–10. Контракт для INT-03, маршрут ще не зареєстровано. Правила транспорту й помилок §5. Bearer, лише Company Representative. PositiveInt у межах API-16. Тіла і query немає.
+**POST `/api/v1/companies/me/internships/{internship_id}/triage`** · FR-LR4-T01 · US-LR4-C01 · AC-LR4-C01.1–10. INT-03 реалізує base/disabled та base/mock. Усі згадки agent нижче стосуються майбутнього розширення. Загальні помилки §5. Транспорт перевіряється першим (PositiveInt у межах API-16, без тіла і query), далі Bearer, Company Representative, доступ до власної практики.
 
 401 за відсутньої, недійсної чи простроченої сесії, 403 за іншої ролі, 422 за невалідного ID, непорожнього body або query, 404 з однаковою відповіддю для невідомої та чужої практики будь-якого статусу. До успішної перевірки ролі, параметрів та власника 0 спроб. Помилка читання БД → 500 за §5. Без write commit. Для доступної практики 200 як за успіху, так і за fallback.
 
@@ -3672,7 +3672,7 @@ API-09 прямий Submit: `{"initial_status":"Submitted"}` → 201 з `submitt
 | selected_card_ids | Base завжди повертає локальний Top-2 за AC .6, включно з disabled. Agent завжди [] навіть після lookup |
 | retrieved_card_ids | Лише ID карток, текст яких передано в спробі, у порядку передачі. Base/mock дорівнює selected навіть за timeout. Disabled та негайний finish дають []. Agent після другого запиту містить один ID |
 | provider_calls | Ціле число спроб включно зі збоями. Disabled 0, mock/base 1, mock/agent 1 або 2. Жодних retry |
-| latency_ms | Виміряна невід’ємна тривалість обробки у мс за монотонним годинником від входу до побудови відповіді |
+| latency_ms | Невід’ємне число мс за perf_counter від входу в обробник маршруту перед перевіркою параметрів до побудови DTO включно з авторизацією, БД та сервісом, без серіалізації HTTP і транспорту |
 
 Дозволені ID C-ACCOUNT, C-BACKEND, C-FRONTEND, C-OTHER без дублікатів. Disabled в обох алгоритмах → rule_based, true, disabled, 0 спроб і retrieved_card_ids=[]. Для порожньої чернетки правила за AC .5, у mock сценарій має передбачати таку саму пораду. Семантична незгода сама по собі не запускає fallback. Дії агента до відповіді не включаються. Жодних змін статусу, опису, пріоритету чи інших даних.
 

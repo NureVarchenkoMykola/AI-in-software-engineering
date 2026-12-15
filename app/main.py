@@ -13,17 +13,22 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException
 
+from app.ai.adapter import demo_provider
+from app.ai.cards import CardCatalog
 from app.api.applications import application_router
 from app.api.auth import signup_router
 from app.api.http import handle_http_exception
 from app.api.internships import internship_router
 from app.api.notifications import notification_router
 from app.api.profile import profile_router
+from app.api.triage import triage_router
 from app.clock import Clock
 from app.config import AppConfig
 from app.data.db import initialize_db
 from app.data.uow import read_transaction
 from app.services.auth import SignupService
+from app.services.internships import InternshipService
+from app.services.triage import ProviderFactory, TriageService
 
 _NO_STORE = {"Cache-Control": "no-store"}
 
@@ -58,7 +63,12 @@ async def _has_unexpected_input(request: Request) -> bool:
     return False
 
 
-def create_app(config: AppConfig | None = None, *, clock: Clock | None = None) -> FastAPI:
+def create_app(
+    config: AppConfig | None = None,
+    *,
+    clock: Clock | None = None,
+    triage_factory: ProviderFactory | None = None,
+) -> FastAPI:
     """Build the app. SQLite is initialized only when its lifespan starts."""
     settings = AppConfig.from_env() if config is None else config
     app_clock = Clock() if clock is None else clock
@@ -83,6 +93,13 @@ def create_app(config: AppConfig | None = None, *, clock: Clock | None = None) -
     app.include_router(internship_router(settings.db_path, auth))
     app.include_router(notification_router(settings.db_path, auth))
     app.include_router(profile_router(settings.db_path, auth))
+    factory = None
+    if settings.triage_provider == "mock":
+        factory = demo_provider if triage_factory is None else triage_factory
+    triage = TriageService(CardCatalog.load(), factory)
+    app.include_router(
+        triage_router(auth, InternshipService(settings.db_path, auth), triage)
+    )
 
     @app.get(
         "/health",
@@ -103,12 +120,14 @@ def create_app(config: AppConfig | None = None, *, clock: Clock | None = None) -
             return _error(500, "INTERNAL_ERROR", "Внутрішня помилка системи")
         try:
             _check_database(settings.db_path)
-        except (OSError, sqlite3.Error, RuntimeError):
+        except OSError, sqlite3.Error, RuntimeError:
             return _error(500, "INTERNAL_ERROR", "Внутрішня помилка системи")
         try:
             app_clock.kyiv_date()
-        except (ValueError, ZoneInfoNotFoundError):
-            return _error(500, "CLOCK_UNSAFE", "Тимчасово неможливо безпечно виконати операцію")
+        except ValueError, ZoneInfoNotFoundError:
+            return _error(
+                500, "CLOCK_UNSAFE", "Тимчасово неможливо безпечно виконати операцію"
+            )
         response.headers.update(_NO_STORE)
         return HealthResponse()
 

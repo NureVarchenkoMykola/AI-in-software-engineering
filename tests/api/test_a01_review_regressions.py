@@ -26,7 +26,9 @@ M11_OPENAPI = "16cc2bd37f38bee528d0298e84d468408d4123903e8db48b822cd6983333e1d8"
 M12_OPENAPI = "7b6532add433c380345b34258d2646a8c780b45bf0ce53b58c663b1b38534b51"
 
 
-@pytest.mark.parametrize("method", ["list_company_internships", "moderation_queue", "catalogue"])
+@pytest.mark.parametrize(
+    "method", ["list_company_internships", "moderation_queue", "catalogue"]
+)
 def test_internship_service_return_annotations(method):
     hints = get_type_hints(getattr(InternshipService, method))
     assert hints["return"] == list[dict[str, object]]
@@ -39,16 +41,35 @@ def test_api_modules_import_and_openapi_matches_ai_draft(tmp_path):
     assert isinstance(app, FastAPI)
     document = app.openapi()
     paths = document["paths"]
+    # Project API-27 out, then prove the entire INT-02 contract is intact.
+    triage = paths.pop("/api/v1/companies/me/internships/{internship_id}/triage")
+    assert set(triage) == {"post"}
+    assert triage["post"]["operationId"] == "triageInternship"
+    for name in ("Category", "Priority", "Failure", "Suggestion", "TriageResponse"):
+        assert document["components"]["schemas"].pop(name)
+    snapshot = json.dumps(document, sort_keys=True).encode("utf-8")
+    assert (
+        hashlib.sha256(snapshot).hexdigest()
+        == "23746f523f1704f9896051197458703da453b2ee9b8d2491cd754c16d766eb78"
+    )
     for path, method, operation_id in (
         ("/api/v1/students/me/dashboard", "get", "getDashboard"),
-        ("/api/v1/students/me/notifications/{notification_id}/mark-read", "post", "markNotificationRead"),
+        (
+            "/api/v1/students/me/notifications/{notification_id}/mark-read",
+            "post",
+            "markNotificationRead",
+        ),
     ):
         path_item = paths[path]
         assert path_item.pop(method)["operationId"] == operation_id
         if not path_item:
             del paths[path]
     schemas = document["components"]["schemas"]
-    for name in ("DashboardRepresentation", "NotificationRepresentation", "NotificationReadResult"):
+    for name in (
+        "DashboardRepresentation",
+        "NotificationRepresentation",
+        "NotificationReadResult",
+    ):
         assert schemas.pop(name)["title"] == name
     snapshot = json.dumps(document, sort_keys=True).encode("utf-8")
     assert hashlib.sha256(snapshot).hexdigest() == M12_OPENAPI
@@ -80,8 +101,14 @@ def test_api_modules_import_and_openapi_matches_ai_draft(tmp_path):
     parameters = paths[own_application]["get"]["parameters"]
     view = next(parameter for parameter in parameters if parameter["name"] == "view")
     assert view == {
-        "name": "view", "in": "query", "required": False,
-        "schema": {"type": "string", "enum": ["details", "resume"], "default": "details"},
+        "name": "view",
+        "in": "query",
+        "required": False,
+        "schema": {
+            "type": "string",
+            "enum": ["details", "resume"],
+            "default": "details",
+        },
     }
     view.update(required=True, schema={"type": "string", "enum": ["resume"]})
     snapshot = json.dumps(document, sort_keys=True).encode("utf-8")
@@ -97,7 +124,9 @@ def test_api_modules_import_and_openapi_matches_ai_draft(tmp_path):
             del paths[path]
     details = schemas.pop("StudentApplicationDetails")
     history = schemas.pop("HistoryEvent")
-    assert details["properties"]["history"]["items"] == {"$ref": "#/components/schemas/HistoryEvent"}
+    assert details["properties"]["history"]["items"] == {
+        "$ref": "#/components/schemas/HistoryEvent"
+    }
     assert set(history["required"]) == {"new_status", "changed_at", "initiator_role"}
     snapshot = json.dumps(document, sort_keys=True).encode("utf-8")
     assert hashlib.sha256(snapshot).hexdigest() == AI_DRAFT_OPENAPI
@@ -127,8 +156,13 @@ def test_application_command_preserves_lookup_validation_and_conflict_priority(d
         (url, other, {}, 404, "NOT_FOUND"),
         (missing, student, {}, 404, "NOT_FOUND"),
         (url, student, COMMAND | {"target_status": "Unknown"}, 422, "VALIDATION_ERROR"),
-        (url, student, {"expected_status": "Submitted", "target_status": "Withdrawn"},
-         409, "STALE_STATE"),
+        (
+            url,
+            student,
+            {"expected_status": "Submitted", "target_status": "Withdrawn"},
+            409,
+            "STALE_STATE",
+        ),
         (url, student, COMMAND | {"target_status": "Withdrawn"}, 409, "STATE_CONFLICT"),
     )
     for endpoint, headers, payload, status, code in cases:
