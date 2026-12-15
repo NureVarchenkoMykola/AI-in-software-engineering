@@ -2,7 +2,6 @@
 
 import json
 from dataclasses import asdict
-from pathlib import Path
 
 from app.ai.adapter import MockLLM
 from app.ai.cards import CardCatalog
@@ -28,6 +27,30 @@ SCENARIOS = {
 }
 
 
+def trace(run):
+    return (
+        {
+            key: getattr(run, key)
+            for key in (
+                "algorithm",
+                "provider",
+                "prompt_version",
+                "source",
+                "fallback_used",
+                "error_code",
+                "actions",
+                "selected_card_ids",
+                "retrieved_card_ids",
+                "provider_calls",
+                "latency_ms",
+                "raw_valid",
+            )
+        }
+        | run.suggestion.model_dump()
+        | {"attempts": [asdict(a) for a in run.attempts]}
+    )
+
+
 def pair(
     identifier: str, title: str, description: str, catalog: CardCatalog
 ) -> list[dict]:
@@ -44,42 +67,16 @@ def pair(
         results.append(
             {
                 "id": identifier,
-                "algorithm": run.algorithm,
-                "provider": run.provider,
-                "prompt_version": run.prompt_version,
-                **run.suggestion.model_dump(),
-                "source": run.source,
-                "fallback_used": run.fallback_used,
-                "error_code": run.error_code,
-                "actions": run.actions,
-                "selected_card_ids": run.selected_card_ids,
-                "retrieved_card_ids": run.retrieved_card_ids,
-                "provider_calls": run.provider_calls,
-                "latency_ms": run.latency_ms,
-                "attempts": [asdict(a) for a in run.attempts],
+                **trace(run),
+                "card_phrase": catalog.lookup(card_id).text if card_id else None,
             }
         )
     return results
 
 
-def main():
-    root = Path(__file__).resolve().parents[1]
-    catalog = CardCatalog.load()
-    rows = {}
-    with (root / "data/triage-test.jsonl").open(encoding="utf-8") as source:
-        for line in source:
-            row = json.loads(line)
-            if row["id"] in SCENARIOS:
-                rows[row["id"]] = row["title"], row["description"]
-            if len(rows) == len(SCENARIOS):
-                break
-    records = [result for key in SCENARIOS for result in pair(key, *rows[key], catalog)]
-    with (root / "reports/lr4/pairs.jsonl").open(
-        "x", encoding="utf-8", newline="\n"
-    ) as out:
-        for record in records:
-            out.write(json.dumps(record, ensure_ascii=False) + "\n")
-
-
 if __name__ == "__main__":
-    main()
+    import sys
+
+    from scripts.evaluate_triage import main
+
+    main([*sys.argv[1:], "--dataset", "pairs", "--provider", "mock"])

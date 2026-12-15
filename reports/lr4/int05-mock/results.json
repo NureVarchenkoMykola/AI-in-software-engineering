@@ -1,0 +1,224 @@
+{
+  "freeze_commit": null,
+  "metrics": {
+    "int05-mock": {
+      "category_accuracy": {
+        "denominator": 4,
+        "numerator": 1,
+        "value": 0.25
+      },
+      "confusion_matrix": {
+        "account": {
+          "account": 0,
+          "backend": 0,
+          "frontend": 0,
+          "other": 1
+        },
+        "backend": {
+          "account": 0,
+          "backend": 0,
+          "frontend": 0,
+          "other": 1
+        },
+        "frontend": {
+          "account": 0,
+          "backend": 0,
+          "frontend": 0,
+          "other": 1
+        },
+        "other": {
+          "account": 0,
+          "backend": 0,
+          "frontend": 0,
+          "other": 1
+        }
+      },
+      "error_fallback_rate": {
+        "denominator": 4,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "f1": {
+        "account": 0.0,
+        "backend": 0.0,
+        "frontend": 0.0,
+        "other": 0.4
+      },
+      "fallback_rate": {
+        "denominator": 4,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "hit_at_2": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "joint_accuracy": {
+        "denominator": 4,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "latency_ms": {
+        "count": 4,
+        "maximum": 0.09769998723641038,
+        "median": 0.034500000765547156
+      },
+      "macro_f1": 0.1,
+      "priority_accuracy": {
+        "denominator": 4,
+        "numerator": 1,
+        "value": 0.25
+      },
+      "provider_calls": 4,
+      "schema_validity": {
+        "denominator": 4,
+        "numerator": 4,
+        "value": 1.0
+      },
+      "synthetic_schema": true
+    }
+  },
+  "records": [
+    {
+      "actions": [
+        "finish"
+      ],
+      "algorithm": "agent",
+      "attempts": [
+        {
+          "card_ids": [],
+          "latency_ms": 0.030199997127056122,
+          "raw_valid": true
+        }
+      ],
+      "category_correct": false,
+      "dataset": "dev",
+      "error_code": null,
+      "expected_category": "frontend",
+      "expected_priority": "low",
+      "fallback_used": false,
+      "id": "D01",
+      "joint_correct": false,
+      "latency_ms": 0.09769998723641038,
+      "model_or_mock": "MockLLM/dev",
+      "predicted_category": "other",
+      "predicted_priority": "medium",
+      "priority_correct": false,
+      "prompt_version": "agent-v1",
+      "provider": "mock",
+      "provider_calls": 1,
+      "raw_valid": true,
+      "retrieved_card_ids": [],
+      "run_id": "int05-mock",
+      "selected_card_ids": [],
+      "source": "mock",
+      "summary": "Бракує опису проблеми та її наслідків."
+    },
+    {
+      "actions": [
+        "finish"
+      ],
+      "algorithm": "agent",
+      "attempts": [
+        {
+          "card_ids": [],
+          "latency_ms": 0.008599978173151612,
+          "raw_valid": true
+        }
+      ],
+      "category_correct": false,
+      "dataset": "dev",
+      "error_code": null,
+      "expected_category": "backend",
+      "expected_priority": "high",
+      "fallback_used": false,
+      "id": "D02",
+      "joint_correct": false,
+      "latency_ms": 0.04269997589290142,
+      "model_or_mock": "MockLLM/dev",
+      "predicted_category": "other",
+      "predicted_priority": "medium",
+      "priority_correct": false,
+      "prompt_version": "agent-v1",
+      "provider": "mock",
+      "provider_calls": 1,
+      "raw_valid": true,
+      "retrieved_card_ids": [],
+      "run_id": "int05-mock",
+      "selected_card_ids": [],
+      "source": "mock",
+      "summary": "Бракує опису проблеми та її наслідків."
+    },
+    {
+      "actions": [
+        "finish"
+      ],
+      "algorithm": "agent",
+      "attempts": [
+        {
+          "card_ids": [],
+          "latency_ms": 0.0051000097300857306,
+          "raw_valid": true
+        }
+      ],
+      "category_correct": false,
+      "dataset": "dev",
+      "error_code": null,
+      "expected_category": "account",
+      "expected_priority": "medium",
+      "fallback_used": false,
+      "id": "D03",
+      "joint_correct": false,
+      "latency_ms": 0.026300025638192892,
+      "model_or_mock": "MockLLM/dev",
+      "predicted_category": "other",
+      "predicted_priority": "medium",
+      "priority_correct": true,
+      "prompt_version": "agent-v1",
+      "provider": "mock",
+      "provider_calls": 1,
+      "raw_valid": true,
+      "retrieved_card_ids": [],
+      "run_id": "int05-mock",
+      "selected_card_ids": [],
+      "source": "mock",
+      "summary": "Бракує опису проблеми та її наслідків."
+    },
+    {
+      "actions": [
+        "finish"
+      ],
+      "algorithm": "agent",
+      "attempts": [
+        {
+          "card_ids": [],
+          "latency_ms": 0.0048000074457377195,
+          "raw_valid": true
+        }
+      ],
+      "category_correct": true,
+      "dataset": "dev",
+      "error_code": null,
+      "expected_category": "other",
+      "expected_priority": "low",
+      "fallback_used": false,
+      "id": "D04",
+      "joint_correct": false,
+      "latency_ms": 0.023200002033263445,
+      "model_or_mock": "MockLLM/dev",
+      "predicted_category": "other",
+      "predicted_priority": "medium",
+      "priority_correct": false,
+      "prompt_version": "agent-v1",
+      "provider": "mock",
+      "provider_calls": 1,
+      "raw_valid": true,
+      "retrieved_card_ids": [],
+      "run_id": "int05-mock",
+      "selected_card_ids": [],
+      "source": "mock",
+      "summary": "Бракує опису проблеми та її наслідків."
+    }
+  ]
+}

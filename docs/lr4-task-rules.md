@@ -1,13 +1,15 @@
 # Олександр · LR4 · lab04/rules
 
-Виконай один обмежений етап у Student Internship Manager. Спільний baseline INT-03 — `2bacf4d77c9733f36fe501751043e82615220ba4`. Починай після публікації цього SHA у lab04/integration. Працюй у чистому checkout без перезапису чужих змін. Запускай у PowerShell з кореня. Якщо гілку вже створено, перевір її стан замість повторного створення.
+Виконай один обмежений етап у Student Internship Manager. Спільний baseline INT-05. Починай після публікації й звір повний SHA з протоколом Давида. Працюй у чистому checkout без перезапису чужих змін. Запускай у PowerShell з кореня. Якщо гілку вже створено, перевір її стан замість повторного створення.
 
 ```powershell
 git status -sb
 git fetch origin
-git merge-base --is-ancestor 2bacf4d77c9733f36fe501751043e82615220ba4 origin/lab04/integration
+$base = git log -1 --format=%H --fixed-strings --grep='feat(lr4): add evaluation harness, reproducible metrics and security verification' origin/lab04/integration
+if (!$base -or $base -ne (Read-Host 'INT-05 SHA від Давида')) { throw 'Baseline mismatch' }
+git merge-base --is-ancestor $base origin/lab04/integration
 if ($LASTEXITCODE) { throw 'Baseline unavailable' }
-git switch -c lab04/rules 2bacf4d77c9733f36fe501751043e82615220ba4
+git switch -c lab04/rules $base
 git rev-parse HEAD
 ```
 
@@ -26,4 +28,4 @@ git status -sb
 
 У звіті вкажи baseline, свій SHA, дозволені й змінені файли, гіпотезу, фактичні результати, команди, час, warnings, exit codes, очищений stdout і межі висновків. Відокрем пропозиції Codex від особистого рішення. Не вигадуй приймання.
 
-Після перевірки diff та дозволу автора додай лише перевірені зміни через git add -- з конкретними шляхами, виконай git diff --cached --check і створи змістовний локальний коміт. За відсутності змін передай звіт без порожнього коміту. Після явного дозволу на публікацію виконай `git push -u origin lab04/rules`. Відкрий PR із lab04/rules у lab04/integration, додай докази й запроси рецензента. Незалежний рецензент — Гліб. Звір конфлікти з INT-04 перед злиттям, не перезаписуй роботу над агентом. Не зливай PR самостійно.
+Після перевірки diff та дозволу автора додай лише перевірені зміни через git add -- з конкретними шляхами, виконай git diff --cached --check і створи змістовний локальний коміт. За відсутності змін передай звіт без порожнього коміту. Після явного дозволу на публікацію виконай `git push -u origin lab04/rules`. Відкрий PR із lab04/rules у lab04/integration, додай докази й запроси рецензента. Незалежний рецензент — Гліб. Звір конфлікти з integration перед злиттям, не перезаписуй роботу над агентом. Не зливай PR самостійно.

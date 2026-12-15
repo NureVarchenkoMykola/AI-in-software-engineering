@@ -165,4 +165,6 @@ Start-InternshipTriage base disabled
 
 [Схема й межі довіри](docs/architecture.md#агент-int-04). Правила prompt і маскування не гарантують захисту від усіх інструкцій у тексті. Дозволені дії контролює код. Реальна LLM не підключена, якість її самостійних рішень N/A.
 
-Після Git freeze та погодженого review команда `.\.venv-lr3\Scripts\python.exe -m scripts.lr4_pairs` створить reports/lr4/pairs.jsonl для двох пар без перезапису файла. Сценарні відповіді задає тільки цей скрипт. Він викликає сервіс напряму, час не охоплює HTTP або БД. До freeze для перевірки формату використовуйте лише test_pair_harness_synthetic.
+## LR4-INT-05 · офлайн-оцінювання
+
+З кореня виконайте `.\.venv-lr3\Scripts\python.exe -m scripts.evaluate_triage --dataset dev --run-id local-dev`. Оберіть новий run-id для кожного запуску. [План, параметри CLI й freeze](docs/lr4-evaluation-plan.md) · [Аудит](docs/lr4-security-review.md) · [Завдання команди](docs/lr4-team-plan.md). TEST, фінальні пари й контрольні A1–A4 очікують рев’ю та freeze. Старий вхід scripts.lr4_pairs використовує ту саму перевірку.
