@@ -290,3 +290,27 @@ def test_local_demo(tmp_path, algorithm):
             result = checked_post(client, path, owner).json()
             assert result["source"] == "mock" and result["provider_calls"] == 1
             assert result["suggestion"]["category"] == "other"
+
+
+@pytest.mark.parametrize("algorithm", ["base", "agent"])
+def test_transport_validation_precedes_authorization(tmp_path, algorithm):
+    mock = MockLLM()
+    with scenario(tmp_path, mock, algorithm=algorithm) as (client, path, owner):
+        foreign = register(client, "foreign-review@example.org", "Company Representative")
+        student = register(client, "student-review@example.org", "Student")
+        cases = [
+            ({}, f"{MANAGEMENT}/0/triage", {}),
+            ({}, URL, {"json": {}}),
+            ({}, URL, {"params": {"q": "x"}}),
+            (student, f"{MANAGEMENT}/0/triage", {}),
+            (foreign, URL, {"json": {}}),
+            (foreign, URL, {"params": {"q": "x"}}),
+        ]
+        for headers, url, options in cases:
+            response = checked_post(
+                client, path, owner, headers=headers, url=url, **options
+            )
+            assert response.status_code == 422
+            assert set(response.json()) == {"code", "message"}
+            assert response.json()["code"] == "VALIDATION_ERROR"
+            assert not mock.prompts
