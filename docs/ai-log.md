@@ -770,3 +770,10 @@ Integrated PRs #8, #10, #9, #11 and #12 with original histories. Verified manife
 ### LR3-FAST-07 — G10 closure
 
 Integrated PR #13 at 83d0a783394a61c6fff99fd30b1e22c7bce3f206 and verified 9/9 package hashes. On 14.12.2026 Mykola Varchenko personally accepted reviewed SHA 9377a9224b20b62a5749e91323f3e9760d20e966 with documented limitations, 11 PASS and 2 PASS WITH DOCUMENTED LIMITATION. Coordinator David Tavdgiridze accepted G10 on that basis. G10-LIM-01 remains NOT FULLY VERIFIED (593/595 historic and final entries). G10-LIM-02 records the shared Ruff checkout and its traceability limit. This closure commit records the decision for the reviewed SHA. No regression, Bandit or coverage reruns. G1–G9 CLOSED and G10 CLOSED — ACCEPTED WITH DOCUMENTED LIMITATIONS. [Review](evidence/team/mykola-lr3-final-review.md) · [Manifest](../reports/lr3/team/mykola-final-review/SHA256SUMS) · [PR #13](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/pull/13).
+
+
+## LR4-INT-01 · 15.12.2026 · READY FOR REVIEW
+
+Запит Тавдгірідзе Давида — перевірити baseline, T1, методичку та дані, спроєктувати адаптацію ЛР4 для п’яти учасників без реалізації. Асистент підтвердив annotated lab03-verified → 3381a23422445dc7bdc8b8daedb862295233c723 і створив локальну lab04/integration. [T1](lr4-environment.md) у .venv-lr3 — 354 passed, 0 failed/skipped, 231.89 с, у .venv — 354 passed, 243.01 с. Обидва exit 0, по одному StarletteDeprecationWarning. Перевірено та імпортовано 4 + 20 JSONL без зміни еталонів. Оцінювання не запускалося.
+
+[Аудит](lr4-repository-audit.md) виявив відсутність §12 і відмінність FR-08 та US-09 від тріажу. [Пропозиція](lr4-contract-proposal.md) — окремий read-only POST для власної практики компанії, без змін API-26. [План](lr4-implementation-plan.md) описує майбутній M15 для internship-slice v1 та негативний семантичний тест. Skill тільки проаналізовано. [Розподіл](lr4-team-plan.md) попередній. Рішення щодо сутності, доступу, маршруту, порожніх полів і меж US-09, рішення студента та незалежне рев’ю PENDING.
