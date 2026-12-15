@@ -63,7 +63,7 @@ def current(ref):
         commit=sha,
         trees={
             p: git("rev-parse", f"{sha}:{p}").decode().strip()
-            for p in ("app", "tests", "scripts")
+            for p in ("app", "tests", "scripts", "data")
         },
         sha256=hashes,
         prompts=[BASE_VERSION, AGENT_VERSION],
@@ -71,6 +71,12 @@ def current(ref):
         sqlite=sqlite3.sqlite_version,
         dependencies={d.name: d.version for d in distributions()},
         provider={"disabled": 0, "mock": {"base": 1, "agent": 2}, "external": False},
+        scope={
+            "test": "20 open teaching cases, base/disabled",
+            "pairs": "two scripted base and agent comparisons",
+            "security": "one control and four scripted API variants",
+            "limitations": "No blind holdout, external LLM or human summary scores",
+        },
         commands=COMMANDS,
     )
 
