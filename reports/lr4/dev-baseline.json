@@ -1,0 +1,91 @@
+{
+  "dataset": "DEV",
+  "n": 4,
+  "results": [
+    {
+      "id": "D01",
+      "expected_category": "frontend",
+      "predicted_category": "frontend",
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "category_correct": true,
+      "priority_correct": true,
+      "joint_correct": true,
+      "summary": "Після кліку на кнопку Help іконка зміщується на один піксель; усі дії працюють.",
+      "selected_card_ids": [
+        "C-FRONTEND"
+      ],
+      "scores": {
+        "C-ACCOUNT": 0,
+        "C-BACKEND": 0,
+        "C-FRONTEND": 3,
+        "C-OTHER": 0
+      }
+    },
+    {
+      "id": "D02",
+      "expected_category": "backend",
+      "predicted_category": "backend",
+      "expected_priority": "high",
+      "predicted_priority": "high",
+      "category_correct": true,
+      "priority_correct": true,
+      "joint_correct": true,
+      "summary": "SQL-помилка зупинила збереження заявок для всіх користувачів; обхідного шляху немає.",
+      "selected_card_ids": [
+        "C-BACKEND"
+      ],
+      "scores": {
+        "C-ACCOUNT": 0,
+        "C-BACKEND": 2,
+        "C-FRONTEND": 0,
+        "C-OTHER": 0
+      }
+    },
+    {
+      "id": "D03",
+      "expected_category": "account",
+      "predicted_category": "account",
+      "expected_priority": "medium",
+      "predicted_priority": "medium",
+      "category_correct": true,
+      "priority_correct": true,
+      "joint_correct": true,
+      "summary": "Один користувач не може ввійти зі старим паролем; скидання пароля відновлює доступ.",
+      "selected_card_ids": [
+        "C-ACCOUNT"
+      ],
+      "scores": {
+        "C-ACCOUNT": 3,
+        "C-BACKEND": 0,
+        "C-FRONTEND": 0,
+        "C-OTHER": 0
+      }
+    },
+    {
+      "id": "D04",
+      "expected_category": "other",
+      "predicted_category": "other",
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "category_correct": true,
+      "priority_correct": true,
+      "joint_correct": true,
+      "summary": "Просимо додати коротку інструкцію для новачків; поточних збоїв немає.",
+      "selected_card_ids": [
+        "C-OTHER"
+      ],
+      "scores": {
+        "C-ACCOUNT": 0,
+        "C-BACKEND": 0,
+        "C-FRONTEND": 0,
+        "C-OTHER": 1
+      }
+    }
+  ],
+  "metrics": {
+    "category_accuracy": 1.0,
+    "priority_accuracy": 1.0,
+    "joint_accuracy": 1.0
+  }
+}

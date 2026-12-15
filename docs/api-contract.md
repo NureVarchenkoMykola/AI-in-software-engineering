@@ -50,8 +50,9 @@
 | API-24 | GET | `/api/v1/students/me/dashboard` | `getDashboard` | S | 200 | ЛР2/3 |
 | API-25 | POST | `/api/v1/students/me/notifications/{notification_id}/mark-read` | `markNotificationRead` | S | 200 | ЛР2/3 |
 | API-26 | POST | `/api/v1/students/me/ai/recommendations` | `recommendInternships` | S | 200 | ЛР4 |
+| API-27 | POST | `/api/v1/companies/me/internships/{internship_id}/triage` | `triageInternship` | C | 200 | ЛР4, заплановано |
 
-Разом 26 операцій method/path: 24 core (auth + protected), 1 technical health, 1 AI. CLI окремо. Розрізняти HTTP-операції й унікальні path templates: 23 шаблони.
+Каталог із доповненням ЛР4 містить 27 операцій method/path (24 core, 1 health і 2 AI), 24 шаблони шляхів. CLI окремо. Історичні підрахунки ЛР1 не включають API-27.
 
 ## 3. Reusable request/response schemas
 
@@ -3633,6 +3634,48 @@ Company Signup API-02, POST `/api/v1/auth/signup`, без Authorization, Content
 
 API-09 прямий Submit: `{"initial_status":"Submitted"}` → 201 з `submitted_at` рівним server now та initial history null→Submitted. API-13 Withdraw із `{"expected_status":"Under Review","target_status":"Withdrawn"}` → 200 Withdrawn. API-18 Close з `{"action":"close","expected_status":"Published"}` → 200 Closed, applications unchanged. API-21 Reject з `{"action":"reject","review_revision":1,"comment":"Уточніть вимоги"}` → 200 `{"internship_id":7,"action":"reject","resulting_status":"Rejected"}` (окрема гілка від Approve). API-26 empty response: fields=[], internships=[], точний disclaimer + catalogue_url, 200. Не вважати ці гілки окремими маршрутами.
 
+### API-27 — triageInternship
+
+**POST `/api/v1/companies/me/internships/{internship_id}/triage`** · FR-LR4-T01 · US-LR4-C01 · AC-LR4-C01.1–10. Контракт для INT-03, маршрут ще не зареєстровано. Правила транспорту й помилок §5. Bearer, лише Company Representative. PositiveInt у межах API-16. Тіла і query немає.
+
+401 за відсутньої, недійсної чи простроченої сесії, 403 за іншої ролі, 422 за невалідного ID, непорожнього body або query, 404 з однаковою відповіддю для невідомої та чужої практики будь-якого статусу. До успішної перевірки ролі, параметрів та власника 0 спроб. Помилка читання БД → 500 за §5. Без write commit. Для доступної практики 200 як за успіху, так і за fallback.
+
+```json
+{
+  "internship_id": 7,
+  "suggestion": {
+    "category": "frontend",
+    "priority": "low",
+    "summary": "Рамка кнопки відрізняється від макета."
+  },
+  "source": "mock",
+  "fallback_used": false,
+  "error_code": null,
+  "needs_review": true,
+  "selected_card_ids": ["C-FRONTEND"],
+  "retrieved_card_ids": ["C-FRONTEND"],
+  "provider_calls": 1,
+  "latency_ms": 2
+}
+```
+
+Усі ключі обов’язкові, додаткові заборонені. Сервіс формує всі поля поза suggestion.
+
+| Поле | Інваріант |
+|---|---|
+| internship_id | Цілий ID знайденої власної практики |
+| suggestion | Рівно category (frontend/backend/account/other), priority (low/medium/high), summary (український рядок після strip 1–160), без приведення типів |
+| source | mock при успіху або rule_based при fallback. llm не входить до enum |
+| fallback_used | Boolean, true рівно для rule_based |
+| error_code | null при успіху, інакше disabled, timeout, invalid_output чи unavailable відповідно до AC .8 |
+| needs_review | Literal true, жодних автоматичних змін |
+| selected_card_ids | Base завжди повертає локальний Top-2 за AC .6, включно з disabled. Agent завжди [] навіть після lookup |
+| retrieved_card_ids | Лише ID карток, текст яких передано в спробі, у порядку передачі. Base/mock дорівнює selected навіть за timeout. Disabled та негайний finish дають []. Agent після другого запиту містить один ID |
+| provider_calls | Ціле число спроб включно зі збоями. Disabled 0, mock/base 1, mock/agent 1 або 2. Жодних retry |
+| latency_ms | Виміряна невід’ємна тривалість обробки у мс за монотонним годинником від входу до побудови відповіді |
+
+Дозволені ID C-ACCOUNT, C-BACKEND, C-FRONTEND, C-OTHER без дублікатів. Disabled в обох алгоритмах → rule_based, true, disabled, 0 спроб і retrieved_card_ids=[]. Для порожньої чернетки правила за AC .5, у mock сценарій має передбачати таку саму пораду. Семантична незгода сама по собі не запускає fallback. Дії агента до відповіді не включаються. Жодних змін статусу, опису, пріоритету чи інших даних.
+
 ## 5. Помилки, транспорт, порядок перевірок
 
 ### 5.1. Framework strategy (DESIGN, NOT RUN)
@@ -4004,6 +4047,7 @@ LWW (D-79): reread current under BEGIN IMMEDIATE, merge only fields present (mod
 | FR-24 | API-26 | Service guards / explicit projection | S07 input/results | AI-P01/02; AI-01–05 | ЛР4 |
 | FR-25 | API-26 | Service guards / explicit projection | disclaimer/manual apply | AI-P01/02; AI-01–05 | ЛР4 |
 | FR-26 | API-26 | Service guards / explicit projection | fallback/empty state | AI-P01/02; AI-01–05 | ЛР4 |
+| FR-LR4-T01 | API-27 | Company owner, read-only | AC-LR4-C01.1–10 | M15 | ЛР4 |
 | FR-27 | API-09, API-11, API-13, API-15, API-18, API-21, API-23 | history internal TX; no separate Internship history endpoint | S11 chronological read-only | CT-01/05; DT-10; AT-01; AT-01–05; NT-05; RES-01; A01–04; CT-02/03/05; STALE-01; DT-01; TX-06; ERR-01; I01/02/05; CT-05; TC-AC-07.9; CT-07/08; MOD-03/04; A05–09; CT-03; NT-01/02; PRIV-02 | ЛР2/3 |
 
 #### Джерельні зв’язки FR → BR/GR/AC (витяг із requirements §3; не нові правила)
@@ -4079,7 +4123,7 @@ UI-тести окремо від API (SRS §9 / requirements §4): AC-01.2/01.6
 | Status guards | 9+5 edges §6.1, повні 74 клітинки requirements §6.2; матриці не змінено |
 | No GET mutations/admin routes/DELETE | §2/4, review of allowed routes; no admin product endpoints; no Application PATCH |
 | TX/rollback/unknown commit | §4/8, TX-01–10 architecture; analytical, execution NOT RUN |
-| AI independence | §4 API-26 only ЛР4, §7; no provider in core |
+| AI independence | §4 API-26 та API-27 лише ЛР4, §7, без провайдера в core |
 | UI/CLI verification | §9.2, FR-04 separate; HUMAN REVIEW NOT VERIFIED |
 | Remaining constraints | §11, no actual FastAPI, OpenAPI, HTTP calls, Git, tests; all NOT RUN |
 

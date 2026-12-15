@@ -1,6 +1,6 @@
-# Карта підзрізів — internship-slice v0 draft
+# Карта підзрізів — internship-slice v2
 
-Статус: локальний довідник, selection NOT RUN; instructor approval OPEN. Не альтернативна специфікація. Усі шляхи нижче від кореня репозиторію. Нормативні джерела: `docs/requirements.md` (§2 BR/GR, §3 FR, §4 US/AC, §6 data/state, §8 decisions), `docs/architecture.md` (§3–4.5 components, §5–6 DB/TX), `docs/api-contract.md` (§3 schemas, §4 operations by API-ID, §5 errors, §6 commands, §7 time/security, §8 recovery), `docs/traceability.csv` (future_test_id), `docs/lr2-implementation-plan.md` (§3–8). `audit/core-coverage-index.csv` з пакета LR2-INT-02 — перевірочний індекс, не нова специфікація і не обов’язковий runtime файл.
+Історичний статус ЛР2: локальний довідник, selection NOT RUN; instructor approval OPEN. Не альтернативна специфікація. Усі шляхи нижче від кореня репозиторію. Нормативні джерела: `docs/requirements.md` (§2 BR/GR, §3 FR, §4 US/AC, §6 data/state, §8 decisions), `docs/architecture.md` (§3–4.5 components, §5–6 DB/TX), `docs/api-contract.md` (§3 schemas, §4 operations by API-ID, §5 errors, §6 commands, §7 time/security, §8 recovery), `docs/traceability.csv` (future_test_id), `docs/lr2-implementation-plan.md` (§3–8). `audit/core-coverage-index.csv` з пакета LR2-INT-02 — перевірочний індекс, не нова специфікація і не обов’язковий runtime файл.
 
 Відкривай лише секцію потрібного ID. ID зі списків — покажчики, не повний перелік усіх кейсів для конкретного patch: обери релевантні AC та CSV-рядки за FR/API/test ID; для кожного прочитай expected_result і db_effect у CSV. Cross FR не дозволяє реалізувати весь її обсяг. Груповий allowlist — лише верхня межа; один task = конкретна операція + мінімум тестів, зазвичай 3–5 точних файлів. Понад 5 — розділи або отримай явне погодження; shared schema/config/router/fixtures — окреме обґрунтування навіть якщо файл згадано. Не створюй порожні модулі. Усі критерії нижче — майбутні, NOT RUN; позитивний і негативний case, pytest/Ruff, safety review та людське приймання потрібні для завершення. За неповного контексту, конфлікту, непідтвердженого gate або виходу з allowlist — STOP. Макрогрупи не є одним implementation task.
 
@@ -353,3 +353,17 @@ API-08 read reason `CLOSED`, відповідний write error `APPLY_CLOSED` (
 
 ### Інтеграційні межі
 M06 використовує persisted Application fixtures, M08 повторно використовує guard; API-07 завершено після M07, API-11 після M10, API-13 після решти M09, API-24 після M13. M12 Accepted+history+notice atomic, M13 читає/mark-read, не створює notification повторно. M14 — final regression/maintenance, не новий продуктовий FR. Зміни нормативної бази/Skill — окрема людська задача, не scope цього Skill.
+
+### M15 — AI-assisted technical task triage / FR-LR4-T01
+
+- Лише US-LR4-C01, AC-LR4-C01.1–10 у requirements §17, architecture §16, API-27 POST /api/v1/companies/me/internships/{internship_id}/triage, TR-0371 і далі для цієї FR. Вибери одне підзавдання, звузь список до потрібних файлів.
+- M15-RULE (AC .3–.6) — app/ai/schemas.py, app/ai/rules.py, app/ai/cards.py, data/category_cards.json, tests/unit/test_triage_rules.py. Лише DEV і §2 для налаштування.
+- M15-HTTP (AC .1–.2, .7, .10) — app/api/triage.py, app/services/triage.py, tests/api/test_triage.py. Лише з окремим явним погодженням спільних файлів app/main.py і app/config.py. Перевір 401/403/404/422 і нуль спроб до успішного доступу компанії-власника.
+- M15-PROVIDER (AC .7–.8) — app/ai/adapter.py, app/ai/base.py, app/ai/prompts.py, tests/unit/test_triage_provider.py. M15-AGENT (AC .9) — app/ai/agent.py, tests/unit/test_triage_agent.py. Лише локальний mock/disabled, ліміти та fallback за API-27.
+- Заборонено змінювати API-26, існуючі workflow, схему, бізнес-дані, інші тести й еталони. Не передавай ID прикладів/еталони до алгоритмів. Без мережі, секретів та довільних інструментів. До контролю потрібен Git freeze правил, карток і prompt.
+- Команди з кореня через .\.venv-lr3\Scripts\python.exe -m pytest -q tests/unit/test_triage_rules.py та аналогічно для конкретного створеного файла. Для інтеграції виконай повний pytest -q і Ruff за SKILL.md цим інтерпретатором.
+- Review checklist — перевір diff і allowlist, AC та фактичні pytest node IDs, нуль викликів без доступу, точні картки, межі спроб, read-only UoW і порівняння повних знімків SQLite до/після включно з last_rejection_comment, історіями й суміжними записами. Надай SHA, команди, очищені логи, час, warnings, exit і межі покриття. Автор записує рішення в ai-log, незалежний рецензент повторює перевірку.
+
+#### M15-SEM — Structurally valid but semantically incorrect suggestion
+
+Лише tests/api/test_triage_semantics.py, AC-LR4-C01.10. PENDING до API-27 і MockLLM. Для власної практики з косметичним дефектом frontend/low передай через MockLLM валідні account/high та український summary. Очікуй HTTP 200, незмінені мітки mock, source=mock, provider_calls=1, fallback_used=false, error_code=null, needs_review=true та ідентичні дані до і після. Марко перевіряє всі твердження й порівнює з invalid_output для пошкодженого JSON. Не позначай як PASS без прогону.

@@ -986,3 +986,26 @@ Fixtures: synthetic users (Student A/B, company A/B, moderator A/B, technical ad
 ## 15. Синхронізація етапу 8 (v0.3)
 
 FR-20 охоплює catalogue/details, create/submit guard, resume/save no-op і продовження поданого workflow; компоненти internships та applications; API §12, CSV CLOSED-01–08. FR-01/04 обмежують staff provisioning до CLI. COMMIT_OUTCOME_UNKNOWN тільки для write commit, не для API-12/26 або GET; read-only failure 500 INTERNAL_ERROR. Нова бізнес-логіка, таблиці або ADR не вводяться. Матриця [traceability.csv](traceability.csv) підготовлена; runtime tests NOT RUN; HUMAN REVIEW NOT VERIFIED (LR2-Q03). Історичні §11–14 зберігають результати відповідних етапів.
+
+## 16. ЛР4 · технічний тріаж (FR-LR4-T01)
+
+Окреме доповнення до попередніх меж ЛР1. Студентські рекомендації §7.6, їх 503 і приватність не змінюються. API-27 не додає таблиць, прав запису або залежності основних сценаріїв від AI.
+
+```text
+API-27 → require_roles → InternshipService.get → read_transaction(query_only)
+       → сесія компанії → find_owned → закриття транзакції
+       → проєкція title, description → маскування → сервіс тріажу
+           disabled → RuleBasedClassifier → Suggestion
+           base/mock → CardCatalog.select → ask(Suggestion)
+           agent/mock → ask(Finish | ReadCard)
+                         ├ finish → Suggestion
+                         └ lookup_card → CardCatalog.lookup → ask(Finish)
+           очікуваний збій → ті самі правила → Suggestion
+       → метадані сервісу → HTTP 200
+```
+
+INT-02 реалізує app/ai/schemas.py (Suggestion, CategoryCard), cards.py (валідація каталогу, токени, оцінки й пошук) і rules.py (класифікатор). Алгоритми незалежні, спільна нормалізація. Фіксований шлях data/category_cards.json від кореня checkout. Невалідний JSON, відсутній файл або порушення набору ID зупиняють завантаження. При інтеграції валідувати каталог до обслуговування triage. Не підміняти помилку конфігурації помилкою провайдера.
+
+Заплановані router, orchestration service та порт TextProvider.generate(prompt: str) → str. MockLLM використовує чергу локальних відповідей/винятків і записує тестові prompts. Компонент ask рахує спроби, передані тексти й перевіряє байти та схему. У base порядок визначає код. У agent провайдер пропонує дію, яку виконує лише сервіс після валідації. Перший prompt містить вхід, категорії, правила пріоритету, чотири ID й форми дій. Другий додає точний текст обраної картки з ID та дозволяє лише finish. Стан і журнал окремі для кожного запиту.
+
+Обидва тексти та вихід провайдера недовірені. Ніяких облікових даних, SQL, історій, секретів, файлових шляхів чи виконуваних інструментів у порту. ID використовується лише як ключ локального словника. Не логувати приватні тексти. Навчальні ID і мітки належать тільки оцінювачу або тестовій обв’язці.
