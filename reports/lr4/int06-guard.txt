@@ -1,0 +1,5 @@
+a47102f72e6e19944cbb0a3211a3a76db6f0fb6f
+None rejected by ValueError
+wrong rejected by ValueError
+lab04-pre-evaluation rejected by CalledProcessError
+In-memory HEAD substitution for tag resolution only. Real Git status, 4 trees, 5 byte comparisons PASS. No manifest written.

@@ -34,3 +34,7 @@ Schema validity = сума валідних attempts / кількість усі
 4. Зіставити первинні описи з результатом base/disabled за ID, перенести дослівні summary і source у [шаблон](lr4-summary-review.csv). Людина заповнює три незалежні PASS/FAIL, коментар, фрагмент, ім’я, дату й SHA. PENDING.
 
 [Докази INT-05](../reports/lr4/int05-checks.md) · [Сценарії безпеки](lr4-security-review.md)
+
+## Уточнення INT-06
+
+До trees додано data, поле scope фіксує склад експерименту та межі інтерпретації. Командний тег lab04-team-baseline не відкриває контроль. [Checklist і команди](lr4-freeze-checklist.md). Перевірки відсутнього тегу не створили manifest.

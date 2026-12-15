@@ -1,0 +1,35 @@
+INT-06 redacted evidence | lab04/integration
+Initial HEAD f1698bd02fae065e6a1f579e92f4daa92e9cfca1
+Base 3381a23422445dc7bdc8b8daedb862295233c723
+Initial local and remote tags (same ref object IDs, excluding peeled duplicates):
+99b923126dee22e7f3d86cc503da8d196c60b059 refs/tags/lab01-spec
+48bc0e7f362b1aa0ff43d1ded16079d5fa5ccc2e refs/tags/lab02-ai-draft
+8d7aa5675d5fb8a4c3ce01e1fe6d6ca17c2af28d refs/tags/lab02-implemented
+05de862c16b7d25e9d8f5e78a534fc180f586b8a refs/tags/lab02-skill-v0
+4308beb55c5f4be1505d2435a82428e3c050752d refs/tags/lab02-skill-v1
+1c9ad60d6c755d5dcdd09ec92b32d36b633f5b9a refs/tags/lab03-t1-frozen
+699f9956f225cd140c86db2b6a2ac88b30100712 refs/tags/lab03-verified
+No remote lab04 heads at fetch or before switching. One local containing ref. No stash.
+Private ACL bundle, single branch, complete history. git bundle verify exit 0.
+Five unsigned commits. Author, committer, timestamps and messages compared byte for byte.
+Changed paths at each step limited to the evidence list in docs/lr4-history-sanitation.md.
+All rewritten blobs checked via rev-list --objects and cat-file --batch.
+17 pattern hits in identical inherited API/CSV lines across revisions. No novel match.
+Original temporary credential absent. Original commits absent from ancestry.
+Old vs reconstructed tip, Git IDs then SHA-256:
+tip 956b1b8dadf54629300d850a7ae09e1324067c3b objects 176 blobs 118 matches 0 []
+app b1a0444c8b6b5770a394cdcdaa5e3b6716908bd2
+tests 34bc2a43dc8784ed1ef21e78d7bc4555160e2b3d
+scripts 983e27793c832636ec9b1695998f5f0047580298
+data cc1e33c7e385fe78468cfe32d107df858cde2de4
+requirements-lr3-lock.txt 35e16ab88f1a8901cf8ea92ac113c2804f4791e9
+docs/requirements.md 01a65c073c3321532532e4fe259b02e069e7078e
+docs/api-contract.md 4ab6666ef53d74c300ee9d30b66c721791f11a77
+docs/traceability.csv ed1bc76fff72541005c95abc781f97241121ff1f
+data/triage-dev.jsonl bf29384f1d195b60d1de06a81f6ac868d65147d2c3f4299e8a7a6f5c29dced3d
+data/triage-test.jsonl 1dd0aed607e6d6afbd50307e4a41d9b72cd0e3d69fb69bd8239b7f954e1362b3
+app/ai/rules.py 02f7d667fea7bcc6793d3716dcde124753d3a3997886596250c07e3aa5fe838d
+data/category_cards.json 9e5681516f464726575feb7d13f829fadcad5861ec38863e354d0d6e0705f266
+app/ai/prompts.py 02e19c5b9c7b7aa2196fab72cfe71b6d4dc6d99501354364af77efb7589fa787
+No forced expiry. Backup and reflogs private. This file covers the reconstruction.
+Repeat object scan on final commit before pushing the named branch and lightweight team tag.

@@ -1,0 +1,1661 @@
+{
+  "exit": 1,
+  "errors": [],
+  "modules": [
+    "scripts/evaluate_triage.py",
+    "scripts/lr4_dev.py",
+    "scripts/lr4_freeze.py",
+    "scripts/lr4_metrics.py",
+    "scripts/lr4_pairs.py",
+    "scripts/lr4_security.py",
+    "tests/api/test_a01_review_regressions.py",
+    "tests/api/test_triage.py",
+    "tests/api/test_triage_agent_paths.py",
+    "tests/api/test_triage_safety.py",
+    "tests/api/test_triage_semantics.py",
+    "tests/unit/test_lr4_evaluation.py",
+    "tests/unit/test_triage_agent.py",
+    "tests/unit/test_triage_metrics.py",
+    "tests/unit/test_triage_provider.py",
+    "tests/unit/test_triage_rules.py"
+  ],
+  "totals": {
+    "CONFIDENCE.HIGH": 231,
+    "CONFIDENCE.LOW": 0,
+    "CONFIDENCE.MEDIUM": 1,
+    "CONFIDENCE.UNDEFINED": 0,
+    "SEVERITY.HIGH": 0,
+    "SEVERITY.LOW": 231,
+    "SEVERITY.MEDIUM": 1,
+    "SEVERITY.UNDEFINED": 0,
+    "loc": 1838,
+    "nosec": 0,
+    "skipped_tests": 0
+  },
+  "findings": [
+    {
+      "filename": ".\\scripts/lr4_freeze.py",
+      "test_id": "B404",
+      "line_number": 8,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\scripts/lr4_freeze.py",
+      "test_id": "B603",
+      "line_number": 35,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 34,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 38,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 39,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 41,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 46,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 47,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 49,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 51,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 64,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 73,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 75,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 80,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 84,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 87,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 90,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 91,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 93,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 98,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 103,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 115,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 122,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 127,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 130,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 132,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 144,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 145,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 146,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 147,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 171,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 172,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 174,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_a01_review_regressions.py",
+      "test_id": "B101",
+      "line_number": 175,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 40,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B608",
+      "line_number": 43,
+      "issue_confidence": "MEDIUM",
+      "issue_severity": "MEDIUM"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 69,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 81,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 88,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 101,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 107,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 112,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 114,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 115,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 133,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 135,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 137,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 148,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 151,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 159,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 166,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 167,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 172,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 173,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 193,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 195,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 197,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 203,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 204,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 205,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 219,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 220,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 226,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 227,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 228,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 230,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 231,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 233,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 245,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 246,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 257,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 265,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 279,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 280,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 288,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 291,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage.py",
+      "test_id": "B101",
+      "line_number": 292,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_agent_paths.py",
+      "test_id": "B101",
+      "line_number": 74,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_agent_paths.py",
+      "test_id": "B101",
+      "line_number": 76,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_agent_paths.py",
+      "test_id": "B101",
+      "line_number": 77,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_agent_paths.py",
+      "test_id": "B101",
+      "line_number": 88,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_agent_paths.py",
+      "test_id": "B101",
+      "line_number": 90,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_agent_paths.py",
+      "test_id": "B101",
+      "line_number": 97,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_agent_paths.py",
+      "test_id": "B101",
+      "line_number": 104,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_agent_paths.py",
+      "test_id": "B101",
+      "line_number": 109,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 18,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 19,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 29,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 30,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 31,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 32,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 37,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 38,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 52,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 53,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 63,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 84,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 86,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 87,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_safety.py",
+      "test_id": "B101",
+      "line_number": 88,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_semantics.py",
+      "test_id": "B101",
+      "line_number": 19,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_semantics.py",
+      "test_id": "B101",
+      "line_number": 21,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_semantics.py",
+      "test_id": "B101",
+      "line_number": 22,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_semantics.py",
+      "test_id": "B101",
+      "line_number": 23,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_semantics.py",
+      "test_id": "B101",
+      "line_number": 24,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_semantics.py",
+      "test_id": "B101",
+      "line_number": 25,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_semantics.py",
+      "test_id": "B101",
+      "line_number": 26,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/api/test_triage_semantics.py",
+      "test_id": "B101",
+      "line_number": 27,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 41,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 43,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 44,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 49,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 51,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 66,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 72,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 73,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 74,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 75,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 76,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 77,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 78,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 98,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 118,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_lr4_evaluation.py",
+      "test_id": "B101",
+      "line_number": 134,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 31,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 32,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 33,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 34,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 35,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 36,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 37,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 38,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 40,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 41,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 47,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 65,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 66,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 67,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 68,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 69,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 70,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 71,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 74,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 75,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 76,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 77,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 78,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 79,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 81,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 82,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 83,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 88,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 128,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 129,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 130,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 131,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 132,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 133,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 134,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 151,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 159,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 160,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 164,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 174,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 189,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 190,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 191,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 194,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 196,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 197,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 198,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_agent.py",
+      "test_id": "B101",
+      "line_number": 199,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 48,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 49,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 52,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 53,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 54,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 57,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 58,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 60,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 69,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 70,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 71,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 72,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 73,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 82,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 85,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_metrics.py",
+      "test_id": "B101",
+      "line_number": 94,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 22,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 27,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 28,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 29,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 35,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 40,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 41,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 91,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 92,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 93,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 94,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 107,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 108,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 111,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 112,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 116,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 117,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 118,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 119,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 120,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 122,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 124,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 134,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 135,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 145,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 146,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 161,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 166,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_provider.py",
+      "test_id": "B101",
+      "line_number": 168,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 29,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 64,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 65,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 66,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 88,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 89,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 90,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 95,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 113,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 118,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 120,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 129,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 149,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 157,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    },
+    {
+      "filename": ".\\tests/unit/test_triage_rules.py",
+      "test_id": "B101",
+      "line_number": 159,
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+    }
+  ]
+}
