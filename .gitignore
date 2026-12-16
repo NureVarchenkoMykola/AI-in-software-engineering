@@ -36,3 +36,6 @@ dist/
 .eggs/
 *.whl
 pip-wheel-metadata/
+
+# Generated once after tagging. Archive with the experiment, outside the frozen commit.
+/reports/lr4/pre-evaluation.json

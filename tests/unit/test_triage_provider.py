@@ -196,15 +196,11 @@ def test_marko_agent_utf8_boundary(after_lookup, size):
     prefix = [lookup] if after_lookup else []
     mock = MockLLM(*prefix, raw, answer)
 
-    run = TriageService(catalog, lambda: mock, "agent").run(
-        "API", "Збій"
-    )
+    run = TriageService(catalog, lambda: mock, "agent").run("API", "Збій")
 
     assert run.provider_calls == len(mock.prompts) == 1 + int(after_lookup)
     assert run.selected_card_ids == []
-    assert run.retrieved_card_ids == (
-        ["C-BACKEND"] if after_lookup else []
-    )
+    assert run.retrieved_card_ids == (["C-BACKEND"] if after_lookup else [])
     assert [a.card_ids for a in run.attempts] == (
         [[], ["C-BACKEND"]] if after_lookup else [[]]
     )
@@ -292,17 +288,13 @@ def test_marko_p06_attempt_card_snapshot():
 def test_marko_p07_agent_nested_strict_validation(after_lookup, patch):
     catalog = CardCatalog.load()
 
-    invalid = json.dumps(
-        {"action": "finish", "suggestion": GOOD | patch}
-    )
+    invalid = json.dumps({"action": "finish", "suggestion": GOOD | patch})
     valid = json.dumps({"action": "finish", "suggestion": GOOD})
     lookup = '{"action":"lookup_card","card_id":"C-BACKEND"}'
     prefix = [lookup] if after_lookup else []
 
     mock = MockLLM(*prefix, invalid, valid)
-    run = TriageService(catalog, lambda: mock, "agent").run(
-        "API", "Збій"
-    )
+    run = TriageService(catalog, lambda: mock, "agent").run("API", "Збій")
     expected = TriageService(catalog, None, "agent").run("API", "Збій")
 
     assert run.provider_calls == len(mock.prompts) == 1 + int(after_lookup)
@@ -312,9 +304,7 @@ def test_marko_p07_agent_nested_strict_validation(after_lookup, patch):
     assert run.suggestion == expected.suggestion
     assert run.selected_card_ids == []
     assert run.actions == (["lookup_card"] if after_lookup else [])
-    assert run.retrieved_card_ids == (
-        ["C-BACKEND"] if after_lookup else []
-    )
+    assert run.retrieved_card_ids == (["C-BACKEND"] if after_lookup else [])
     assert [a.raw_valid for a in run.attempts] == (
         [True, False] if after_lookup else [False]
     )

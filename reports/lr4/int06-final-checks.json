@@ -1,0 +1,145 @@
+{
+  "pins": 39,
+  "pip": {
+    "args": [
+      "pip",
+      "check"
+    ],
+    "exit": 0,
+    "output": "No broken requirements found."
+  },
+  "lint": {
+    "args": [
+      "ruff",
+      "check",
+      "app",
+      "tests",
+      "scripts",
+      "--select",
+      "E4,E7,E9,F,I"
+    ],
+    "exit": 0,
+    "output": "All checks passed!"
+  },
+  "format": {
+    "args": [
+      "ruff",
+      "format",
+      "--check",
+      "app/ai/cards.py",
+      "app/ai/rules.py",
+      "tests/api/test_triage.py",
+      "tests/unit/test_lr4_independent_metrics.py",
+      "tests/unit/test_triage_provider.py",
+      "tests/unit/test_triage_rules.py"
+    ],
+    "exit": 0,
+    "output": "6 files already formatted"
+  },
+  "nodes": [
+    354,
+    615
+  ],
+  "int06-final-dev1": {
+    "args": [
+      "scripts.evaluate_triage",
+      "--dataset",
+      "dev",
+      "--run-id",
+      "int06-final-dev1"
+    ],
+    "exit": 0,
+    "output": "dev 4 int06-final-dev1"
+  },
+  "int06-final-dev2": {
+    "args": [
+      "scripts.evaluate_triage",
+      "--dataset",
+      "dev",
+      "--run-id",
+      "int06-final-dev2"
+    ],
+    "exit": 0,
+    "output": "dev 4 int06-final-dev2"
+  },
+  "dev_stable": true,
+  "bandit_app": {
+    "args": [
+      "bandit",
+      "-f",
+      "json",
+      "app/ai/adapter.py",
+      "app/ai/agent.py",
+      "app/ai/base.py",
+      "app/ai/cards.py",
+      "app/ai/prompts.py",
+      "app/ai/rules.py",
+      "app/ai/schemas.py",
+      "app/api/triage.py",
+      "app/config.py",
+      "app/main.py",
+      "app/services/triage.py"
+    ],
+    "exit": 0,
+    "totals": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 649,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "errors": [],
+    "issues": {}
+  },
+  "bandit_support": {
+    "args": [
+      "bandit",
+      "-f",
+      "json",
+      "scripts/evaluate_triage.py",
+      "scripts/lr4_dev.py",
+      "scripts/lr4_freeze.py",
+      "scripts/lr4_metrics.py",
+      "scripts/lr4_pairs.py",
+      "scripts/lr4_security.py",
+      "tests/api/test_a01_review_regressions.py",
+      "tests/api/test_triage.py",
+      "tests/api/test_triage_agent_paths.py",
+      "tests/api/test_triage_safety.py",
+      "tests/api/test_triage_semantics.py",
+      "tests/unit/test_lr4_evaluation.py",
+      "tests/unit/test_lr4_independent_metrics.py",
+      "tests/unit/test_triage_agent.py",
+      "tests/unit/test_triage_metrics.py",
+      "tests/unit/test_triage_provider.py",
+      "tests/unit/test_triage_rules.py"
+    ],
+    "exit": 1,
+    "totals": {
+      "CONFIDENCE.HIGH": 314,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 1,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 314,
+      "SEVERITY.MEDIUM": 1,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 2256,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "errors": [],
+    "issues": {
+      "B404": 1,
+      "B603": 1,
+      "B101": 312,
+      "B608": 1
+    }
+  }
+}

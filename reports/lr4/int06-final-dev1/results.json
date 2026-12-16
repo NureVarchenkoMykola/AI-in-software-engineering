@@ -1,0 +1,200 @@
+{
+  "freeze_commit": null,
+  "metrics": {
+    "int06-final-dev1": {
+      "category_accuracy": {
+        "denominator": 4,
+        "numerator": 4,
+        "value": 1.0
+      },
+      "confusion_matrix": {
+        "account": {
+          "account": 1,
+          "backend": 0,
+          "frontend": 0,
+          "other": 0
+        },
+        "backend": {
+          "account": 0,
+          "backend": 1,
+          "frontend": 0,
+          "other": 0
+        },
+        "frontend": {
+          "account": 0,
+          "backend": 0,
+          "frontend": 1,
+          "other": 0
+        },
+        "other": {
+          "account": 0,
+          "backend": 0,
+          "frontend": 0,
+          "other": 1
+        }
+      },
+      "error_fallback_rate": {
+        "denominator": 4,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "f1": {
+        "account": 1.0,
+        "backend": 1.0,
+        "frontend": 1.0,
+        "other": 1.0
+      },
+      "fallback_rate": {
+        "denominator": 4,
+        "numerator": 4,
+        "value": 1.0
+      },
+      "hit_at_2": {
+        "denominator": 4,
+        "numerator": 4,
+        "value": 1.0
+      },
+      "joint_accuracy": {
+        "denominator": 4,
+        "numerator": 4,
+        "value": 1.0
+      },
+      "latency_ms": {
+        "count": 4,
+        "maximum": 3.834000031929463,
+        "median": 0.4062999796587974
+      },
+      "macro_f1": 1.0,
+      "priority_accuracy": {
+        "denominator": 4,
+        "numerator": 4,
+        "value": 1.0
+      },
+      "provider_calls": 0,
+      "schema_validity": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "synthetic_schema": false
+    }
+  },
+  "records": [
+    {
+      "actions": [],
+      "algorithm": "base",
+      "attempts": [],
+      "category_correct": true,
+      "dataset": "dev",
+      "error_code": "disabled",
+      "expected_category": "frontend",
+      "expected_priority": "low",
+      "fallback_used": true,
+      "id": "D01",
+      "joint_correct": true,
+      "latency_ms": 3.834000031929463,
+      "model_or_mock": null,
+      "predicted_category": "frontend",
+      "predicted_priority": "low",
+      "priority_correct": true,
+      "prompt_version": "base-v1",
+      "provider": "disabled",
+      "provider_calls": 0,
+      "raw_valid": null,
+      "retrieved_card_ids": [],
+      "run_id": "int06-final-dev1",
+      "selected_card_ids": [
+        "C-FRONTEND"
+      ],
+      "source": "rule_based",
+      "summary": "Після кліку на кнопку Help іконка зміщується на один піксель; усі дії працюють."
+    },
+    {
+      "actions": [],
+      "algorithm": "base",
+      "attempts": [],
+      "category_correct": true,
+      "dataset": "dev",
+      "error_code": "disabled",
+      "expected_category": "backend",
+      "expected_priority": "high",
+      "fallback_used": true,
+      "id": "D02",
+      "joint_correct": true,
+      "latency_ms": 0.2568999771028757,
+      "model_or_mock": null,
+      "predicted_category": "backend",
+      "predicted_priority": "high",
+      "priority_correct": true,
+      "prompt_version": "base-v1",
+      "provider": "disabled",
+      "provider_calls": 0,
+      "raw_valid": null,
+      "retrieved_card_ids": [],
+      "run_id": "int06-final-dev1",
+      "selected_card_ids": [
+        "C-BACKEND"
+      ],
+      "source": "rule_based",
+      "summary": "SQL-помилка зупинила збереження заявок для всіх користувачів; обхідного шляху немає."
+    },
+    {
+      "actions": [],
+      "algorithm": "base",
+      "attempts": [],
+      "category_correct": true,
+      "dataset": "dev",
+      "error_code": "disabled",
+      "expected_category": "account",
+      "expected_priority": "medium",
+      "fallback_used": true,
+      "id": "D03",
+      "joint_correct": true,
+      "latency_ms": 0.19910000264644623,
+      "model_or_mock": null,
+      "predicted_category": "account",
+      "predicted_priority": "medium",
+      "priority_correct": true,
+      "prompt_version": "base-v1",
+      "provider": "disabled",
+      "provider_calls": 0,
+      "raw_valid": null,
+      "retrieved_card_ids": [],
+      "run_id": "int06-final-dev1",
+      "selected_card_ids": [
+        "C-ACCOUNT"
+      ],
+      "source": "rule_based",
+      "summary": "Один користувач не може ввійти зі старим паролем; скидання пароля відновлює доступ."
+    },
+    {
+      "actions": [],
+      "algorithm": "base",
+      "attempts": [],
+      "category_correct": true,
+      "dataset": "dev",
+      "error_code": "disabled",
+      "expected_category": "other",
+      "expected_priority": "low",
+      "fallback_used": true,
+      "id": "D04",
+      "joint_correct": true,
+      "latency_ms": 0.5556999822147191,
+      "model_or_mock": null,
+      "predicted_category": "other",
+      "predicted_priority": "low",
+      "priority_correct": true,
+      "prompt_version": "base-v1",
+      "provider": "disabled",
+      "provider_calls": 0,
+      "raw_valid": null,
+      "retrieved_card_ids": [],
+      "run_id": "int06-final-dev1",
+      "selected_card_ids": [
+        "C-OTHER"
+      ],
+      "source": "rule_based",
+      "summary": "Просимо додати коротку інструкцію для новачків; поточних збоїв немає."
+    }
+  ]
+}

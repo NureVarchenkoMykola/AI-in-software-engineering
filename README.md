@@ -167,8 +167,8 @@ Start-InternshipTriage base disabled
 
 ## LR4-INT-05 · офлайн-оцінювання
 
-З кореня виконайте `.\.venv-lr3\Scripts\python.exe -m scripts.evaluate_triage --dataset dev --run-id local-dev`. Оберіть новий run-id для кожного запуску. [План, параметри CLI й freeze](docs/lr4-evaluation-plan.md) · [Аудит](docs/lr4-security-review.md) · [Завдання команди](docs/lr4-team-plan.md). TEST, фінальні пари й контрольні A1–A4 очікують рев’ю та freeze. Старий вхід scripts.lr4_pairs використовує ту саму перевірку.
+З кореня виконайте `.\.venv-lr3\Scripts\python.exe -m scripts.evaluate_triage --dataset dev --run-id local-dev`. Для кожного повтору оберіть новий run-id. [План оцінювання](docs/lr4-evaluation-plan.md) · [Аудит](docs/lr4-security-review.md).
 
-## LR4-INT-06 · командне рев’ю
+## LR4-INT-06 · інтеграція і freeze
 
-Старт від тегу `lab04-team-baseline` після перевірки SHA. [Завдання](docs/lr4-team-plan.md) · [Санація](docs/lr4-history-sanitation.md) · [Перевірки](reports/lr4/int06-checks.md) · [Findings](docs/lr4-findings-registry.md) · [Умови freeze](docs/lr4-freeze-checklist.md). Незалежне приймання ще потрібне. Контрольні експерименти закриті.
+[Командні PR](docs/lr4-integration-audit.md) інтегровано, [615 тестів пройшли](reports/lr4/int06-final.md). Версію для експериментів визначає анотований тег `lab04-pre-evaluation`. [Перевірка manifest](docs/lr4-freeze-checklist.md). Контрольні результати на цьому етапі відсутні.
