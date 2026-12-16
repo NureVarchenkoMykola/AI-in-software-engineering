@@ -170,3 +170,151 @@ def test_config(monkeypatch, tmp_path):
         monkeypatch.setenv("SIM_TRIAGE_ALGORITHM", value)
         with pytest.raises(ValueError, match="ALGORITHM"):
             AppConfig.from_env()
+
+
+@pytest.mark.parametrize(
+    ("after_lookup", "size"),
+    [
+        pytest.param(False, 4096, id="MARKO-P01"),
+        pytest.param(False, 4097, id="MARKO-P02"),
+        pytest.param(True, 4096, id="MARKO-P03"),
+        pytest.param(True, 4097, id="MARKO-P04"),
+    ],
+)
+def test_marko_agent_utf8_boundary(after_lookup, size):
+    catalog = CardCatalog.load()
+    answer = json.dumps(
+        {"action": "finish", "suggestion": GOOD},
+        ensure_ascii=False,
+    )
+    raw = answer + " " * (size - len(answer.encode("utf-8")))
+
+    assert len(raw.encode("utf-8")) == size
+    assert len(raw) < size
+
+    lookup = '{"action":"lookup_card","card_id":"C-BACKEND"}'
+    prefix = [lookup] if after_lookup else []
+    mock = MockLLM(*prefix, raw, answer)
+
+    run = TriageService(catalog, lambda: mock, "agent").run(
+        "API", "Збій"
+    )
+
+    assert run.provider_calls == len(mock.prompts) == 1 + int(after_lookup)
+    assert run.selected_card_ids == []
+    assert run.retrieved_card_ids == (
+        ["C-BACKEND"] if after_lookup else []
+    )
+    assert [a.card_ids for a in run.attempts] == (
+        [[], ["C-BACKEND"]] if after_lookup else [[]]
+    )
+    assert all(a.latency_ms >= 0 for a in run.attempts)
+
+    expected_actions = ["lookup_card"] if after_lookup else []
+
+    if size == 4096:
+        assert run.suggestion.model_dump() == GOOD
+        assert run.source == "mock"
+        assert run.error_code is None
+        assert run.fallback_used is False
+        assert run.actions == expected_actions + ["finish"]
+        assert all(a.raw_valid for a in run.attempts)
+    else:
+        assert run.source == "rule_based"
+        assert run.error_code == "invalid_output"
+        assert run.fallback_used is True
+        assert run.actions == expected_actions
+        assert [a.raw_valid for a in run.attempts] == (
+            [True, False] if after_lookup else [False]
+        )
+        baseline = TriageService(catalog, None, "agent").run("API", "Збій")
+        assert run.suggestion == baseline.suggestion
+
+
+@pytest.mark.parametrize(
+    ("failure", "code"),
+    [
+        pytest.param(TimeoutError(), "timeout", id="timeout"),
+        pytest.param(ProviderUnavailable(), "unavailable", id="unavailable"),
+    ],
+)
+def test_marko_p05_no_retry_with_available_response(failure, code):
+    catalog = CardCatalog.load()
+    mock = MockLLM(failure, RAW)
+
+    run = TriageService(catalog, lambda: mock).run("API", "Збій")
+    expected = TriageService(catalog, None).run("API", "Збій")
+
+    assert run.provider_calls == len(mock.prompts) == 1
+    assert run.error_code == code
+    assert run.source == "rule_based"
+    assert run.fallback_used is True
+    assert run.suggestion == expected.suggestion
+    assert run.actions == []
+    assert run.raw_valid is False
+    assert len(run.attempts) == 1
+    assert run.attempts[0].raw_valid is False
+    assert run.attempts[0].card_ids == ["C-BACKEND"]
+    assert run.attempts[0].latency_ms >= 0
+
+
+def test_marko_p06_attempt_card_snapshot():
+    from app.ai.base import Execution
+
+    mock = MockLLM(RAW)
+    state = Execution("API", "Збій", mock, 1)
+    cards = ["C-BACKEND"]
+
+    result = state.ask("synthetic prompt", cards, parse_suggestion)
+
+    cards.append("C-ACCOUNT")
+    cards.clear()
+
+    assert result.model_dump() == GOOD
+    assert len(state.attempts) == len(mock.prompts) == 1
+    assert state.attempts[0].card_ids == ["C-BACKEND"]
+    assert state.attempts[0].raw_valid is True
+    assert state.attempts[0].latency_ms >= 0
+
+
+@pytest.mark.parametrize("after_lookup", [False, True])
+@pytest.mark.parametrize(
+    "patch",
+    [
+        pytest.param({"category": 1}, id="category-int"),
+        pytest.param({"priority": True}, id="priority-bool"),
+        pytest.param({"summary": 123}, id="summary-int"),
+        pytest.param({"summary": None}, id="summary-null"),
+        pytest.param({"summary": ["text"]}, id="summary-list"),
+        pytest.param({"summary": {"text": "x"}}, id="summary-object"),
+    ],
+)
+def test_marko_p07_agent_nested_strict_validation(after_lookup, patch):
+    catalog = CardCatalog.load()
+
+    invalid = json.dumps(
+        {"action": "finish", "suggestion": GOOD | patch}
+    )
+    valid = json.dumps({"action": "finish", "suggestion": GOOD})
+    lookup = '{"action":"lookup_card","card_id":"C-BACKEND"}'
+    prefix = [lookup] if after_lookup else []
+
+    mock = MockLLM(*prefix, invalid, valid)
+    run = TriageService(catalog, lambda: mock, "agent").run(
+        "API", "Збій"
+    )
+    expected = TriageService(catalog, None, "agent").run("API", "Збій")
+
+    assert run.provider_calls == len(mock.prompts) == 1 + int(after_lookup)
+    assert run.source == "rule_based"
+    assert run.error_code == "invalid_output"
+    assert run.fallback_used is True
+    assert run.suggestion == expected.suggestion
+    assert run.selected_card_ids == []
+    assert run.actions == (["lookup_card"] if after_lookup else [])
+    assert run.retrieved_card_ids == (
+        ["C-BACKEND"] if after_lookup else []
+    )
+    assert [a.raw_valid for a in run.attempts] == (
+        [True, False] if after_lookup else [False]
+    )
