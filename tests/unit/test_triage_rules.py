@@ -230,6 +230,15 @@ def test_duplicate_keyword():
             "high",
         ),
         ("Посібник API", "Одруківка.", "other", "low"),
+        ("Посібник API", "Одруківка в прикладі SQL.", "other", "low"),
+        pytest.param(
+            "Посібник API",
+            "SQL-помилка зупинила збереження заявок для всіх користувачів; "
+            "обхідного шляху немає.",
+            "backend",
+            "high",
+            id="backend-outage-with-guide-title",
+        ),
     ],
 )
 def test_independent_rule_regressions(title, description, category, priority):
