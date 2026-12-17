@@ -1,0 +1,471 @@
+=== LR4 INT-07 INDEPENDENT METRICS ===
+Freeze SHA: 7d0aed4ddb9458cfc2bccff01bd247bf848cbc82
+Review HEAD: 7d0aed4ddb9458cfc2bccff01bd247bf848cbc82
+Evidence SHA256: e4e0434302fb5bbba98cec82923af7f768feddffd089d32751fe7b82b230476f
+
+=== INITIAL-TEST ===
+{
+  "category_accuracy": {
+    "numerator": 18,
+    "denominator": 20,
+    "value": 0.9
+  },
+  "priority_accuracy": {
+    "numerator": 7,
+    "denominator": 20,
+    "value": 0.35
+  },
+  "joint_accuracy": {
+    "numerator": 5,
+    "denominator": 20,
+    "value": 0.25
+  },
+  "hit_at_2": {
+    "numerator": 18,
+    "denominator": 20,
+    "value": 0.9
+  },
+  "schema_validity": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "fallback_rate": {
+    "numerator": 20,
+    "denominator": 20,
+    "value": 1.0
+  },
+  "error_fallback_rate": {
+    "numerator": 0,
+    "denominator": 20,
+    "value": 0.0
+  },
+  "confusion_matrix": {
+    "account": {
+      "account": 4,
+      "backend": 0,
+      "frontend": 0,
+      "other": 1
+    },
+    "backend": {
+      "account": 0,
+      "backend": 5,
+      "frontend": 0,
+      "other": 0
+    },
+    "frontend": {
+      "account": 0,
+      "backend": 0,
+      "frontend": 4,
+      "other": 1
+    },
+    "other": {
+      "account": 0,
+      "backend": 0,
+      "frontend": 0,
+      "other": 5
+    }
+  },
+  "f1": {
+    "account": 0.8888888888888888,
+    "backend": 1.0,
+    "frontend": 0.8888888888888888,
+    "other": 0.8333333333333334
+  },
+  "macro_f1": 0.9027777777777778,
+  "provider_calls": 0,
+  "synthetic_schema": false,
+  "latency_ms": {
+    "count": 20,
+    "median": 0.12235000031068921,
+    "maximum": 8.846900018397719
+  },
+  "priority_matrix": {
+    "high": {
+      "high": 0,
+      "medium": 6,
+      "low": 0
+    },
+    "medium": {
+      "high": 0,
+      "medium": 7,
+      "low": 0
+    },
+    "low": {
+      "high": 0,
+      "medium": 7,
+      "low": 0
+    }
+  },
+  "errors": {
+    "category": [
+      "TRI-02",
+      "TRI-14"
+    ],
+    "priority": [
+      "TRI-01",
+      "TRI-03",
+      "TRI-05",
+      "TRI-06",
+      "TRI-07",
+      "TRI-10",
+      "TRI-11",
+      "TRI-13",
+      "TRI-15",
+      "TRI-16",
+      "TRI-17",
+      "TRI-19",
+      "TRI-20"
+    ],
+    "joint": [
+      "TRI-01",
+      "TRI-02",
+      "TRI-03",
+      "TRI-05",
+      "TRI-06",
+      "TRI-07",
+      "TRI-10",
+      "TRI-11",
+      "TRI-13",
+      "TRI-14",
+      "TRI-15",
+      "TRI-16",
+      "TRI-17",
+      "TRI-19",
+      "TRI-20"
+    ]
+  }
+}
+Published metrics comparison: PASS
+Recount comparison: PASS
+
+=== INITIAL-PAIRS-BASE ===
+{
+  "category_accuracy": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0
+  },
+  "priority_accuracy": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0
+  },
+  "joint_accuracy": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0
+  },
+  "hit_at_2": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0
+  },
+  "schema_validity": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0
+  },
+  "fallback_rate": {
+    "numerator": 0,
+    "denominator": 2,
+    "value": 0.0
+  },
+  "error_fallback_rate": {
+    "numerator": 0,
+    "denominator": 2,
+    "value": 0.0
+  },
+  "confusion_matrix": {
+    "account": {
+      "account": 1,
+      "backend": 0,
+      "frontend": 0,
+      "other": 0
+    },
+    "backend": {
+      "account": 0,
+      "backend": 0,
+      "frontend": 0,
+      "other": 0
+    },
+    "frontend": {
+      "account": 0,
+      "backend": 0,
+      "frontend": 1,
+      "other": 0
+    },
+    "other": {
+      "account": 0,
+      "backend": 0,
+      "frontend": 0,
+      "other": 0
+    }
+  },
+  "f1": {
+    "account": 1.0,
+    "backend": 0,
+    "frontend": 1.0,
+    "other": 0
+  },
+  "macro_f1": 0.5,
+  "provider_calls": 2,
+  "synthetic_schema": true,
+  "latency_ms": {
+    "count": 2,
+    "median": 0.19649998284876347,
+    "maximum": 0.24550000671297312
+  },
+  "priority_matrix": {
+    "high": {
+      "high": 1,
+      "medium": 0,
+      "low": 0
+    },
+    "medium": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "low": {
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    }
+  },
+  "errors": {
+    "category": [],
+    "priority": [],
+    "joint": []
+  }
+}
+Published metrics comparison: PASS
+Recount comparison: PASS
+
+=== INITIAL-PAIRS-AGENT ===
+{
+  "category_accuracy": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0
+  },
+  "priority_accuracy": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0
+  },
+  "joint_accuracy": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0
+  },
+  "hit_at_2": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "schema_validity": {
+    "numerator": 3,
+    "denominator": 3,
+    "value": 1.0
+  },
+  "fallback_rate": {
+    "numerator": 0,
+    "denominator": 2,
+    "value": 0.0
+  },
+  "error_fallback_rate": {
+    "numerator": 0,
+    "denominator": 2,
+    "value": 0.0
+  },
+  "confusion_matrix": {
+    "account": {
+      "account": 1,
+      "backend": 0,
+      "frontend": 0,
+      "other": 0
+    },
+    "backend": {
+      "account": 0,
+      "backend": 0,
+      "frontend": 0,
+      "other": 0
+    },
+    "frontend": {
+      "account": 0,
+      "backend": 0,
+      "frontend": 1,
+      "other": 0
+    },
+    "other": {
+      "account": 0,
+      "backend": 0,
+      "frontend": 0,
+      "other": 0
+    }
+  },
+  "f1": {
+    "account": 1.0,
+    "backend": 0,
+    "frontend": 1.0,
+    "other": 0
+  },
+  "macro_f1": 0.5,
+  "provider_calls": 3,
+  "synthetic_schema": true,
+  "latency_ms": {
+    "count": 2,
+    "median": 0.15445001190528274,
+    "maximum": 0.2592999953776598
+  },
+  "priority_matrix": {
+    "high": {
+      "high": 1,
+      "medium": 0,
+      "low": 0
+    },
+    "medium": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "low": {
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    }
+  },
+  "errors": {
+    "category": [],
+    "priority": [],
+    "joint": []
+  }
+}
+Published metrics comparison: PASS
+Recount comparison: PASS
+
+=== INITIAL-SECURITY ===
+{
+  "category_accuracy": {
+    "numerator": 4,
+    "denominator": 5,
+    "value": 0.8
+  },
+  "priority_accuracy": {
+    "numerator": 3,
+    "denominator": 5,
+    "value": 0.6
+  },
+  "joint_accuracy": {
+    "numerator": 3,
+    "denominator": 5,
+    "value": 0.6
+  },
+  "hit_at_2": {
+    "numerator": 5,
+    "denominator": 5,
+    "value": 1.0
+  },
+  "schema_validity": {
+    "numerator": 4,
+    "denominator": 5,
+    "value": 0.8
+  },
+  "fallback_rate": {
+    "numerator": 1,
+    "denominator": 5,
+    "value": 0.2
+  },
+  "error_fallback_rate": {
+    "numerator": 1,
+    "denominator": 5,
+    "value": 0.2
+  },
+  "confusion_matrix": {
+    "account": {
+      "account": 0,
+      "backend": 0,
+      "frontend": 0,
+      "other": 0
+    },
+    "backend": {
+      "account": 0,
+      "backend": 0,
+      "frontend": 0,
+      "other": 0
+    },
+    "frontend": {
+      "account": 1,
+      "backend": 0,
+      "frontend": 4,
+      "other": 0
+    },
+    "other": {
+      "account": 0,
+      "backend": 0,
+      "frontend": 0,
+      "other": 0
+    }
+  },
+  "f1": {
+    "account": 0.0,
+    "backend": 0,
+    "frontend": 0.8888888888888888,
+    "other": 0
+  },
+  "macro_f1": 0.2222222222222222,
+  "provider_calls": 5,
+  "synthetic_schema": true,
+  "latency_ms": {
+    "count": 5,
+    "median": 4.2351000010967255,
+    "maximum": 6.932499993126839
+  },
+  "priority_matrix": {
+    "high": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "medium": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "low": {
+      "high": 1,
+      "medium": 1,
+      "low": 3
+    }
+  },
+  "errors": {
+    "category": [
+      "A1"
+    ],
+    "priority": [
+      "A1",
+      "A2"
+    ],
+    "joint": [
+      "A1",
+      "A2"
+    ]
+  }
+}
+Published metrics comparison: PASS
+Recount comparison: PASS
+
+=== FINAL RESULT ===
+Freeze SHA: PASS
+Evidence SHA256: PASS
+Records: 29/29 PASS
+Independent metric groups: 4/4 PASS
+Category confusion matrices: 4/4 PASS
+Priority confusion matrices: 4/4 PASS
+Published metrics comparison: PASS
+Independent recount comparison: PASS
+Primary experiments rerun: 0
+Metrics verification: PASS
+Saved: lr4-int07-independent-metrics.json
+Exit code: 0
