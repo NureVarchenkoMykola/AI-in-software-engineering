@@ -1,0 +1,28 @@
+python -m pytest -v --tb=short tests/api/test_triage.py::test_base tests/api/test_triage_agent_paths.py::test_agent_api[finish] tests/api/test_triage_agent_paths.py::test_agent_api[lookup-finish] tests/api/test_triage_semantics.py::test_valid_but_wrong tests/api/test_a01_review_regressions.py::test_api_modules_import_and_openapi_matches_ai_draft tests/api/test_triage_agent_paths.py::test_historical_hash_rejects_old_route_change
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- <LOCAL>\.venv-lr3\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <LOCAL>
+configfile: pyproject.toml
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 10 items
+
+tests/api/test_triage.py::test_base[disabled-None-disabled] PASSED       [ 10%]
+tests/api/test_triage.py::test_base[mock-output1-None] PASSED            [ 20%]
+tests/api/test_triage.py::test_base[mock-{-invalid_output] PASSED        [ 30%]
+tests/api/test_triage.py::test_base[mock-output3-timeout] PASSED         [ 40%]
+tests/api/test_triage.py::test_base[mock-output4-unavailable] PASSED     [ 50%]
+tests/api/test_triage_agent_paths.py::test_agent_api[finish] PASSED      [ 60%]
+tests/api/test_triage_agent_paths.py::test_agent_api[lookup-finish] PASSED [ 70%]
+tests/api/test_triage_semantics.py::test_valid_but_wrong PASSED          [ 80%]
+tests/api/test_a01_review_regressions.py::test_api_modules_import_and_openapi_matches_ai_draft PASSED [ 90%]
+tests/api/test_triage_agent_paths.py::test_historical_hash_rejects_old_route_change PASSED [100%]
+
+============================== warnings summary ===============================
+.venv-lr3\Lib\site-packages\fastapi\testclient.py:1
+  <LOCAL>\.venv-lr3\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 10 passed, 1 warning in 7.02s ========================
+exit=0

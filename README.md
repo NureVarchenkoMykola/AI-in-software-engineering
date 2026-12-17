@@ -1,5 +1,9 @@
 # Student Internship Manager
 
+**ЛР4 · [фінальний звіт](docs/lab-04.md) · [критерії та захист](docs/lr4-acceptance.md) · [людське оцінювання](reports/lr4/int08/summary-review.csv)**
+
+Порада потребує перевірки людиною. На TEST категорія правильна у 18/20, обидві мітки у 5/20. Усі пріоритети — medium. Для перевірки збережених чисел без запуску первинних експериментів виконайте з кореня `.\.venv-lr3\Scripts\python.exe reports/lr4/int07/recount.py`. [Перевірений ZIP](reports/lr4/LR4-INT-07-evidence.zip) містить первинну форму PENDING. Рішення рецензента збережені окремо.
+
 REST API для публікації практик, подання студентських заявок і відбору кандидатів. Ролі розмежовують доступ до профілів, практик, заявок та сповіщень.
 
 **Команда** — Варченко Микола, Запорожець Олександр, Максименко Марко, Тимбота Гліб, Тавдгірідзе Давид. Підтверджені артефакти наведено в [матриці внеску](docs/evidence/m14/team-contributions.md).
@@ -171,4 +175,4 @@ Start-InternshipTriage base disabled
 
 ## LR4-INT-06 · інтеграція і freeze
 
-[Командні PR](docs/lr4-integration-audit.md) інтегровано, [615 тестів пройшли](reports/lr4/int06-final.md). Версію для експериментів визначає анотований тег `lab04-pre-evaluation`. [Перевірка manifest](docs/lr4-freeze-checklist.md). Контрольні результати на цьому етапі відсутні.
+[Командні PR](docs/lr4-integration-audit.md) інтегровано. [Версію досліду](docs/lr4-freeze-checklist.md) визначає lab04-pre-evaluation. Після freeze змінено тільки документацію й докази. [Вихідні результати та аналіз](reports/lr4/int07/README.md).

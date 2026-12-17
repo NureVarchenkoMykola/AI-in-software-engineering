@@ -1,0 +1,86 @@
+{
+  "commands": [
+    "python -m scripts.evaluate_triage --dataset test --provider disabled --run-id initial-test --freeze-ref lab04-pre-evaluation",
+    "python -m scripts.evaluate_triage --dataset pairs --provider mock --run-id initial-pairs --freeze-ref lab04-pre-evaluation",
+    "python -m scripts.evaluate_triage --dataset security --provider mock --run-id initial-security --freeze-ref lab04-pre-evaluation"
+  ],
+  "commit": "7d0aed4ddb9458cfc2bccff01bd247bf848cbc82",
+  "created_utc": "2026-12-16T21:46:03.234975+00:00",
+  "dependencies": {
+    "PyYAML": "6.0.4",
+    "Pygments": "2.21.0",
+    "annotated-doc": "0.0.7",
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "argon2-cffi": "25.1.0",
+    "argon2-cffi-bindings": "26.2.0",
+    "bandit": "1.9.4",
+    "certifi": "2026.11.20",
+    "cffi": "2.1.1",
+    "click": "8.5.1",
+    "colorama": "0.4.6",
+    "coverage": "7.18.0",
+    "dnspython": "2.9.2",
+    "email-validator": "2.4.0",
+    "fastapi": "0.165.1",
+    "h11": "0.16.0",
+    "httpcore": "1.0.9",
+    "httpx": "0.29.0",
+    "idna": "3.21",
+    "iniconfig": "2.3.1",
+    "markdown-it-py": "4.3.0",
+    "mdurl": "0.1.2",
+    "opentelemetry-api": "1.45.3",
+    "packaging": "26.4",
+    "pip": "26.1.1",
+    "pluggy": "1.7.0",
+    "pycparser": "3.12",
+    "pydantic": "2.14.4",
+    "pydantic_core": "2.50.5",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "rich": "15.0.0",
+    "ruff": "0.17.6",
+    "starlette": "1.10.0",
+    "stevedore": "5.10.0",
+    "student-internship-manager": "0.1.0",
+    "typing-inspection": "0.4.5",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.6",
+    "uvicorn": "0.55.0"
+  },
+  "prompts": [
+    "base-v1",
+    "agent-v1"
+  ],
+  "provider": {
+    "disabled": 0,
+    "external": false,
+    "mock": {
+      "agent": 2,
+      "base": 1
+    }
+  },
+  "python": "3.14.5",
+  "scope": {
+    "limitations": "No blind holdout, external LLM or human summary scores",
+    "pairs": "two scripted base and agent comparisons",
+    "security": "one control and four scripted API variants",
+    "test": "20 open teaching cases, base/disabled"
+  },
+  "sha256": {
+    "app/ai/prompts.py": "02e19c5b9c7b7aa2196fab72cfe71b6d4dc6d99501354364af77efb7589fa787",
+    "app/ai/rules.py": "ef00e3d9931135e3cedee1ef3c71a84755180bc0f6e984184698b5ee882ea0e8",
+    "data/category_cards.json": "5bc3e0239f7883cc8d7b828ac4d83487e5a9ccc2dd458df86c27e7fe0e3d57bc",
+    "data/triage-dev.jsonl": "bf29384f1d195b60d1de06a81f6ac868d65147d2c3f4299e8a7a6f5c29dced3d",
+    "data/triage-test.jsonl": "1dd0aed607e6d6afbd50307e4a41d9b72cd0e3d69fb69bd8239b7f954e1362b3"
+  },
+  "sqlite": "3.50.4",
+  "tag": "lab04-pre-evaluation",
+  "trees": {
+    "app": "577663e815f29da92166c82ee47d3d6f0e01c543",
+    "data": "b795abb6b7afe8432f2a81108ab496a50fc64cd2",
+    "scripts": "dd700b5e17721b39b453a35e013da55fee179161",
+    "tests": "ccdf8b5e6b5664556053696c2f748a45b5f3f326"
+  }
+}

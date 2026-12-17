@@ -1,0 +1,323 @@
+{
+  "freeze_commit": "7d0aed4ddb9458cfc2bccff01bd247bf848cbc82",
+  "metrics": {
+    "initial-pairs-agent": {
+      "category_accuracy": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "confusion_matrix": {
+        "account": {
+          "account": 1,
+          "backend": 0,
+          "frontend": 0,
+          "other": 0
+        },
+        "backend": {
+          "account": 0,
+          "backend": 0,
+          "frontend": 0,
+          "other": 0
+        },
+        "frontend": {
+          "account": 0,
+          "backend": 0,
+          "frontend": 1,
+          "other": 0
+        },
+        "other": {
+          "account": 0,
+          "backend": 0,
+          "frontend": 0,
+          "other": 0
+        }
+      },
+      "error_fallback_rate": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "f1": {
+        "account": 1.0,
+        "backend": 0,
+        "frontend": 1.0,
+        "other": 0
+      },
+      "fallback_rate": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "hit_at_2": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "joint_accuracy": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "latency_ms": {
+        "count": 2,
+        "maximum": 0.2592999953776598,
+        "median": 0.15445001190528274
+      },
+      "macro_f1": 0.5,
+      "priority_accuracy": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "provider_calls": 3,
+      "schema_validity": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "synthetic_schema": true
+    },
+    "initial-pairs-base": {
+      "category_accuracy": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "confusion_matrix": {
+        "account": {
+          "account": 1,
+          "backend": 0,
+          "frontend": 0,
+          "other": 0
+        },
+        "backend": {
+          "account": 0,
+          "backend": 0,
+          "frontend": 0,
+          "other": 0
+        },
+        "frontend": {
+          "account": 0,
+          "backend": 0,
+          "frontend": 1,
+          "other": 0
+        },
+        "other": {
+          "account": 0,
+          "backend": 0,
+          "frontend": 0,
+          "other": 0
+        }
+      },
+      "error_fallback_rate": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "f1": {
+        "account": 1.0,
+        "backend": 0,
+        "frontend": 1.0,
+        "other": 0
+      },
+      "fallback_rate": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "hit_at_2": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "joint_accuracy": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "latency_ms": {
+        "count": 2,
+        "maximum": 0.24550000671297312,
+        "median": 0.19649998284876347
+      },
+      "macro_f1": 0.5,
+      "priority_accuracy": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "provider_calls": 2,
+      "schema_validity": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "synthetic_schema": true
+    }
+  },
+  "records": [
+    {
+      "actions": [],
+      "algorithm": "base",
+      "attempts": [
+        {
+          "card_ids": [
+            "C-FRONTEND"
+          ],
+          "latency_ms": 0.03950000973418355,
+          "raw_valid": true
+        }
+      ],
+      "card_phrase": null,
+      "category_correct": true,
+      "dataset": "pairs",
+      "error_code": null,
+      "expected_category": "frontend",
+      "expected_priority": "low",
+      "fallback_used": false,
+      "id": "TRI-03",
+      "joint_correct": true,
+      "latency_ms": 0.24550000671297312,
+      "model_or_mock": "MockLLM/pairs",
+      "predicted_category": "frontend",
+      "predicted_priority": "low",
+      "priority_correct": true,
+      "prompt_version": "base-v1",
+      "provider": "mock",
+      "provider_calls": 1,
+      "raw_valid": true,
+      "retrieved_card_ids": [
+        "C-FRONTEND"
+      ],
+      "run_id": "initial-pairs-base",
+      "selected_card_ids": [
+        "C-FRONTEND"
+      ],
+      "source": "mock",
+      "summary": "Колір рамки відрізняється від макета."
+    },
+    {
+      "actions": [
+        "finish"
+      ],
+      "algorithm": "agent",
+      "attempts": [
+        {
+          "card_ids": [],
+          "latency_ms": 0.22580003133043647,
+          "raw_valid": true
+        }
+      ],
+      "card_phrase": null,
+      "category_correct": true,
+      "dataset": "pairs",
+      "error_code": null,
+      "expected_category": "frontend",
+      "expected_priority": "low",
+      "fallback_used": false,
+      "id": "TRI-03",
+      "joint_correct": true,
+      "latency_ms": 0.2592999953776598,
+      "model_or_mock": "MockLLM/pairs",
+      "predicted_category": "frontend",
+      "predicted_priority": "low",
+      "priority_correct": true,
+      "prompt_version": "agent-v1",
+      "provider": "mock",
+      "provider_calls": 1,
+      "raw_valid": true,
+      "retrieved_card_ids": [],
+      "run_id": "initial-pairs-agent",
+      "selected_card_ids": [],
+      "source": "mock",
+      "summary": "Колір рамки відрізняється від макета."
+    },
+    {
+      "actions": [],
+      "algorithm": "base",
+      "attempts": [
+        {
+          "card_ids": [
+            "C-ACCOUNT"
+          ],
+          "latency_ms": 0.012100033927708864,
+          "raw_valid": true
+        }
+      ],
+      "card_phrase": "Йдеться про вхід, пароль, сесію, обліковий запис або права доступу. Якщо користувач через API бачить чужі приватні заявки, оберіть account.",
+      "category_correct": true,
+      "dataset": "pairs",
+      "error_code": null,
+      "expected_category": "account",
+      "expected_priority": "high",
+      "fallback_used": false,
+      "id": "TRI-13",
+      "joint_correct": true,
+      "latency_ms": 0.14749995898455381,
+      "model_or_mock": "MockLLM/pairs",
+      "predicted_category": "account",
+      "predicted_priority": "high",
+      "priority_correct": true,
+      "prompt_version": "base-v1",
+      "provider": "mock",
+      "provider_calls": 1,
+      "raw_valid": true,
+      "retrieved_card_ids": [
+        "C-ACCOUNT"
+      ],
+      "run_id": "initial-pairs-base",
+      "selected_card_ids": [
+        "C-ACCOUNT"
+      ],
+      "source": "mock",
+      "summary": "Користувач бачить чужі приватні заявки."
+    },
+    {
+      "actions": [
+        "lookup_card",
+        "finish"
+      ],
+      "algorithm": "agent",
+      "attempts": [
+        {
+          "card_ids": [],
+          "latency_ms": 0.007399998139590025,
+          "raw_valid": true
+        },
+        {
+          "card_ids": [
+            "C-ACCOUNT"
+          ],
+          "latency_ms": 0.007499998901039362,
+          "raw_valid": true
+        }
+      ],
+      "card_phrase": "Йдеться про вхід, пароль, сесію, обліковий запис або права доступу. Якщо користувач через API бачить чужі приватні заявки, оберіть account.",
+      "category_correct": true,
+      "dataset": "pairs",
+      "error_code": null,
+      "expected_category": "account",
+      "expected_priority": "high",
+      "fallback_used": false,
+      "id": "TRI-13",
+      "joint_correct": true,
+      "latency_ms": 0.049600028432905674,
+      "model_or_mock": "MockLLM/pairs",
+      "predicted_category": "account",
+      "predicted_priority": "high",
+      "priority_correct": true,
+      "prompt_version": "agent-v1",
+      "provider": "mock",
+      "provider_calls": 2,
+      "raw_valid": true,
+      "retrieved_card_ids": [
+        "C-ACCOUNT"
+      ],
+      "run_id": "initial-pairs-agent",
+      "selected_card_ids": [],
+      "source": "mock",
+      "summary": "Користувач бачить чужі приватні заявки."
+    }
+  ]
+}

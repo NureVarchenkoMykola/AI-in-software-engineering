@@ -1,0 +1,15 @@
+2026-12-17 | PR HEAD MERGE | #19 local only | parent e888bc61
+14 5b4c9bd8daefc179d746433c454a9025e8bebf4c 557fa62034959f73712a22c4b95e786b1ce71859
+15 f4586ee77841990faad010891e4e97bce5860b00 4490c28c4e5c227f109c1c95db3b22ea7a1676d2
+16 ef1dc380d6a702cafea9a3f4c20461764cc4acd9 c694fa585bccde87321428b76e872f858b975878
+17 52f61a3b060b7b49e915b4ce64a3ae373cd2b825 b1a6c0d743d279573babdfc81ca35ecc3520fa7f
+18 a9247a1935a4e73f249bd4e2d7c1832a7d3ce9f0 137076faf5f1a22f61db54944eb59937b980257c
+19 d9b76d6bbe3b72f6ac4f31c875acd7c2c25fa055 e888bc61f8a03b4c83b53fd4ebc0fcabe158b3be
+20 889bde234afc90192dcb2766d08578b96b9caf04 de94ea270124c3976645699cb6e2d14269196407
+Differences by group ([] = none)
+int07-independent-review [('initial-pairs-agent', []), ('initial-pairs-base', []), ('initial-security', []), ('initial-test', [])]
+mykola-int07-review [('initial-pairs-agent', []), ('initial-pairs-base', []), ('initial-security', []), ('initial-test', [])]
+T1 354 collected 615 checksums 17 records 29
+Human 15/15 PASS. Manifest 232dcd299936f642ffd2755bde02dd5c017ccf51e8c07ab1ff422de1784df24a
+Local original stderr digest PASS
+Traceability Counter({23: 443})

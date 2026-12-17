@@ -1,0 +1,4 @@
+# Preserve byte-for-byte evidence, including Windows process streams.
+/reports/lr4/int07/** -text whitespace=cr-at-eol
+/reports/lr4/initial-*/results.json -text
+/reports/lr4/LR4-INT-07-evidence.zip binary

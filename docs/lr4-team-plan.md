@@ -65,3 +65,7 @@ git ls-remote origin refs/heads/lab04/integration
 **Гліб · lab04/evaluation.** Дозволені scripts/lr4_dev.py, scripts/evaluate_triage.py, tests/unit/test_triage_metrics.py, reports/lr4/dev-baseline.json. Виконай python -m scripts.lr4_dev і git diff -- reports/lr4/dev-baseline.json. Перерахуй бали вручну та підготуй оцінювач на синтетичних даних. Після створення тестів виконай python -m pytest -q tests/unit/test_triage_metrics.py. Доказ — збіг 4/4 за трьома DEV-метриками, перевірені знаменники і відсутність ID та еталонів у вході. До freeze не запускати TEST.
 
 **Давид · lab04/agent-qa.** Дозволені tests/api/test_triage_semantics.py, tests/api/test_triage_safety.py, app/ai/agent.py, tests/unit/test_triage_agent.py. Виконай python -m pytest -q tests/api/test_triage.py tests/api/test_triage_semantics.py. Перевір M15-SEM і дев’ять таблиць, надай різницю знімків без приватних даних та рішення. У наступному етапі підготуй два шляхи агента і тести максимум одного читання й двох викликів. Позначай агентні перевірки PENDING до виконання.
+
+## INT-08 · 17.12.2026
+
+[Командне приймання](lr4-acceptance.md) містить докази №14–20. Після fast-forward до de94ea27 відкритий №19 інтегровано локально через merge e888bc61 зі збереженням авторства. Потрібні окреме рішення Марка щодо TRI-03/A1 і погодження Давидом фінального SHA, тегу та push. [Звіт](lab-04.md).

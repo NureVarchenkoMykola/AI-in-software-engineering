@@ -1,0 +1,19 @@
+{
+  "command": "python -m scripts.evaluate_triage --dataset pairs --provider mock --run-id initial-pairs --freeze-ref lab04-pre-evaluation",
+  "interpreter": ".venv-lr3/Scripts/python.exe",
+  "head": "7d0aed4ddb9458cfc2bccff01bd247bf848cbc82",
+  "start_utc": "2026-12-17T10:54:58.776502+00:00",
+  "end_utc": "2026-12-17T10:54:59.733003+00:00",
+  "exit_code": 0,
+  "streams": {
+    "stdout": {
+      "original_sha256": "4130f890665cabb04d8ea8b90f8d5c22c8738552ddfc9b56c46c37ed1dfe779f",
+      "redacted": false
+    },
+    "stderr": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted": false
+    }
+  },
+  "results_sha256": "363190a8ec6135d9e0b1f64f1f9c188639683557d8f57224f525fb473480a626"
+}
