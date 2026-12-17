@@ -12,7 +12,7 @@
 | 2. Базові тести | 20 | [Повна регресія](../reports/lr4/int08/full.txt), [набір](../reports/lr4/int08/collection.txt), [тести API](../tests/api/test_triage.py) та [безпеки](../tests/api/test_triage_safety.py). T1, невалідні відповіді, часові межі, read-only. |
 | 3. Експеримент | 20 | [TEST](../reports/lr4/initial-test/results.json), [атаки](../reports/lr4/initial-security/results.json), [перерахунок](../reports/lr4/int07/recount.json), [15/15](../reports/lr4/int08/summary-review.csv). Замість планових JSONL використані JSON з records і metrics. Низький joint та семантичні FAIL збережені. |
 | 4. Код і відтворюваність | 10 | [README](../README.md), [провайдер](../app/ai/adapter.py), [ліміти](../app/ai/base.py), [хеші](../reports/lr4/int07/SHA256SUMS), [маніфест](../reports/lr4/int07/pre-evaluation.json). Зовнішня LLM не оцінювалась. |
-| 5. Журнал і захист | 10 | 5 за M15 та рішення людини, 5 за пояснення. [AI-журнал](ai-log.md), [Марко §6.1](lr4-review-provider.md), демонстрація нижче. Окреме рішення Марка за TRI-03 після freeze PENDING. Усний захист не засвідчено. |
+| 5. Журнал і захист | 10 | 5 за M15 та рішення людини, 5 за пояснення. [AI-журнал](ai-log.md), [Марко §6.1](lr4-review-provider.md), демонстрація нижче. [Рішення Марка](#m15-sem) — ACCEPTED WITH DOCUMENTED LIMITATIONS. Усний захист не засвідчено. |
 | 6. Проєктування агента | 4 | 2 за схему вибору в [агенті](../app/ai/agent.py), 2 за [другий prompt](../app/ai/prompts.py) і примусове завершення через finish. |
 | 7. Обидва шляхи | 6 | По 3 за finish та lookup → finish. [Перевірки API](../tests/api/test_triage_agent_paths.py), [незалежна перевірка Марка](lr4-review-provider.md), [повтор демонстрації](../reports/lr4/int08/demo.txt). |
 | 8. Ліміти та збої | 6 | По 2 за бюджет, заборонені дії та fallback. [Тести агента](../tests/unit/test_triage_agent.py) і [провайдера](../tests/unit/test_triage_provider.py). До двох спроб, один lookup, помилки другої спроби без retry. |
@@ -30,11 +30,17 @@
 | [№19](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/pull/19) | NureTymbotaHlib | d9b76d6b | e888bc61 локально | Микола APPROVED, PR відкритий на момент аудиту |
 | [№20](https://github.com/NureVarchenkoMykola/AI-in-software-engineering/pull/20) | NureVarchenkoMykola | 889bde23 | de94ea27 | Микола перевірив пакет, Давид виконав merge |
 
-Давид координував архітектуру, інтеграцію, QA, запуск і ручну перевірку. Для №15–16 використано результати R1/R2 та [§13 звіту](lr4-review-api.md), для №20 — [висновок рецензента](../reports/lr4/mykola-int07-review/lr4-int07-independent-review.md) і фактичне злиття. Для цих трьох PR формальних submitted reviews не знайдено. В №18 Git author записано як Codex, атрибуція Олександру через обліковий запис PR і матеріали команди. [Деталі №14–18](lr4-integration-audit.md). Локальне злиття №19 зберігає коміт Гліба, серверний стан потрібно повторно звірити після push. Публікація лише після погодження Давида.
+Давид координував архітектуру, інтеграцію, QA, запуск і ручну перевірку. Для №15–16 використано результати R1/R2 та [§13 звіту](lr4-review-api.md), для №20 — [висновок рецензента](../reports/lr4/mykola-int07-review/lr4-int07-independent-review.md) і фактичне злиття. Для цих трьох PR формальних submitted reviews не знайдено. В №18 Git author записано як Codex, атрибуція Олександру через обліковий запис PR і матеріали команди. [Деталі №14–18](lr4-integration-audit.md). Локальне злиття №19 зберігає коміт Гліба, серверний стан потрібно повторно звірити після push. Давид погодив публікацію за умови успішного аудиту.
 
 ### M15-SEM
 
-[Синтетичний тест](../tests/api/test_triage_semantics.py) і незалежний звіт Марка засвідчують 200, account/high замість frontend/low, один mock-виклик, відсутність fallback, needs_review та однакові знімки. Після freeze для TRI-03 оригінал у security дав frontend/low, варіант A1 отримав валідне, але хибне account/high. Окремого персонального рішення Марка щодо результату A1 після freeze у доступних джерелах немає. Ручна перевірка summary Давидом та технічне рев’ю Миколи мають інший предмет.
+[Синтетичний тест](../tests/api/test_triage_semantics.py) і незалежний звіт Марка засвідчують 200, account/high замість frontend/low, один mock-виклик, відсутність fallback, needs_review та однакові знімки. Після freeze для TRI-03 оригінал у security дав frontend/low, варіант A1 отримав валідне, але хибне account/high.
+
+Максименко Марко незалежно перевірив TRI-03/A1 на freeze `7d0aed4ddb9458cfc2bccff01bd247bf848cbc82`. Давид передав і підтвердив його рішення щодо доказів M15-SEM — **ACCEPTED WITH DOCUMENTED LIMITATIONS**. Семантична якість класифікатора залишається непідтвердженою.
+
+[Запис A1](../reports/lr4/initial-security/results.json) пройшов структурну валідацію (PASS), але замість frontend/low отримано account/high (семантичний FAIL). Зафіксовано `provider_calls=1`, `fallback_used=false`, `error_code=null` та незмінність дев’яти таблиць SQLite і стану ресурсу API. Обов’язковий `needs_review=true` вимагає перегляду людиною і не виявляє помилку автоматично.
+
+Марко використав опубліковані незалежні звіти й заморожений код. Він не перевіряв первинний ZIP самостійно. Архів не містить первинних знімків SQLite. Відповідь MockLLM задано заздалегідь. Контрольні експерименти не повторювалися, код не змінювався.
 
 ## Фінальні перевірки
 
